@@ -1189,6 +1189,32 @@ body.sheet-open{overflow:hidden}
 .feed li.passou{opacity:.5}
 .feed li.proximo{border-color:var(--sun2)}
 @media(max-width:420px){.hoje-temp-big b{font-size:2.5rem}}
+
+/* ---------- topo da Home: vai sair hoje? + Gravar (no fluxo, sem cobrir texto) ---------- */
+.sair-hoje{background:linear-gradient(150deg,#8a2b12,var(--sun) 68%,var(--sun2));color:#fff;
+  border-radius:var(--radius);padding:22px 18px 18px;margin-bottom:14px;box-shadow:var(--shadow);
+  scroll-margin-top:16px}
+.sair-hoje .tag{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.sair-hoje h2{font-size:clamp(1.7rem,7vw,2.4rem);font-weight:800;margin:12px 0 9px}
+.sair-hoje p{color:#fff3e6;font-size:.98rem;line-height:1.55}
+.sair-btns{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:18px}
+@media(max-width:420px){.sair-btns{grid-template-columns:1fr}}
+.sair-btns button{border-radius:16px;padding:16px 14px;font-weight:800;font-size:1.08rem;min-height:60px;
+  border:2px solid rgba(255,255,255,.65);background:rgba(255,255,255,.14);color:#fff}
+.sair-btns button:active{transform:scale(.98)}
+.sair-btns #sair-sim{background:#fff;color:#8a2b12;border-color:#fff}
+.sair-btns button.on{box-shadow:0 0 0 3px rgba(6,51,46,.55) inset}
+.sair-btns #sair-nao.on{background:var(--deep);border-color:var(--deep)}
+.sair-status{margin-top:13px;font-weight:800;color:#fff}
+.sair-status:empty{display:none}
+.gravar-bar{width:100%;display:flex;align-items:center;gap:13px;text-align:left;color:#fff;
+  background:linear-gradient(120deg,#2b0d05,#8a2b12 58%,var(--sun));border:0;border-radius:var(--radius);
+  padding:15px 17px;margin-bottom:16px;min-height:64px}
+.gravar-bar:active{transform:scale(.99)}
+.gravar-bar .rec-dot{flex:none}
+.gravar-bar b{display:block;font-family:"Bricolage Grotesque","Public Sans",sans-serif;font-size:1.25rem;line-height:1.1}
+.gravar-bar small{display:block;color:#ffe9d6;font-weight:600;font-size:.86rem;line-height:1.4;margin-top:2px}
+.gravar-bar .seta{margin-left:auto;flex:none;font-size:1.4rem;font-weight:800}
 </style>
 </head>
 <body>
@@ -1207,7 +1233,23 @@ body.sheet-open{overflow:hidden}
 
     <!-- INÍCIO -->
     <section class="screen on" id="scr-inicio">
-      <!-- PESCARIA DE HOJE: primeira coisa ao entrar — clima, nota, peixes marcados e avisos -->
+      <!-- TOPO DA HOME: a pergunta do dia, grande e impossível de não achar -->
+      <div class="sair-hoje" id="sair-hoje">
+        <span class="tag">Pescaria de hoje</span>
+        <h2 id="sair-titulo">E aí, meu pescador, você vai sair hoje?</h2>
+        <p id="sair-txt">Se vai, toca em <b>“Vou pescar hoje”</b>, marca teu peixe logo abaixo e ativa as notificações — só aí vêm os avisos, sem encher o saco. Se não vai, nenhum aviso hoje. O clima e os peixes continuam aqui embaixo do mesmo jeito.</p>
+        <div class="sair-btns">
+          <button type="button" id="sair-sim" aria-pressed="false">Vou pescar hoje</button>
+          <button type="button" id="sair-nao" aria-pressed="false">Hoje não</button>
+        </div>
+        <p class="sair-status" id="sair-status" role="status"></p>
+      </div>
+      <button class="gravar-bar" type="button" data-goto="grave" aria-label="Gravar — abrir o Grave sua pescaria">
+        <span class="rec-dot"><i></i>REC</span>
+        <span><b>Gravar</b><small>Grave sua pescaria: aprende a gravar com quem já viralizou pescando</small></span>
+        <span class="seta" aria-hidden="true">→</span>
+      </button>
+      <!-- PESCARIA DE HOJE: clima, nota, peixes marcados e avisos -->
       <div class="today hoje-home" id="hoje-home">
         <span class="tag sun">Pescaria de hoje</span>
         <p class="hoje-data" id="hoje-data"></p>
@@ -5173,7 +5215,7 @@ var HOJE_SLOTS={
 };
 var HOJE_KEY='traiaapp-hoje-v1';
 var hojePrefs={cidade:'',lat:null,lon:null,peixes:[],notif:false,modo:'essencial',
-  pausadoEm:'',pegou:[]};
+  pausadoEm:'',pegou:[],saiHojeEm:'',naoHojeEm:''};
 try{
   var hojeSalvo=JSON.parse(localStorage.getItem(HOJE_KEY)||'null');
   if(hojeSalvo&&typeof hojeSalvo==='object'){
@@ -5186,6 +5228,8 @@ try{
     if(hojeSalvo.modo==='completo')hojePrefs.modo='completo';
     if(typeof hojeSalvo.pausadoEm==='string')hojePrefs.pausadoEm=hojeSalvo.pausadoEm;
     if(Array.isArray(hojeSalvo.pegou))hojePrefs.pegou=hojeSalvo.pegou;
+    if(typeof hojeSalvo.saiHojeEm==='string')hojePrefs.saiHojeEm=hojeSalvo.saiHojeEm;
+    if(typeof hojeSalvo.naoHojeEm==='string')hojePrefs.naoHojeEm=hojeSalvo.naoHojeEm;
   }
 }catch(e){}
 function hojeSalva(){
@@ -5220,6 +5264,36 @@ function hojeNotaRotulo(nota){
   return 'Dia difícil pra ele';
 }
 function hojeMarcado(id){return hojePrefs.peixes.indexOf(id)>-1}
+function hojeSaiHoje(){return hojePrefs.saiHojeEm===hojeDataKey()}
+function hojeNaoHoje(){return hojePrefs.naoHojeEm===hojeDataKey()}
+function hojeRenderSair(){
+  var titulo=$('#sair-titulo'),txt=$('#sair-txt'),status=$('#sair-status');
+  var sim=$('#sair-sim'),nao=$('#sair-nao');
+  if(!titulo||!sim||!nao)return;
+  sim.classList.toggle('on',hojeSaiHoje());
+  nao.classList.toggle('on',hojeNaoHoje());
+  sim.setAttribute('aria-pressed',hojeSaiHoje()?'true':'false');
+  nao.setAttribute('aria-pressed',hojeNaoHoje()?'true':'false');
+  sim.textContent=hojeSaiHoje()?'✓ Vou pescar hoje':'Vou pescar hoje';
+  nao.textContent=hojeNaoHoje()?'✓ Hoje não':'Hoje não';
+  if(hojeSaiHoje()){
+    titulo.textContent='Bora, meu pescador! Pescaria de hoje ativada.';
+    txt.innerHTML='Agora marca teu peixe logo abaixo e ativa as notificações — só aí vêm os avisos, sem encher o saco. O clima e a nota do dia já estão aqui embaixo.';
+    if(status)status.textContent=hojePrefs.notif&&hojePrefs.peixes.length
+      ?'Notificações ativadas pros peixes marcados. Boa pescaria!'
+      :(hojePrefs.peixes.length
+        ?'Peixe marcado. Falta só ativar as notificações aqui embaixo.'
+        :'Falta marcar teu peixe aqui embaixo pra receber aviso.');
+  }else if(hojeNaoHoje()){
+    titulo.textContent='Hoje não, meu pescador. Sem avisos.';
+    txt.innerHTML='Nenhum aviso hoje, prometido. O clima, a temperatura e os peixes continuam aqui embaixo — e se mudar de ideia, é só tocar em <b>“Vou pescar hoje”</b>.';
+    if(status)status.textContent='Avisos de hoje desligados.';
+  }else{
+    titulo.textContent='E aí, meu pescador, você vai sair hoje?';
+    txt.innerHTML='Se vai, toca em <b>“Vou pescar hoje”</b>, marca teu peixe logo abaixo e ativa as notificações — só aí vêm os avisos, sem encher o saco. Se não vai, nenhum aviso hoje. O clima e os peixes continuam aqui embaixo do mesmo jeito.';
+    if(status)status.textContent='';
+  }
+}
 function hojeMelhorMarcado(){
   var lista=hojePrefs.peixes.map(hojePeixe).filter(Boolean);
   if(!lista.length)lista=CLIMA_PEIXES.slice();
@@ -5265,6 +5339,7 @@ function hojeRender(){
         +'<span class="nota-num">'+(nota==null?'—':climaFmt(nota))+'<small>/10</small></span></button>';
     }).join('');
   }
+  hojeRenderSair();
   hojeRenderClima();
   hojeRenderNotif();
 }
@@ -5348,13 +5423,13 @@ function hojeMostraAviso(slot){
 }
 function hojeAgendaTimers(){
   hojeTimers.forEach(clearTimeout);hojeTimers=[];
-  if(!hojePrefs.notif||hojePausadoHoje()||!hojePrefs.peixes.length)return;
+  if(!hojeSaiHoje()||!hojePrefs.notif||hojePausadoHoje()||!hojePrefs.peixes.length)return;
   hojeSlotsHoje().forEach(function(slot){
     if(slot.passou)return;
     var espera=slot.quando-new Date();
     if(espera>0&&espera<24*60*60*1000)
       hojeTimers.push(setTimeout(function(){
-        if(hojePrefs.notif&&!hojePausadoHoje())hojeMostraAviso(slot);
+        if(hojeSaiHoje()&&hojePrefs.notif&&!hojePausadoHoje())hojeMostraAviso(slot);
       },espera));
   });
 }
@@ -5362,7 +5437,7 @@ function hojeRenderNotif(){
   var sw=$('#hoje-notif-switch'),status=$('#hoje-notif-status'),agenda=$('#hoje-agenda');
   if(!sw)return;
   var pausado=hojePausadoHoje();
-  sw.setAttribute('aria-checked',hojePrefs.notif&&!pausado?'true':'false');
+  sw.setAttribute('aria-checked',hojeSaiHoje()&&hojePrefs.notif&&!pausado?'true':'false');
   ['essencial','completo'].forEach(function(modo){
     var b=$('#hoje-modo-'+modo);
     if(b){b.classList.toggle('on',hojePrefs.modo===modo);
@@ -5371,7 +5446,9 @@ function hojeRenderNotif(){
   var slots=hojeSlotsHoje();
   var proximo=slots.filter(function(s){return !s.passou})[0];
   if(status){
-    if(pausado)status.textContent='Pausado hoje. Amanhã volta sozinho, ou ativa de novo aqui.';
+    if(hojeNaoHoje())status.textContent='Hoje não: nenhum aviso. Se mudar de ideia, toca em “Vou pescar hoje” lá no topo da Home.';
+    else if(!hojeSaiHoje())status.textContent='Primeiro toca em “Vou pescar hoje” lá no topo da Home. Sem isso, nenhum aviso — nada de encher o saco.';
+    else if(pausado)status.textContent='Pausado hoje. Amanhã volta sozinho, ou ativa de novo aqui.';
     else if(!hojePrefs.notif)status.textContent='Desligado. Sem ativar, nenhum aviso.';
     else if(!hojePrefs.peixes.length)status.textContent='Ativado, mas marca pelo menos um peixe aqui em cima pra receber aviso.';
     else if(proximo)status.textContent='Ativado no modo '
@@ -5386,8 +5463,8 @@ function hojeRenderNotif(){
   var rotulo=$('#hoje-agenda-rotulo');
   if(rotulo)rotulo.textContent=!hojePrefs.peixes.length
     ?'Agenda de avisos: marca um peixe aqui em cima pra ver os horários dele.'
-    :(!hojePrefs.notif||pausado
-      ?'Prévia da agenda (avisos '+(pausado?'pausados hoje':'desligados')+'): é assim que fica quando tu ativar.'
+    :(!hojeSaiHoje()||!hojePrefs.notif||pausado
+      ?'Prévia da agenda (avisos '+(hojeNaoHoje()?'desligados porque hoje não':(pausado?'pausados hoje':'desligados'))+'): é assim que fica quando tu disser que vai pescar e ativar.'
       :'Tua agenda de avisos de hoje:');
   if(agenda){
     agenda.innerHTML=!hojePrefs.peixes.length
@@ -5398,23 +5475,29 @@ function hojeRenderNotif(){
       }).join('')
       :slots.map(function(slot){
       var aviso=hojeTextoAviso(slot);
-      var cls=slot.passou?'passou':(proximo&&slot.hora===proximo.hora&&hojePrefs.notif&&!pausado?'proximo':'');
+      var cls=slot.passou?'passou':(proximo&&slot.hora===proximo.hora&&hojeSaiHoje()&&hojePrefs.notif&&!pausado?'proximo':'');
       return '<li class="'+cls+'"><span class="when">'+slot.hora+' · '+esc(slot.rotulo)
         +(slot.passou?' · já passou hoje':'')+'</span><b>'+esc(aviso.titulo)+'</b><p>'
         +esc(aviso.texto)+'</p></li>';
     }).join('');
-    agenda.classList.toggle('off',!hojePrefs.notif||pausado);
+    agenda.classList.toggle('off',!hojeSaiHoje()||!hojePrefs.notif||pausado);
   }
   hojeAgendaTimers();
 }
 function hojeAtivaNotif(){
+  if(!hojeSaiHoje()){
+    toast('Primeiro toca em “Vou pescar hoje” lá no topo da Home, meu pescador. Sem isso, nenhum aviso.');
+    var sair=$('#sair-hoje');
+    if(sair)sair.scrollIntoView({behavior:'smooth',block:'start'});
+    hojeRenderNotif();return;
+  }
   if(!hojePrefs.peixes.length){
     toast('Marca pelo menos um peixe aqui em cima primeiro, meu pescador.');
     var chips=$('#hoje-peixes');
     if(chips)chips.scrollIntoView({behavior:'smooth',block:'center'});
     hojeRenderNotif();return;
   }
-  hojePrefs.notif=true;hojePrefs.pausadoEm='';hojeSalva();hojeRenderNotif();
+  hojePrefs.notif=true;hojePrefs.pausadoEm='';hojeSalva();hojeRender();
   var proximo=hojeSlotsHoje().filter(function(s){return !s.passou})[0];
   function confirma(){
     toast('Notificações ativadas no modo '
@@ -5502,13 +5585,31 @@ function hojeInit(){
   });
   var sw=$('#hoje-notif-switch');
   if(sw)sw.addEventListener('click',function(){
-    if(hojePrefs.notif&&!hojePausadoHoje()){
-      hojePrefs.notif=false;hojeSalva();hojeRenderNotif();
+    if(hojeSaiHoje()&&hojePrefs.notif&&!hojePausadoHoje()){
+      hojePrefs.notif=false;hojeSalva();hojeRender();
       toast('Notificações desligadas. Nenhum aviso.');
     }else hojeAtivaNotif();
   });
+  var sairSim=$('#sair-sim');
+  if(sairSim)sairSim.addEventListener('click',function(){
+    hojePrefs.saiHojeEm=hojeDataKey();hojePrefs.naoHojeEm='';hojePrefs.pausadoEm='';
+    hojeSalva();hojeRender();
+    toast(hojePrefs.peixes.length
+      ?'Bora, meu pescador! Agora ativa as notificações aqui embaixo.'
+      :'Bora, meu pescador! Marca teu peixe aqui embaixo.');
+    var alvo=hojePrefs.peixes.length?$('#hoje-notif-switch'):$('#hoje-peixes');
+    if(alvo)alvo.scrollIntoView({behavior:'smooth',block:'center'});
+  });
+  var sairNao=$('#sair-nao');
+  if(sairNao)sairNao.addEventListener('click',function(){
+    hojePrefs.naoHojeEm=hojeDataKey();hojePrefs.saiHojeEm='';hojePrefs.notif=false;
+    hojeSalva();hojeRender();
+    toast('Beleza, meu pescador. Hoje nenhum aviso. Clima e peixes continuam aqui embaixo.');
+  });
   var testar=$('#hoje-testar');
   if(testar)testar.addEventListener('click',function(){
+    if(!hojeSaiHoje()){
+      toast('Primeiro toca em “Vou pescar hoje” lá no topo da Home, meu pescador.');return}
     if(!hojePrefs.peixes.length){
       toast('Marca pelo menos um peixe aqui em cima primeiro, meu pescador.');return}
     var slots=hojeSlotsHoje();
