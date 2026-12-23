@@ -622,6 +622,23 @@ html.is-premium .top-cta{display:none}
 .field small{display:block;color:var(--muted);font-weight:600;margin-top:5px;line-height:1.4}
 .photo-prev{display:none;width:100%;height:170px;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
 .photo-prev.on{display:block}
+/* foto do celular: o input cobre a caixa inteira (toque direto nele abre
+   câmera/galeria no Android e no iPhone, inclusive no app instalado);
+   botão Remover fica por cima do input */
+.field .field-lbl{display:block;font-weight:800;font-size:.86rem;margin-bottom:6px}
+.foto-box{position:relative;border:2px dashed var(--river2);border-radius:14px;
+  background:var(--surface);padding:16px 14px;text-align:center;color:var(--river);
+  font-weight:800;cursor:pointer}
+.foto-box:focus-within{outline:2px solid var(--river2);outline-offset:2px}
+.foto-box .photo-prev{margin-bottom:10px}
+.foto-box-txt{display:block}
+.foto-box-txt small{display:block;color:var(--muted);font-weight:600;margin-top:4px}
+.foto-box input{position:absolute;inset:0;width:100%;height:100%;min-height:0;
+  opacity:0;cursor:pointer;border:0;padding:0;background:transparent;z-index:2}
+.foto-remover{position:absolute;top:8px;right:8px;z-index:3;border:1.5px solid #e5a49e;
+  background:var(--surface);color:#b42318;border-radius:999px;padding:8px 13px;
+  font:inherit;font-weight:800;font-size:.82rem;min-height:38px;cursor:pointer}
+.foto-remover[hidden]{display:none}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stats div{background:linear-gradient(135deg,var(--river),var(--deep));color:#fff;border-radius:16px;padding:14px}
 .stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.45rem;line-height:1.1}
@@ -1564,11 +1581,21 @@ body.sheet-open{overflow:hidden}
   border:1.5px solid var(--p-line);border-radius:13px;padding:12px 13px;width:100%;min-height:48px}
 .p-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 @media(max-width:420px){.p-form .row2{grid-template-columns:1fr}.p-stats b{font-size:1rem}}
-.p-foto{border:2px dashed var(--p-azul);border-radius:16px;background:#fff;padding:18px 14px;
-  text-align:center;color:var(--p-azul);font-weight:800;cursor:pointer;display:block}
+.p-foto{position:relative;border:2px dashed var(--p-azul);border-radius:16px;background:#fff;
+  padding:18px 14px;text-align:center;color:var(--p-azul);font-weight:800;cursor:pointer;display:block}
+.p-foto:focus-within{outline:2px solid var(--p-azul);outline-offset:2px}
 .p-foto small{display:block;color:var(--p-mut);font-weight:600;margin-top:4px}
-.p-foto img{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:10px}
-.p-foto input{position:absolute;opacity:0;width:1px;height:1px}
+.p-foto img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+.p-foto img[hidden]{display:none}
+/* input cobrindo a caixa inteira: o toque cai direto nele e abre
+   câmera/galeria no Android e no iPhone (o antigo input de 1px dentro
+   do label nem sempre abria o seletor no celular) */
+.p-foto input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;
+  cursor:pointer;border:0;padding:0;background:transparent;z-index:2}
+.p-foto-remover{position:absolute;top:8px;right:8px;z-index:3;border:1.5px solid #E5A49E;
+  background:#fff;color:#B42318;border-radius:999px;padding:8px 13px;font:inherit;
+  font-weight:800;font-size:.82rem;min-height:38px;cursor:pointer}
+.p-foto-remover[hidden]{display:none}
 .p-erro{display:none;background:#FDECEC;color:#8A1F1F;font-weight:700;font-size:.9rem;
   border-radius:13px;padding:12px 14px}
 .p-erro.on{display:block}
@@ -2065,10 +2092,12 @@ body.sheet-open{overflow:hidden}
           <h3>Registrar captura</h3>
           <p class="p-sub">Foto obrigatória: sem foto, a captura não entra no ranking. Local é geral (rio/represa/pesqueiro e cidade, se quiser) — teu ponto exato nunca aparece pra ninguém.</p>
           <form class="p-form" id="p-form" novalidate>
-            <label class="p-foto" id="p-foto-box">
-              <span id="p-foto-txt">Tocar pra escolher a foto do peixe<small>Foto mostrando o peixe · obrigatória pro ranking</small></span>
-              <input type="file" id="p-foto" accept="image/*">
-            </label>
+            <div class="p-foto" id="p-foto-box">
+              <img id="p-foto-prev" alt="Foto da tua captura" hidden>
+              <span id="p-foto-txt">Tocar pra tirar ou escolher a foto do peixe<small>Câmera ou galeria do celular · obrigatória pro ranking</small></span>
+              <input type="file" id="p-foto" accept="image/*" aria-label="Tirar ou escolher a foto do peixe">
+              <button type="button" class="p-foto-remover" id="p-foto-remover" hidden>Remover foto</button>
+            </div>
             <label>Espécie<select id="p-esp" required><option>Tucunaré</option><option>Traíra</option><option>Tilápia</option><option>Lambari</option><option>Piau / piapara</option><option>Pacu</option><option>Tambaqui</option><option>Pintado</option><option>Dourado</option><option>Curimba</option><option>Jundiá</option><option>Mandi</option><option>Matrinxã</option><option>Piranha</option></select></label>
             <div class="row2">
               <label>Peso (kg)<input id="p-peso" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Ex.: 2,4" required></label>
@@ -2242,7 +2271,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="aprenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/></svg><span>Aprenda<small data-txt-premium="Trilha completa liberada">Trilha completa · Premium</small></span></button>
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 23/12 — ranking bem à mostra</p>
+    <p class="versao-app">Versão 23/12 — foto do celular no Registrar captura e no Diário</p>
   </div>
 </div>
 
@@ -2399,6 +2428,73 @@ if(document.body){
       });
     }).observe(document.body,{childList:true,subtree:true});
   }
+}
+/* ---------- foto do celular (Registrar captura + Diário) ----------
+   Preview imediato via objectURL e redução no aparelho (foto de
+   celular vem com 8–50 MP: crua em dataURL trava/não mostra).
+   Aceita foto sem tipo MIME (galeria do Android às vezes manda
+   vazio/octet-stream) conferindo a extensão. cb.preview(url) na
+   hora; cb.pronta(dataUrlJpeg|null, previewUrl) depois de reduzir
+   (null = não deu pra reduzir, vale o preview); cb.erro(msg) se
+   nem foto é. Nada sai do aparelho. */
+function taPreparaFoto(file,maxLado,cb){
+  var nome=(file&&file.name)||'',tipo=(file&&file.type)||'';
+  var ehFoto=/^image\//.test(tipo)
+    ||((!tipo||tipo==='application/octet-stream')
+      &&/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(nome));
+  if(!file||!ehFoto){
+    cb.erro('Isso não parece uma foto, meu pescador. Toca de novo e escolhe a foto do peixe na câmera ou na galeria.');
+    return;
+  }
+  var previewUrl='';
+  try{previewUrl=URL.createObjectURL(file)}catch(e){}
+  if(previewUrl)cb.preview(previewUrl);
+  var terminou=false;
+  function pronta(dataUrl){
+    if(terminou)return;terminou=true;cb.pronta(dataUrl||null,previewUrl);
+  }
+  function reduz(fonte,largura,altura){
+    try{
+      if(!largura||!altura)return null;
+      var escala=Math.min(1,maxLado/Math.max(largura,altura));
+      var cv=document.createElement('canvas');
+      cv.width=Math.max(1,Math.round(largura*escala));
+      cv.height=Math.max(1,Math.round(altura*escala));
+      var ctx=cv.getContext('2d');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
+      ctx.drawImage(fonte,0,0,cv.width,cv.height);
+      var url=cv.toDataURL('image/jpeg',0.85);
+      return /^data:image\/jpeg;base64,.+/.test(url)?url:null;
+    }catch(e){return null}
+  }
+  function viaImg(){
+    if(!previewUrl){pronta(null);return}
+    var img=new Image(),feito=false;
+    var relogio=setTimeout(function(){if(!feito){feito=true;pronta(null)}},20000);
+    img.onload=function(){
+      if(feito)return;feito=true;clearTimeout(relogio);
+      pronta(reduz(img,img.naturalWidth||img.width,img.naturalHeight||img.height));
+    };
+    img.onerror=function(){
+      if(feito)return;feito=true;clearTimeout(relogio);pronta(null);
+    };
+    img.src=previewUrl;
+  }
+  if(window.createImageBitmap){
+    var tenta=function(opcoes){
+      try{return createImageBitmap(file,opcoes)}
+      catch(e){return Promise.reject(e)}
+    };
+    /* from-image respeita a orientação EXIF (foto em pé continua em pé) */
+    tenta({imageOrientation:'from-image'})
+      .catch(function(){return tenta(undefined)})
+      .then(function(bmp){
+        var url=reduz(bmp,bmp.width,bmp.height);
+        if(bmp.close)try{bmp.close()}catch(e){}
+        if(url)pronta(url);else viaImg();
+      })
+      .catch(function(){viaImg()});
+  }else viaImg();
 }
 var FOTO_PEIXE={
   traira:'assets/traira.jpg',piranha:'assets/piranha.jpg', 
@@ -4877,6 +4973,12 @@ function fotoSegura(v){
   return (typeof v==='string'&&v.length<2500000
     &&/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(v))?v:'';
 }
+/* foto da sessão que não deu pra reduzir fica em blob: deste aparelho;
+   mostra no registro, mas não entra no arquivo exportado */
+function fotoDiarioSrc(i){
+  var f=fotoSegura(i&&i.foto);if(f)return f;
+  return (i&&typeof i.foto==='string'&&/^blob:[^\s"'<>]+$/.test(i.foto))?i.foto:'';
+}
 function numClamp(v,padrao){
   var n=parseFloat(v);if(!isFinite(n))return padrao;
   return Math.min(100,Math.max(0,n));
@@ -4907,7 +5009,7 @@ function desenhaDiario(){
     +'<div><b>'+(maiorTam?maiorTam+' cm':'—')+'</b><span>maior tamanho</span></div>'
     +'<div><b>'+new Set(diarioItens.map(function(i){return i.peixe})).size+'</b><span>espécies diferentes</span></div>';
   box.innerHTML=diarioItens.length?diarioItens.map(function(i,idx){
-    return '<article class="card entry">'+(fotoSegura(i.foto)?'<img src="'+fotoSegura(i.foto)+'" alt="Foto da captura de '+esc(i.peixe)+'">':'')
+    return '<article class="card entry">'+(fotoDiarioSrc(i)?'<img src="'+fotoDiarioSrc(i)+'" alt="Foto da captura de '+esc(i.peixe)+'">':'')
       +'<div class="pad"><h3>'+esc(i.peixe)+'</h3><p>'
       +esc([i.data,i.peso?i.peso+' kg':'',i.tamanho?i.tamanho+' cm':'',i.isca,i.lugar].filter(Boolean).join(' · '))
       +(i.obs?'\n'+esc(i.obs):'')+'</p>'
@@ -4960,51 +5062,78 @@ function montaFerramentas(){
       +'<div class="field"><label for="d-tamanho">Tamanho (cm)</label><input id="d-tamanho" type="number" step="1" min="0" inputmode="numeric" placeholder="42"></div></div>'
       +'<div class="row2"><div class="field"><label for="d-isca">Isca</label><input id="d-isca" placeholder="Ex.: zara, lambari vivo"></div>'
       +'<div class="field"><label for="d-lugar">Lugar</label><input id="d-lugar" placeholder="Ex.: ponta de capim da represa"></div></div>'
-      +'<div class="field"><label for="d-foto">Foto da captura</label><input id="d-foto" type="file" accept="image/*">'
-      +'<img class="photo-prev" id="d-foto-prev" alt="Foto escolhida da captura"></div>'
+      +'<div class="field"><span class="field-lbl">Foto da captura</span>'
+      +'<div class="foto-box" id="d-foto-box"><img class="photo-prev" id="d-foto-prev" alt="Foto escolhida da captura">'
+      +'<span class="foto-box-txt" id="d-foto-txt">Tocar pra tirar ou escolher a foto<small>Câmera ou galeria do celular</small></span>'
+      +'<input id="d-foto" type="file" accept="image/*" aria-label="Tirar ou escolher a foto da captura">'
+      +'<button type="button" class="foto-remover" id="d-foto-remover" hidden>Remover foto</button></div></div>'
       +'<div class="field"><label for="d-obs">Observação</label><textarea id="d-obs" placeholder="Horário, água, como bateu…"></textarea></div>'
       +'<button class="btn btn-sun" type="submit" style="justify-content:center">Registrar captura</button></form>'
       +'<div class="io-row"><button class="btn btn-line" type="button" id="diario-export">Exportar diário</button>'
       +'<label class="btn btn-line file-btn">Importar diário<input type="file" accept="application/json" id="diario-import"></label></div>'
       +'<p class="lede" style="margin-top:10px">O registro fica nesta sessão do app. Exporta o arquivo pra guardar tuas capturas e importa quando voltar.</p>'
       +'<div id="diario-lista"></div>';
-    var fotoData='';
+    var fotoData='',fotoTokenD=0,fotoProcessando=false,fotoPreviewFalhouD=false;
+    var dPrev=$('#d-foto-prev'),dTxt=$('#d-foto-txt'),dRemover=$('#d-foto-remover');
+    var D_TXT_ORIGINAL=dTxt.innerHTML;
+    dPrev.addEventListener('error',function(){fotoPreviewFalhouD=true});
+    function limpaFotoDiario(){
+      fotoTokenD++;fotoData='';fotoProcessando=false;fotoPreviewFalhouD=false;
+      var inp=$('#d-foto');if(inp)inp.value='';
+      dPrev.classList.remove('on');dPrev.removeAttribute('src');
+      dRemover.hidden=true;dTxt.innerHTML=D_TXT_ORIGINAL;
+    }
+    dRemover.addEventListener('click',function(e){
+      e.stopPropagation();limpaFotoDiario();
+    });
     var hoje=new Date();
     $('#d-data').value=hoje.getFullYear()+'-'+('0'+(hoje.getMonth()+1)).slice(-2)
       +'-'+('0'+hoje.getDate()).slice(-2);
     $('#d-foto').addEventListener('change',function(){
-      var f=this.files&&this.files[0];if(!f)return;
-      if(!/^image\//.test(f.type)){toast('Escolhe uma foto, meu pescador.');return}
-      var url=URL.createObjectURL(f),img=new Image();
-      img.onload=function(){
-        try{
-          var escala=Math.min(1,1280/Math.max(img.width,img.height));
-          var cv=document.createElement('canvas');
-          cv.width=Math.max(1,Math.round(img.width*escala));
-          cv.height=Math.max(1,Math.round(img.height*escala));
-          cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-          fotoData=cv.toDataURL('image/jpeg',0.82);
-        }catch(e){fotoData=''}
-        URL.revokeObjectURL(url);
-        var prev=$('#d-foto-prev');
-        if(fotoData){prev.src=fotoData;prev.classList.add('on')}
-        else toast('Não consegui usar essa foto. Tenta outra.');
-      };
-      img.onerror=function(){URL.revokeObjectURL(url);
-        toast('Não consegui usar essa foto. Tenta outra.')};
-      img.src=url;
+      var f=this.files&&this.files[0];
+      this.value=''; /* escolher a mesma foto de novo também dispara */
+      if(!f)return;
+      var token=++fotoTokenD;
+      fotoData='';fotoProcessando=true;fotoPreviewFalhouD=false;
+      dTxt.innerHTML='Carregando a foto…<small>Foto grande de celular é reduzida aqui no aparelho, sem travar</small>';
+      taPreparaFoto(f,1280,{
+        preview:function(url){
+          if(token!==fotoTokenD)return;
+          fotoData=url;dPrev.src=url;dPrev.classList.add('on');dRemover.hidden=false;
+        },
+        pronta:function(dataUrl,previewUrl){
+          if(token!==fotoTokenD)return;
+          fotoProcessando=false;
+          if(dataUrl){
+            fotoData=dataUrl;dPrev.src=dataUrl;
+            dPrev.classList.add('on');dRemover.hidden=false;
+          }else if(fotoPreviewFalhouD||!previewUrl){
+            limpaFotoDiario();
+            toast('Não consegui abrir essa foto neste aparelho. Tenta outra foto, ou tira uma nova na hora.');
+            return;
+          }
+          dTxt.innerHTML='Foto pronta — tocar pra trocar<small>Câmera ou galeria do celular</small>';
+        },
+        erro:function(msg){
+          if(token!==fotoTokenD)return;
+          fotoProcessando=false;limpaFotoDiario();toast(msg);
+        }
+      });
     });
     $('#diario-form').addEventListener('submit',function(e){
       e.preventDefault();
+      if(fotoProcessando){toast('Espera a foto terminar de carregar, meu pescador.');return}
       diarioItens.unshift({peixe:$('#d-peixe').value.trim(),data:$('#d-data').value,
         peso:$('#d-peso').value,tamanho:$('#d-tamanho').value,isca:$('#d-isca').value.trim(),
         lugar:$('#d-lugar').value.trim(),obs:$('#d-obs').value.trim(),foto:fotoData});
-      fotoData='';this.reset();$('#d-foto-prev').classList.remove('on');
+      this.reset();limpaFotoDiario();
       desenhaDiario();toast('Captura registrada no teu diário.');
     });
     $('#diario-export').addEventListener('click',function(){
       if(!diarioItens.length){toast('Registra uma captura primeiro.');return}
-      baixaArquivo('traiaapp-diario.json',diarioItens);});
+      baixaArquivo('traiaapp-diario.json',diarioItens.map(function(i){
+        var copia=Object.assign({},i);copia.foto=fotoSegura(i.foto);return copia;
+      }));});
     $('#diario-import').addEventListener('change',function(){
       leArquivo(this,function(dados){
         var limpo=limpaDiarioImportado(dados);
@@ -6804,23 +6933,59 @@ if(saiuDaConta()){
       document.getElementById('p-rank-mensal').hidden=r.dataset.prank!=='mensal';
       document.getElementById('p-rank-recorde').hidden=r.dataset.prank!=='recorde';}
   });
-  var foto=document.getElementById('p-foto'),fotoUrl='';
+  var foto=document.getElementById('p-foto'),fotoUrl='',fotoToken=0,
+      fotoPronta=false,fotoPreviewFalhou=false;
+  var fotoPrev=document.getElementById('p-foto-prev'),
+      fotoTxt=document.getElementById('p-foto-txt'),
+      fotoRemover=document.getElementById('p-foto-remover');
+  var FOTO_TXT_ORIGINAL=fotoTxt.innerHTML;
+  fotoPrev.addEventListener('error',function(){fotoPreviewFalhou=true});
+  function limpaFotoRanking(){
+    fotoToken++;fotoUrl='';fotoPronta=false;fotoPreviewFalhou=false;
+    foto.value='';fotoPrev.hidden=true;fotoPrev.removeAttribute('src');
+    fotoRemover.hidden=true;fotoTxt.innerHTML=FOTO_TXT_ORIGINAL;
+  }
+  fotoRemover.addEventListener('click',function(e){
+    e.stopPropagation();limpaFotoRanking();
+  });
   foto.addEventListener('change',function(){
-    var f=foto.files&&foto.files[0];if(!f)return;
-    var rd=new FileReader();
-    rd.onload=function(){fotoUrl=rd.result;
-      var box=document.getElementById('p-foto-box');
-      var old=box.querySelector('img');if(old)old.remove();
-      var img=document.createElement('img');img.src=fotoUrl;img.alt='Foto da tua captura';
-      box.insertBefore(img,box.firstChild);
-      document.getElementById('p-foto-txt').innerHTML='Foto escolhida — tocar pra trocar<small>Sem foto a captura não entra no ranking</small>';};
-    rd.readAsDataURL(f);
+    var f=foto.files&&foto.files[0];
+    foto.value=''; /* escolher a mesma foto de novo também dispara */
+    if(!f)return;
+    var token=++fotoToken,erro=document.getElementById('p-erro');
+    fotoUrl='';fotoPronta=false;fotoPreviewFalhou=false;
+    erro.classList.remove('on');
+    fotoTxt.innerHTML='Carregando a foto…<small>Foto grande de celular é reduzida aqui no aparelho, sem travar</small>';
+    taPreparaFoto(f,1600,{
+      preview:function(url){
+        if(token!==fotoToken)return;
+        fotoUrl=url;fotoPrev.src=url;fotoPrev.hidden=false;fotoRemover.hidden=false;
+      },
+      pronta:function(dataUrl,previewUrl){
+        if(token!==fotoToken)return;
+        if(dataUrl){
+          fotoUrl=dataUrl;fotoPrev.src=dataUrl;
+          fotoPrev.hidden=false;fotoRemover.hidden=false;
+        }else if(fotoPreviewFalhou||!previewUrl){
+          limpaFotoRanking();
+          erro.textContent='Não consegui abrir essa foto neste aparelho. Tenta outra foto, ou tira uma nova na hora.';
+          erro.classList.add('on');return;
+        }
+        fotoPronta=true;
+        fotoTxt.innerHTML='Foto pronta — tocar pra trocar<small>Sem foto a captura não entra no ranking</small>';
+      },
+      erro:function(msg){
+        if(token!==fotoToken)return;
+        limpaFotoRanking();erro.textContent=msg;erro.classList.add('on');
+      }
+    });
   });
   document.getElementById('p-form').addEventListener('submit',function(e){
     e.preventDefault();
     var erro=document.getElementById('p-erro');
     var esp=document.getElementById('p-esp').value;
     var peso=document.getElementById('p-peso').value;
+    if(fotoUrl&&!fotoPronta&&fotoPreviewFalhou){erro.textContent='Espera a foto terminar de carregar pra registrar.';erro.classList.add('on');return}
     if(!fotoUrl){erro.textContent='Falta a foto do peixe — ela é obrigatória pra captura entrar no ranking.';erro.classList.add('on');return}
     if(!peso||+peso<=0){erro.textContent='Escreve o peso do peixe em kg pra registrar.';erro.classList.add('on');return}
     erro.classList.remove('on');
