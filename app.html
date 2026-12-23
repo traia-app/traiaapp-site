@@ -1027,10 +1027,17 @@ html.not-premium .premium-slot{display:none!important}
 .md-sec[open] .md-sec-go{transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.md-sec-go{transition:none}}
 .md-sec-body{padding:2px 15px 14px;border-top:1px solid var(--line)}
-.md-sec-thumb{flex:none;width:54px;height:54px;border-radius:12px;object-fit:cover;display:block}
-.md-sec-title{flex:1;min-width:0}
+/* seletor forte de propósito: ".premium-md .md img{width:100%}" (foto
+   grande do corpo) vencia a miniatura e ela ocupava o card fechado
+   inteiro, espremendo título/descrição na borda direita */
+.md-sec summary>img.md-sec-thumb{flex:0 0 54px;width:54px;height:54px;max-width:54px;
+  margin:0;border-radius:12px;object-fit:cover;display:block}
+.md-sec summary{min-width:0}
+.md-sec-title{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+@media(max-width:420px){.md-sec summary>img.md-sec-thumb{flex-basis:48px;width:48px;height:48px;max-width:48px}}
 .md-foto-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
-.md-foto-strip img{width:100%;max-width:100%;min-width:0;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.premium-md .md .md-foto-strip img,.md-foto-strip img{width:100%;max-width:100%;min-width:0;
+  height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block;margin:0}
 @media(max-width:420px){
   .cond-grid{grid-template-columns:repeat(2,1fr)}
   .plans{grid-template-columns:1fr}
@@ -3361,6 +3368,10 @@ function mdHtml(md,opts){
           +'<div class="md-sec-body">'+mdBlocos(preTxt)+'</div></details>'
         :mdBlocos(preTxt);
       html+=secs.map(function(sec,idx){
+        /* contagem certa no título do tópico: são 3 receitas por peixe
+           (42 no total); o texto do servidor já veio "4 receitas" */
+        if(opts.key==='receitas')
+          sec.title=sec.title.replace(/\b\d+\s+receitas?\b/gi,'3 receitas');
         /* foto local do peixe: o texto do servidor não traz foto nenhuma */
         var thumb='',fotosSec='';
         if(opts.key==='receitas'||opts.key==='peixes'){
@@ -3435,7 +3446,9 @@ function blocoPremiumMd(md,titulo,sub,opts,tag){
           +(i===0?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+f[1]+'</button>'}).join('')
       +'</div><input class="prem-search" type="search" '
       +'placeholder="Buscar receita… ex.: moqueca, frito, caldo" aria-label="Buscar receita" data-prem-search>'
-      +'<p class="prem-count" data-prem-count>'+r.sections+' tópicos de receitas · toca pra abrir</p>'
+      +'<p class="prem-count" data-prem-count>'+(r.sections===14
+        ?'42 receitas · 14 peixes, 3 por peixe · toca pra abrir'
+        :r.sections+' tópicos de receitas · toca pra abrir')+'</p>'
       +'<div class="empty prem-empty" data-prem-empty hidden><b>Nenhuma receita nesse filtro</b>Tenta outra busca ou volta pra “Todas”.</div></div>';
   return '<div class="card lure premium-md"><div class="pad">'
     +'<span class="tag">'+esc(tag||'Premium liberado')+'</span>'
@@ -3983,19 +3996,26 @@ function renderReceitasEstruturadas(lista){
       +(mdItem?'<div class="md">'+mdHtml(limpaMdInterno(mdItem,'receitas'),{sections:true}).html+'</div>':'')
       +'</div></details>';
   }
+  /* 3 receitas por peixe, 42 no total: se o servidor mandar uma 4ª
+     repetida/intrusa num peixe, ela não entra nem na contagem */
+  var gruposExibidos=ordemGrupos.map(function(slug){
+    var ordenadas=grupos[slug].slice().sort(function(a,b){
+      var na=normTxtPrem(campoTexto(a,['level','nivel'])),
+          nb=normTxtPrem(campoTexto(b,['level','nivel']));
+      return (na.indexOf('caprichada')>-1?1:0)-(nb.indexOf('caprichada')>-1?1:0);});
+    return {slug:slug,itens:NOMES[slug]?ordenadas.slice(0,3):ordenadas};
+  });
+  var totalExibido=gruposExibidos.reduce(function(s,g){return s+g.itens.length},0);
   return '<div class="prem-toolbar"><div class="chips" role="group" aria-label="Filtrar receitas">'
     +[['todas','Todas'],['beira','Na beira do rio'],['rancho','No rancho'],
       ['simples','Simples'],['caprichada','Mais caprichada'],['crianca','Pouca espinha']]
       .map(function(f,i){return '<button type="button" data-prem-filter="'+f[0]+'"'
         +(i===0?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+f[1]+'</button>'}).join('')
     +'</div><input class="prem-search" type="search" placeholder="Buscar receita ou peixe… ex.: moqueca, tilápia, caldo" aria-label="Buscar receita" data-prem-search>'
-    +'<p class="prem-count" data-prem-count>'+itens.length+' receitas · organizadas por peixe, com foto real do prato</p>'
+    +'<p class="prem-count" data-prem-count>'+totalExibido+' receitas · organizadas por peixe, com foto real do prato</p>'
     +'<div class="empty prem-empty" data-prem-empty hidden><b>Nenhuma receita nesse filtro</b>Tenta outra busca ou volta pra “Todas”.</div></div>'
-    +ordemGrupos.map(function(slug){
-      var doPeixe=grupos[slug].slice().sort(function(a,b){
-        var na=normTxtPrem(campoTexto(a,['level','nivel'])),
-            nb=normTxtPrem(campoTexto(b,['level','nivel']));
-        return (na.indexOf('caprichada')>-1?1:0)-(nb.indexOf('caprichada')>-1?1:0);});
+    +gruposExibidos.map(function(g){
+      var slug=g.slug,doPeixe=g.itens;
       var nomeGrupo=NOMES[slug]||campoTexto(doPeixe[0],['peixe','fish'])||'Outras receitas';
       return '<div class="prem-sec" data-prem-sec><h3 style="margin-top:22px">'
         +esc(nomeGrupo)+' <span class="tag">'+doPeixe.length
