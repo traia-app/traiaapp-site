@@ -116,6 +116,17 @@ h2{font-size:clamp(1.7rem,5.4vw,2.6rem);margin:.35rem 0 .6rem}
 .plan h3{font-size:1.05rem;color:#fff}
 .plan .valor{font-size:clamp(2rem,8vw,2.7rem);margin:4px 0 2px}
 .plan p{color:#cfe3d4;font-size:.95rem}
+a.plan{display:block;text-decoration:none;color:#fff;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+a.plan:hover,a.plan:focus-visible{border-color:var(--lima);background:rgba(158,211,106,.14);outline:none}
+a.plan:focus-visible{box-shadow:0 0 0 3px rgba(158,211,106,.55)}
+.plan-cta{display:flex;align-items:center;justify-content:center;text-align:center;background:var(--laranja);color:#fff;font-weight:800;font-size:1rem;line-height:1.3;padding:15px 14px;border-radius:999px;margin-top:16px;min-height:54px;box-shadow:0 8px 22px rgba(232,93,4,.35)}
+.plan.destaque .plan-cta{background:var(--verde);box-shadow:0 8px 22px rgba(21,115,71,.4)}
+.plan-cta small{display:block;font-weight:600;font-size:.82rem;opacity:.94}
+.how-pay{display:grid;gap:8px;text-align:left;max-width:460px;margin:18px auto 0;color:#d7e8dc;font-weight:600;font-size:.96rem}
+.how-pay li{list-style:none;padding-left:34px;position:relative}
+.price-card .how-pay li::before{content:none}
+.how-pay li b{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--lima);color:var(--rio2);display:grid;place-items:center;font-size:.85rem}
+#preco{scroll-margin-top:76px}
 @media(min-width:560px){.plans{grid-template-columns:1fr 1fr}}
 .garantia{display:grid;gap:12px;margin-top:22px}
 .garantia .card{padding:18px}
@@ -352,7 +363,7 @@ footer nav a{color:#cfe3d4;font-weight:600}
 
 <header class="topbar"><div class="wrap">
   <div class="logo">Traia<span>App</span></div>
-  <div class="top-price"><span>Premium <b>R$14,90/mês</b></span><a class="top-cta" href="#preco">Quero entrar</a></div>
+  <div class="top-price"><span>Premium <b>R$14,90/mês</b></span><a class="top-cta" href="https://traia-app.github.io/traiaapp-site/app.html#plano">Quero assinar</a></div>
 </div>
 <nav class="topnav" aria-label="Seções da página"><div class="wrap">
   <a href="#trailer">Trailer</a><a href="#achadinhos">Achadinhos</a><a href="#clima">Hoje vale a pena?</a><a href="#peixes">Peixes</a><a href="#receitas">Receitas</a><a href="#grave">Grave sua pescaria</a><a href="#preco">Preço</a><a href="#faq">Dúvidas</a>
@@ -513,12 +524,13 @@ footer nav a{color:#cfe3d4;font-weight:600}
     </div>
     <div class="trailer-controls">
       <button class="btn-ghost" id="trailerToggle" type="button" aria-label="Pausar o trailer">&#10074;&#10074; Pausar trailer</button>
-      <a class="btn" href="#preco">Ver os planos</a>
+      <a class="btn" href="https://traia-app.github.io/traiaapp-site/app.html#plano">Quero assinar</a>
     </div>
   </div>
   <div class="hero-cta">
     <div class="price-pill"><span>Premium</span><b>R$14,90</b><span>/m&ecirc;s</span><span class="pix-note">ou Pix anual R$119,90</span></div>
-    <a class="btn" href="#preco">Quero o TraiaApp Premium</a>
+    <a class="btn" href="https://traia-app.github.io/traiaapp-site/app.html#plano">Quero assinar o Premium</a>
+    <p class="pix-note" style="margin-top:10px">Toca e já cai na tela de pagamento: entra ou cria sua conta e escolhe cartão R$14,90/mês ou Pix anual R$119,90.</p>
     <ul class="hero-points">
       <li>Sem teste gr&aacute;tis: voc&ecirc; v&ecirc; tudo aqui e decide</li>
       <li>7 dias de garantia</li>
@@ -632,17 +644,19 @@ footer nav a{color:#cfe3d4;font-weight:600}
   <div class="price-card">
     <p style="font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.8rem;color:#cfe3d4">TraiaApp Premium — escolha como pagar</p>
     <div class="plans">
-      <div class="plan">
+      <a class="plan" href="https://traia-app.github.io/traiaapp-site/app.html?plano=cartao#plano" aria-label="Assinar no cartão de crédito, R$14,90 por mês">
         <h3>Cartão de crédito</h3>
         <div class="valor">R$14,90<small>/mês</small></div>
         <p>Assinatura recorrente: cobra todo mês no cartão, sem você precisar lembrar. Cancela quando quiser, sem multa.</p>
-      </div>
-      <div class="plan destaque">
+        <span class="plan-cta"><span>Assinar no cartão — R$14,90/mês<small>Abre a tela de pagamento do app</small></span></span>
+      </a>
+      <a class="plan destaque" href="https://traia-app.github.io/traiaapp-site/app.html?plano=pix#plano" aria-label="Assinar no Pix anual, R$119,90 por ano">
         <span class="tag">Mais econômico</span>
         <h3>Pix anual</h3>
         <div class="valor">R$119,90<small>/ano</small></div>
         <p>Um Pix só e você garante <strong>12 meses</strong> de Premium — sai por <strong>R$9,99/mês</strong>, sem cobrança mensal.</p>
-      </div>
+        <span class="plan-cta"><span>Assinar no Pix anual — R$119,90<small>Abre a tela de pagamento do app</small></span></span>
+      </a>
     </div>
     <p style="color:#cfe3d4;font-size:.95rem">Os dois planos liberam o Premium completo, igualzinho. Sem teste grátis: você já viu aqui tudo que tem dentro, e ainda tem 7 dias de garantia.</p>
     <ul>
@@ -654,13 +668,17 @@ footer nav a{color:#cfe3d4;font-weight:600}
       <li>Diário, meus pontos e trilha do iniciante</li>
       <li>Atualizações constantes: mais peixes, achadinhos e receitas, sem custo extra</li>
     </ul>
-    <a class="btn" href="#obrigado">Quero assinar o Premium</a>
-    <p style="margin-top:14px;color:#cfe3d4;font-size:.92rem">Sem teste grátis e sem amostra: você já viu aqui tudo que tem dentro. A assinatura ainda não abriu: o pagamento entra nesta página na abertura, nos preços de lançamento — cartão R$14,90/mês ou Pix anual R$119,90.</p>
+    <ol class="how-pay">
+      <li><b>1</b>Toca no plano que você quer: cartão ou Pix anual.</li>
+      <li><b>2</b>No app, entra ou cria sua conta rapidinho.</li>
+      <li><b>3</b>Paga e o Premium libera na sua conta.</li>
+    </ol>
+    <p style="margin-top:14px;color:#cfe3d4;font-size:.92rem">Sem teste grátis: você já viu aqui tudo que tem dentro, e ainda tem 7 dias de garantia.</p>
   </div>
   <div class="garantia">
     <div class="card"><h3>7 dias de garantia</h3><p>Assinou e não era pra você? Em até 7 dias, pede o reembolso e devolvemos seu dinheiro.</p></div>
     <div class="card"><h3>Cancela fácil</h3><p>No cartão, sem multa e sem fidelidade: cancelou, não renova. No Pix anual, você já garantiu os 12 meses de uma vez.</p></div>
-    <div class="card"><h3>Preço de lançamento</h3><p>Cartão R$14,90/mês ou Pix anual R$119,90 pra quem entra agora. Se o preço subir depois, quem já é assinante fica no valor antigo.</p></div>
+    <div class="card"><h3>Preço fechado</h3><p>Cartão R$14,90/mês ou Pix anual R$119,90 — é esse o preço, sem pegadinha. Você escolhe como pagar na tela de pagamento do app.</p></div>
     <div class="card"><h3>Suporte da assinatura</h3><p>Cancelamento e reembolso são pedidos pelo canal informado na sua assinatura, com confirmação do pedido — nada de ficar sem saber se chegou.</p></div>
     <div class="card"><h3>100% online, Brasil inteiro</h3><p>Não tem loja física pra você ir: o TraiaApp abre no seu celular, pra rios e represas de qualquer cidade do Brasil.</p></div>
   </div>
@@ -669,7 +687,7 @@ footer nav a{color:#cfe3d4;font-weight:600}
 <section id="faq" style="padding-top:10px"><div class="wrap">
   <p class="kicker">Perguntas de pescador</p>
   <h2>Antes de assinar, tira a dúvida</h2>
-  <details><summary>Quais são os planos e como pago?</summary><p>São dois jeitos de assinar o mesmo Premium completo. <strong>Cartão de crédito: R$14,90/mês</strong>, em assinatura recorrente que cobra sozinha todo mês e você cancela quando quiser. <strong>Pix anual: R$119,90 por 12 meses</strong> (sai R$9,99/mês) — um Pix só, sem cobrança mensal, e o ano inteiro fica garantido. Você escolhe na hora de assinar.</p></details>
+  <details><summary>Quais são os planos e como pago?</summary><p>São dois jeitos de assinar o mesmo Premium completo. <strong>Cartão de crédito: R$14,90/mês</strong>, em assinatura recorrente que cobra sozinha todo mês e você cancela quando quiser. <strong>Pix anual: R$119,90 por 12 meses</strong> (sai R$9,99/mês) — um Pix só, sem cobrança mensal, e o ano inteiro fica garantido. Pra assinar, toca em <strong>“Quero assinar”</strong> ou direto no card do plano aqui na página: você cai na tela de pagamento do TraiaApp, entra ou cria sua conta e escolhe cartão ou Pix.</p></details>
   <details><summary>Tem teste grátis?</summary><p>Não. A gente prefere mostrar tudo nesta página — achadinhos, peixes, receitas, clima e o tutorial de vídeo — pra você decidir com o olho aberto. E você ainda tem 7 dias de garantia depois de assinar, nos dois planos.</p></details>
   <details><summary>Os achadinhos são de qual loja?</summary><p>Só do Mercado Livre, onde a gente tem link de afiliado (#publi). Você paga o mesmo preço do anúncio. A lista tem mais de 60 produtos, está sempre se atualizando e é revisada de 5 em 5 dias: preço e disponibilidade conferidos.</p></details>
   <details><summary>O clima é medido no rio?</summary><p>Não — é estimativa pelo clima da sua cidade e região, rotulada como estimativa. Serve pra decidir se vale sair de casa, não substitui olhar o céu na beira do rio.</p></details>
@@ -679,17 +697,6 @@ footer nav a{color:#cfe3d4;font-weight:600}
   <details><summary>Como falo com o suporte?</summary><p>Cancelamento e reembolso são pedidos pelo canal informado na sua assinatura, e você recebe a confirmação do pedido. A garantia de 7 dias vale a partir da primeira compra, nos dois planos.</p></details>
   <details><summary>Meus pontos de pesca ficam privados?</summary><p>Ficam. Diário e Meus pontos são seus e privados: ponto seu não aparece pra outro pescador. A localização, quando usada, serve só pra estimar o clima da sua cidade. Detalhe completo na <a href="#privacidade">política de privacidade</a>.</p></details>
   <details><summary>Como cancelo?</summary><p>No plano de cartão (R$14,90/mês), direto na sua assinatura, sem multa e sem fidelidade — cancelou, não renova. No Pix anual (R$119,90), os 12 meses já estão pagos e garantidos. E nos primeiros 7 dias, em qualquer plano, se não gostar, pede reembolso total.</p></details>
-</div></section>
-
-<section id="obrigado" hidden><div class="wrap" style="max-width:720px">
-  <p class="kicker">Obrigado, pescador</p>
-  <h2>Obrigado pelo interesse — nada foi registrado ainda</h2>
-  <p class="lead">A assinatura ainda não abriu, então <strong>nada foi cobrado, nenhum contato foi salvo</strong> e nenhum dado de pagamento foi pedido. Quando abrir, o pagamento entra nesta página nos preços de lançamento: <strong>cartão R$14,90/mês</strong> ou <strong>Pix anual R$119,90</strong>, com 7 dias de garantia.</p>
-  <ul class="checks">
-    <li>Volta e confere os <a href="#achadinhos">achadinhos</a> e as <a href="#peixes">fichas dos peixes</a> com calma</li>
-    <li>Tira qualquer dúvida no <a href="#faq">perguntas de pescador</a></li>
-    <li>Revisa os <a href="#preco">dois planos</a> e escolhe o seu quando abrir</li>
-  </ul>
 </div></section>
 
 <section id="privacidade" style="padding-top:10px"><div class="wrap" style="max-width:820px">
@@ -715,7 +722,7 @@ footer nav a{color:#cfe3d4;font-weight:600}
   <h2>A próxima fisgada pode custar menos<br>e render mais.</h2>
   <p class="lead">Mais de 60 achadinhos conferidos e sempre se atualizando, mais de 10 tipos de peixes com ficha completa e mais de 40 receitas de rancho, tudo sempre se atualizando, clima do dia e o método de quem já fez 6,3 milhões de views pescando — e crescendo sempre, com mais peixes, achadinhos e receitas entrando direto.</p>
   <div class="price-pill" style="margin-bottom:18px"><span>Premium</span><b>R$14,90</b><span>/mês</span></div><br>
-  <a class="btn" href="#preco">Quero o TraiaApp Premium</a>
+  <a class="btn" href="https://traia-app.github.io/traiaapp-site/app.html#plano">Quero assinar o Premium</a>
   <p style="margin-top:14px;color:#9db8a8;font-size:.92rem">7 dias de garantia · cancela quando quiser</p>
 </div></section>
 
@@ -726,18 +733,16 @@ footer nav a{color:#cfe3d4;font-weight:600}
 
 <div class="sticky-cta">
   <div class="p">Premium<b>R$14,90/mês</b></div>
-  <a class="btn" href="#preco">Quero entrar</a>
+  <a class="btn" href="https://traia-app.github.io/traiaapp-site/app.html#plano">Quero assinar</a>
 </div>
 
 <script>
 (function(){
-  var known={inicio:1,trailer:1,achadinhos:1,clima:1,peixes:1,receitas:1,grave:1,preco:1,faq:1,privacidade:1,obrigado:1,"nao-encontrado":1};
+  var known={inicio:1,trailer:1,achadinhos:1,clima:1,peixes:1,receitas:1,grave:1,preco:1,faq:1,privacidade:1,"nao-encontrado":1};
   function route(){
     var id=(location.hash||"").replace("#","");
-    var ob=document.getElementById("obrigado"), nf=document.getElementById("nao-encontrado");
-    ob.hidden = id!=="obrigado";
+    var nf=document.getElementById("nao-encontrado");
     nf.hidden = !(id && !known[id]);
-    if(id==="obrigado") ob.scrollIntoView();
     if(id && !known[id]) nf.scrollIntoView();
   }
   window.addEventListener("hashchange",route); route();
