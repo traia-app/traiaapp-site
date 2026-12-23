@@ -510,6 +510,9 @@ html.is-premium .top-cta{display:none}
 .audience .historia{margin-top:16px;display:grid;gap:10px}
 .audience .historia p{color:#ffe9d6;font-size:.94rem;font-weight:600;line-height:1.6}
 .grave-historia .audience{margin-top:14px}
+/* sem conteúdo do servidor (deslogado, carregando ou erro), o card
+   da história nem aparece: nada de casca marrom vazia na tela */
+.grave-historia:not(:has([data-premium-html]:not(:empty))){display:none!important}
 .grave-historia .pattern-grid{margin-top:0}
 .chart{margin-top:18px;border-top:1px solid rgba(255,255,255,.22);padding-top:16px}
 .chart h3{font-size:1.08rem;margin-bottom:4px}
@@ -1086,6 +1089,9 @@ html.premium-loaded-peixes .sample-peixes{display:none!important}
 .clima-cidades{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
 .clima-cidades button{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);
   color:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:.88rem}
+.clima-cidades .cidade-status{color:#d7ece3;font-weight:700;font-size:.9rem;
+  line-height:1.45;flex:1 1 100%}
+.clima-cidades:empty{display:none}
 .clima-out{margin-top:15px}
 .clima-out:empty{display:none}
 .clima-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
@@ -1225,6 +1231,20 @@ body.sheet-open{overflow:hidden}
 .hoje-sec>h3{font-size:1.12rem;font-weight:800;margin-bottom:4px}
 .hoje-sec>p{font-size:.9rem}
 .hoje-temp-big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px}
+/* gráfico de temperatura por hora + próximos dias (Home, clima real) */
+.temp-chart{margin-top:16px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:14px 12px 10px}
+.temp-chart h3{font-size:1.02rem!important;margin:0 2px 2px!important}
+.temp-chart .tc-sub{color:#d7ece3;font-size:.85rem;font-weight:700;margin:0 2px 6px}
+.temp-chart svg.tc-svg{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.tc-dias{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;
+  border-top:1px solid rgba(255,255,255,.18);margin-top:8px;padding-top:10px}
+.tc-dia{text-align:center;color:#e6f3ee;font-weight:700;font-size:.8rem;line-height:1.35}
+.tc-dia svg{display:block;margin:3px auto;width:26px;height:26px}
+.tc-dia b{color:#fff}
+.tc-dia span{color:#bfe0d5}
+.tc-dia.hoje{background:rgba(255,255,255,.12);border-radius:12px;padding:4px 0}
+@media(max-width:560px){.tc-dias{grid-template-columns:repeat(4,1fr);row-gap:10px}}
 .hoje-temp-big b{font-family:"Bricolage Grotesque",sans-serif;font-size:3rem;line-height:1}
 .hoje-temp-big span{font-weight:800;color:#e6f3ee}
 .hoje-notas{display:grid;gap:8px;margin-top:12px}
@@ -1912,8 +1932,8 @@ body.sheet-open{overflow:hidden}
       <button class="teaser rec-teaser" type="button" data-goto="grave" style="margin-bottom:16px">
         <span class="rec-dot"><i></i> REC · PREMIUM</span>
         <b style="margin-top:11px">Grave sua pescaria</b>
-        <p>Está com dificuldade de fazer seus vídeos? Aprende com quem já viralizou pescando: <b>mais de 6,3 milhões de views só pescando</b>, 11 vídeos acima de 100 mil — mais o tutorial completo pra iPhone e Android.</p>
-        <span class="go">Aprender com quem já viralizou →</span>
+        <p>Está com dificuldade de fazer seus vídeos? Aqui tem o tutorial completo, no Premium.</p>
+        <span class="go">Ver o tutorial no Premium →</span>
       </button>
       <button class="teaser tucu-teaser" type="button" data-goto="tucunare" style="margin-bottom:16px">
         <span class="tag sun">Premium · Trilha completa</span>
@@ -1965,19 +1985,13 @@ body.sheet-open{overflow:hidden}
     <section class="screen" id="scr-grave">
       <h2>Grave sua pescaria</h2>
       <p class="lede">Está com dificuldade de fazer seus vídeos? Aqui tem o tutorial completo.</p>
-      <div class="grave-historia">
+      <!-- história do Grave: só Premium logado, e só com o que vem do
+           servidor (autor, história e padrão). Deslogado/grátis não vê
+           card, número nem nome aqui — só a chamada curta e o cadeado. -->
+      <div class="grave-historia premium-only">
         <div class="audience">
           <div class="who-line">
-            <span class="handle sales-only">Quem já viralizou pescando</span>
-            <small class="sales-only">história real, número conferido</small>
             <span data-premium-html="grave_autor"></span>
-          </div>
-          <p class="mega">+6,3 <em>milhões</em></p>
-          <p class="mega-sub">de visualizações só nos vídeos de pesca — <b>6.333.197</b> somadas em <b>121 vídeos</b> de pesca, gravados na beira do rio, com o celular na mão e o peixe na outra.</p>
-          <div class="aud-stats">
-            <div><b>4 vídeos</b><span>acima de 700 mil visualizações</span></div>
-            <div><b>936.718</b><span>no maior vídeo de pesca</span></div>
-            <div><b>11 vídeos</b><span>acima de 100 mil visualizações</span></div>
           </div>
           <div data-premium-html="grave_historia"></div>
         </div>
@@ -2098,14 +2112,9 @@ body.sheet-open{overflow:hidden}
         <p class="buy-fine">Pagamento pelo Mercado Pago, com tua conta do TraiaApp. Sem teste grátis e sem preço riscado: é esse o preço. Toca num dos dois cards pra assinar.</p>
       </div>
       <div class="hook-premium sales-only">
-        <span class="rec-dot"><i></i> O GANCHO DO PREMIUM</span>
-        <h3>Aprende a gravar com quem já <em>viralizou pescando</em></h3>
-        <p>Está com dificuldade de fazer seus vídeos? No Premium, quem já viralizou pescando ensina o caminho dos vídeos de pesca que explodiram na internet: <b>o gancho dos primeiros segundos, a virada e o horário de postar</b> — com o tutorial completo pra iPhone e Android, só com o celular que tu já tem. Sem promessa de viralizar: método de quem já fez, pra tu repetir até acertar.</p>
-        <div class="hook-stats">
-          <div><b>+6,3 milhões</b><span>de views só nos vídeos de pesca</span></div>
-          <div><b>4 vídeos</b><span>acima de 700 mil views</span></div>
-          <div><b>11 vídeos</b><span>acima de 100 mil views</span></div>
-        </div>
+        <span class="rec-dot"><i></i> GRAVE SUA PESCARIA · PREMIUM</span>
+        <h3>Está com dificuldade de fazer seus vídeos?</h3>
+        <p>No Premium tem o tutorial completo pra gravar tua pescaria com o celular que tu já tem, pra iPhone e Android.</p>
         <button class="btn btn-sun" type="button" data-goto="grave" style="margin-top:15px">Ver o Grave sua pescaria</button>
       </div>
       <div class="plans" id="plans-box">
@@ -2134,7 +2143,7 @@ body.sheet-open{overflow:hidden}
           <div class="price">R$ 14,90<small>/mês no cartão</small></div>
           <p class="for"><b>Ou Pix anual: R$ 119,90 por 365 dias</b>, sem renovação automática. O app inteiro, pra quem pesca de verdade. Sem teste grátis: o grátis já mostra o caminho.</p>
           <ul>
-            <li class="hook"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Grave sua pescaria com quem já viralizou pescando:</b> +6,3 milhões de views, 4 vídeos acima de 700 mil — gancho, virada, horário e tutorial iPhone e Android</span></li>
+            <li class="hook"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Grave sua pescaria:</b> tutorial completo de gravação pra iPhone e Android, só com o celular que tu já tem</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Guia escrito completo de rios e represas</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Condições completas e melhor horário</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha iniciante completa: do bambu à carretilha, com conjuntos por bolso</li>
@@ -2211,7 +2220,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="aprenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/></svg><span>Aprenda<small data-txt-premium="Trilha completa liberada">Trilha completa · Premium</small></span></button>
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 23/12 — sair definitivo</p>
+    <p class="versao-app">Versão 23/12 — sair sem Premium</p>
   </div>
 </div>
 
@@ -3085,7 +3094,7 @@ function limpaSessao(){salvaSessao('')}
    tenha sobrado, nem ao voltar o foco/recarregar). Só entrar manualmente
    de novo limpa a marca. */
 var SAIU_KEY='traiaapp_saiu_da_conta';
-var VERSAO_APP='20261223-sair-definitivo';
+var VERSAO_APP='20261223-sair-sem-premium';
 function saiuDaConta(){
   if(window.__taSaiu)return true;
   try{
@@ -3197,7 +3206,7 @@ var TRAVAS=[
   ['#scr-pontos','O guia de rios e represas é do Premium','Os lugares, o tipo de água e o guia completo de cada ponto ficam no Premium. Na amostra grátis tu conhece o app; o guia inteiro é de assinante.'],
   ['#scr-iscas','A isca certa é do Premium','Qual isca pra cada peixe, a cor certa pra cada água e os tipos de isca explicados ficam no Premium.'],
   ['#scr-iniciante','A trilha do iniciante é do Premium','Do bambu à carretilha: conjuntos por bolso, nós, arremesso e primeira isca, passo a passo no Premium.'],
-  ['#scr-grave','O Grave sua pescaria é do Premium','Está com dificuldade de fazer seus vídeos? O tutorial completo de quem já viralizou pescando — gancho, virada, horário e configuração pra iPhone e Android — é do Premium.'],
+  ['#scr-grave','O Grave sua pescaria é do Premium','Está com dificuldade de fazer seus vídeos? Aqui tem o tutorial completo.'],
   ['#scr-tucunare','Tucunaré na prática é do Premium','A trilha completa do tucunaré: camadas da água, protocolo do peixe manhoso, trabalhos e conjuntos por bolso.'],
   ['#scr-traira','Traíra na prática é do Premium','A trilha completa da traíra: leitura da toca, frog, bambu com boia e fisgada sem susto.'],
   ['#scr-piranha','Piranha na prática é do Premium','A trilha completa da piranha: cardume, bagunça, empate de aço e mão longe da boca.'],
@@ -3209,7 +3218,8 @@ var TRAVAS=[
 TRAVAS.forEach(function(t){
   var el=$(t[0]);if(!el)return;
   var gate=lockGate(t[1],t[2]),lede=el.querySelector(':scope > .lede');
-  /* no Grave, a história dos milhões aparece antes do cadeado */
+  /* no Grave, o cadeado fica logo depois da chamada curta (a história
+     é premium-only e vem do servidor: deslogado ela nem renderiza) */
   var ancora=el.querySelector(':scope > .grave-historia')||lede;
   if(ancora&&ancora.nextSibling)el.insertBefore(gate,ancora.nextSibling);
   else if(lede)el.appendChild(gate);
@@ -5408,6 +5418,9 @@ function saiDaConta(){
   $('#conta-ate-linha').hidden=true;
   limpaSlotsPremium();
   aplicaEstado();fechaSheets();
+  /* saiu, finaliza tudo que é Premium: volta pra Home deslogado na
+     hora, sem ficar parado na tela Premium onde a pessoa estava */
+  if(typeof goto==='function')goto('inicio',true);
   /* 5) revoga a sessão no servidor com o token capturado, sem travar
      a saída se a rede demorar/cair: a marca já vale neste aparelho */
   var recarrega=function(){
@@ -5735,6 +5748,77 @@ function climaCodigo(c){
   return 'Tempo firme';
 }
 function climaFmt(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+/* ícone simples do tempo pelo código do Open-Meteo */
+function climaIcone(c){
+  var sol='<circle cx="15" cy="13" r="6" fill="#ffb347"/>'
+    +'<g stroke="#ffb347" stroke-width="2" stroke-linecap="round">'
+    +'<path d="M15 2v3M15 21v3M4 13h3M23 13h3M7 5l2 2M21 19l2 2M23 5l-2 2M9 19l-2 2"/></g>';
+  var nuvem='<path d="M9 24h13a5 5 0 0 0 .8-9.9A7 7 0 0 0 9.2 16 4.5 4.5 0 0 0 9 24z" fill="#d7ece3"/>';
+  var corpo;
+  if(c===0)corpo=sol;
+  else if(c===1||c===2)corpo='<circle cx="11" cy="10" r="5" fill="#ffb347"/>'
+    +'<path d="M12 25h12a4.6 4.6 0 0 0 .7-9.1A6.4 6.4 0 0 0 12.4 17 4.2 4.2 0 0 0 12 25z" fill="#d7ece3"/>';
+  else if(c===45||c===48)corpo=nuvem+'<g stroke="#bfe0d5" stroke-width="2" stroke-linecap="round"><path d="M7 28h16M10 32h10"/></g>';
+  else if(c>=95)corpo=nuvem+'<path d="M16 24l-3.5 6h3L13 35l6.5-7h-3.2L19 24z" fill="#ffd23e"/>';
+  else if((c>=51&&c<=67)||(c>=80&&c<=82))corpo=nuvem
+    +'<g stroke="#7fd4ff" stroke-width="2.2" stroke-linecap="round"><path d="M11 27l-1.5 4M17 27l-1.5 4M23 27l-1.5 4"/></g>';
+  else corpo=nuvem;
+  return '<svg viewBox="0 0 32 36" aria-hidden="true">'+corpo+'</svg>';
+}
+/* curva das próximas 24h: hora embaixo, grau em cima, agora destacado.
+   Só desenha com dado real vindo do Open-Meteo — sem dado, sem gráfico. */
+function climaGraficoHtml(d){
+  var horas=d.horas||[],dias=d.dias||[];
+  if(horas.length<12)return '';
+  var W=360,H=205,padL=17,padR=17,padT=32,padB=30;
+  var plotW=W-padL-padR,plotH=H-padT-padB;
+  var temps=horas.map(function(h){return h.temp});
+  var lo=Math.min.apply(null,temps),hi=Math.max.apply(null,temps);
+  if(hi-lo<4){hi+=2;lo-=2}else{hi+=1.2;lo-=1.2}
+  function X(i){return padL+plotW*i/(horas.length-1)}
+  function Y(t){return padT+plotH*(1-(t-lo)/(hi-lo))}
+  var pts=horas.map(function(h,i){return [X(i),Y(h.temp)]});
+  /* curva suave (Catmull-Rom -> Bézier) */
+  var linha='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+  for(var i=0;i<pts.length-1;i++){
+    var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+    linha+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)
+      +' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)
+      +' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1);
+  }
+  var area=linha+' L'+pts[pts.length-1][0].toFixed(1)+' '+(padT+plotH)
+    +' L'+pts[0][0].toFixed(1)+' '+(padT+plotH)+' Z';
+  var rotulos='';
+  horas.forEach(function(h,i){
+    if(i%3!==0)return;
+    var anc=i===0?'start':(i>=horas.length-3?'end':'middle');
+    rotulos+='<text x="'+X(i).toFixed(1)+'" y="'+(Y(h.temp)-9).toFixed(1)
+      +'" text-anchor="'+anc+'" fill="#fff" font-size="13" font-weight="800">'
+      +Math.round(h.temp)+'°</text>'
+      +'<text x="'+X(i).toFixed(1)+'" y="'+(H-9)+'" text-anchor="'+anc
+      +'" fill="#bfe0d5" font-size="12" font-weight="700">'+esc(h.hora)+'</text>';
+  });
+  var resumo='Temperatura por hora em '+d.cidade+', próximas 24 horas: '
+    +horas.filter(function(h,i){return i%3===0})
+      .map(function(h){return h.hora+' '+Math.round(h.temp)+' graus'}).join(', ')+'.';
+  var sub=[];
+  if(d.chuvaAgora!=null)sub.push('Chuva agora: '+Math.round(d.chuvaAgora)+'%');
+  sub.push('Vento: '+climaFmt(d.vento)+' km/h');
+  if(d.umidade!=null)sub.push('Umidade: '+Math.round(d.umidade)+'%');
+  var diasHtml=dias.length?'<div class="tc-dias">'+dias.map(function(dia){
+    return '<div class="tc-dia'+(dia.hoje?' hoje':'')+'">'+esc(dia.rotulo)
+      +climaIcone(dia.code)
+      +'<b>'+Math.round(dia.max)+'°</b> <span>'+Math.round(dia.min)+'°</span></div>';
+  }).join('')+'</div>':'';
+  return '<div class="temp-chart"><h3>Temperatura por hora</h3>'
+    +'<p class="tc-sub">Próximas 24 horas em '+esc(d.cidade)+' · '+esc(sub.join(' · '))+'</p>'
+    +'<svg class="tc-svg" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+esc(resumo)+'">'
+    +'<path d="'+area+'" fill="rgba(255,179,71,.26)"/>'
+    +'<path d="'+linha+'" fill="none" stroke="#ffb347" stroke-width="3" stroke-linecap="round"/>'
+    +'<circle cx="'+pts[0][0].toFixed(1)+'" cy="'+pts[0][1].toFixed(1)
+    +'" r="6" fill="#f2762e" stroke="#fff" stroke-width="2.5"/>'
+    +rotulos+'</svg>'+diasHtml+'</div>';
+}
 var climaUltimaTentativa=null;
 function climaFetchJson(url){
   var ctrl=('AbortController' in window)?new AbortController():null,timer=null;
@@ -5804,9 +5888,9 @@ function climaBuscaForecast(lat,lon,cidade){
   var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)
     +'&longitude='+encodeURIComponent(lon)
     +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation'
-    +'&hourly=temperature_2m'
-    +'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset'
-    +'&timezone=auto&past_days=2&forecast_days=3';
+    +'&hourly=temperature_2m,precipitation_probability,weather_code'
+    +'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,weather_code'
+    +'&timezone=auto&past_days=2&forecast_days=8';
   return climaFetchJson(url).then(function(j){
     var cur=j.current||{},daily=j.daily||{},hourly=j.hourly||{};
     /* média do ar das últimas ~48h até agora = estimativa da água */
@@ -5818,23 +5902,170 @@ function climaBuscaForecast(lat,lon,cidade){
     var hojeIdx=(daily.time||[]).indexOf(String(agora).slice(0,10));
     if(hojeIdx<0)hojeIdx=Math.min(2,(daily.time||[]).length-1);
     function hora(iso){return iso?String(iso).slice(11,16):'—'}
+    /* próximas 24h a partir da hora atual, pro gráfico da Home */
+    var idxAgora=-1;
+    (hourly.time||[]).forEach(function(t,i){if(t<=agora)idxAgora=i});
+    var horas=[];
+    for(var hi2=idxAgora;hi2>=0&&hi2<idxAgora+24&&hi2<(hourly.time||[]).length;hi2++){
+      if(typeof hourly.temperature_2m[hi2]!=='number')break;
+      horas.push({hora:hora(hourly.time[hi2]),temp:hourly.temperature_2m[hi2],
+        chuva:(hourly.precipitation_probability||[])[hi2]});
+    }
+    /* faixa dos próximos dias: hoje + 7, com ícone e máxima/mínima */
+    var dias=[];
+    for(var di=hojeIdx;di<hojeIdx+8&&di<(daily.time||[]).length;di++){
+      if(typeof (daily.temperature_2m_max||[])[di]!=='number'
+        ||typeof (daily.temperature_2m_min||[])[di]!=='number')continue;
+      var rotulo='—';
+      if(di===hojeIdx)rotulo='Hoje';
+      else{
+        var dt=new Date(String(daily.time[di])+'T12:00:00');
+        if(!isNaN(dt.getTime()))
+          rotulo=dt.toLocaleDateString('pt-BR',{weekday:'short'}).replace('.','');
+      }
+      dias.push({rotulo:rotulo,hoje:di===hojeIdx,
+        code:(daily.weather_code||[])[di],
+        max:daily.temperature_2m_max[di],min:daily.temperature_2m_min[di]});
+    }
     if(typeof cur.temperature_2m!=='number'
       ||typeof (daily.temperature_2m_min||[])[hojeIdx]!=='number'
       ||typeof (daily.temperature_2m_max||[])[hojeIdx]!=='number'
       ||typeof cur.wind_speed_10m!=='number'
-      ||!(daily.sunrise||[])[hojeIdx]||!(daily.sunset||[])[hojeIdx])
+      ||!(daily.sunrise||[])[hojeIdx]||!(daily.sunset||[])[hojeIdx]
+      ||horas.length<24||dias.length<4)
       throw new Error('clima incompleto');
     climaAtual={cidade:cidade,temp:cur.temperature_2m,condicao:climaCodigo(cur.weather_code),
       vento:cur.wind_speed_10m||0,
       min:(daily.temperature_2m_min||[])[hojeIdx],max:(daily.temperature_2m_max||[])[hojeIdx],
       chuva:(daily.precipitation_probability_max||[])[hojeIdx],
       nascer:hora((daily.sunrise||[])[hojeIdx]),por:hora((daily.sunset||[])[hojeIdx]),
+      umidade:(typeof cur.relative_humidity_2m==='number'?cur.relative_humidity_2m:null),
+      chuvaAgora:(horas.length&&typeof horas[0].chuva==='number'?horas[0].chuva:null),
+      horas:horas,dias:dias,
       aguaEst:Math.max(12,Math.min(34,Math.round(media*2)/2))};
     climaRender();
     hojeAoClima(lat,lon,cidade);
   }).catch(function(){
     hojeClimaErro();
+    if(climaAtual&&typeof toast==='function')
+      toast('Não consegui atualizar o clima agora. O que tá na tela é da última busca — confere tua internet e tenta de novo.');
     if(out)out.innerHTML='<p><b>Não consegui buscar o clima agora.</b> Confere tua internet e tenta de novo — nenhum número inventado aqui.</p>'+climaRetryBtn();
+  });
+}
+
+/* ---------- busca de cidade (lupa): sugestão enquanto digita ----------
+   Geocoding do Open-Meteo, Brasil primeiro, cidade/UF clicável.
+   Escolher salva a cidade no aparelho (hojeAoClima) e recarrega
+   clima, gráfico por hora e nota do dia na hora. */
+var UF_BR={'Acre':'AC','Alagoas':'AL','Amapá':'AP','Amazonas':'AM','Bahia':'BA',
+  'Ceará':'CE','Distrito Federal':'DF','Espírito Santo':'ES','Goiás':'GO',
+  'Maranhão':'MA','Mato Grosso':'MT','Mato Grosso do Sul':'MS',
+  'Minas Gerais':'MG','Pará':'PA','Paraíba':'PB','Paraná':'PR',
+  'Pernambuco':'PE','Piauí':'PI','Rio de Janeiro':'RJ',
+  'Rio Grande do Norte':'RN','Rio Grande do Sul':'RS','Rondônia':'RO',
+  'Roraima':'RR','Santa Catarina':'SC','São Paulo':'SP','Sergipe':'SE',
+  'Tocantins':'TO'};
+function cidadeRotulo(r){
+  var uf=UF_BR[r.admin1];
+  return r.name+(uf?', '+uf:(r.admin1?', '+r.admin1:''))
+    +(r.country_code&&r.country_code!=='BR'&&r.country?', '+r.country:'');
+}
+function buscaCidades(q){
+  return climaFetchJson('https://geocoding-api.open-meteo.com/v1/search?name='
+    +encodeURIComponent(q)+'&count=10&language=pt&format=json')
+  .then(function(j){
+    var res=((j&&j.results)||[]).filter(function(r){
+      return typeof r.latitude==='number'&&typeof r.longitude==='number'&&r.name});
+    /* cidade de verdade primeiro: aeroporto/distrito não entra se há cidade */
+    var cidades=res.filter(function(r){
+      return !r.feature_code||/^PPL/.test(r.feature_code)});
+    if(cidades.length)res=cidades;
+    res.sort(function(a,b){
+      var br=(b.country_code==='BR')-(a.country_code==='BR');
+      if(br)return br;
+      return (b.population||0)-(a.population||0);
+    });
+    var vistos={},out=[];
+    res.forEach(function(r){
+      var rotulo=cidadeRotulo(r);
+      if(vistos[rotulo])return;vistos[rotulo]=1;
+      out.push({latitude:r.latitude,longitude:r.longitude,rotulo:rotulo});
+    });
+    return out.slice(0,6);
+  });
+}
+function ligaBuscaCidade(form,inp,box,origem){
+  if(!form||!inp||!box)return;
+  var seq=0,timer=null,ultimas=[];
+  function status(html){box.innerHTML='<span class="cidade-status" role="status">'+html+'</span>'}
+  function escolhe(c){
+    seq++;ultimas=[];box.innerHTML='';inp.value=c.rotulo;
+    if(typeof qAgendada!=='undefined')qAgendada='';
+    climaBuscaForecast(c.latitude,c.longitude,c.rotulo);
+  }
+  function mostra(res,q){
+    ultimas=res;
+    if(!res.length){
+      status('<b>Não achei “'+esc(q)+'”.</b> Confere a escrita ou tenta a cidade maior mais perto do teu rio.');
+      return;
+    }
+    box.innerHTML='<span class="cidade-status">Toca na tua cidade:</span>'
+      +res.map(function(c,i){
+        return '<button type="button" data-cidade-idx="'+i+'">'+esc(c.rotulo)+'</button>'
+      }).join('');
+    box.querySelectorAll('[data-cidade-idx]').forEach(function(b){
+      b.addEventListener('click',function(){
+        var c=ultimas[+b.getAttribute('data-cidade-idx')];
+        if(c)escolhe(c);
+      });
+    });
+  }
+  function procura(q,confirmando){
+    var meu=++seq;
+    climaUltimaTentativa={tipo:'cidade',q:q,origem:origem};
+    status('Procurando '+esc(q)+'…');
+    buscaCidades(q).then(function(res){
+      if(meu!==seq)return;
+      /* confirmou (Enter/botão) e a primeira é a cidade digitada: vai direto */
+      if(confirmando&&res.length){
+        var norm=function(t){return String(t).toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()};
+        if(res.length===1||norm(res[0].rotulo.split(',')[0])===norm(q.split(',')[0])){
+          escolhe(res[0]);return;
+        }
+      }
+      mostra(res,q);
+    }).catch(function(){
+      if(meu!==seq)return;
+      status('<b>Não consegui buscar a cidade agora.</b> Confere tua internet e tenta de novo — nenhum clima inventado aqui.');
+      var btn=document.createElement('button');
+      btn.type='button';btn.textContent='Tentar de novo';
+      btn.addEventListener('click',function(){procura(q,confirmando)});
+      box.appendChild(btn);
+    });
+  }
+  var qAgendada='';
+  function agenda(){
+    var q=inp.value.trim();
+    if(q.length<2){clearTimeout(timer);seq++;ultimas=[];qAgendada='';box.innerHTML='';return}
+    if(q===qAgendada)return;
+    qAgendada=q;
+    /* escrever já mostra reação na tela, antes mesmo da resposta */
+    status('Procurando '+esc(q)+'…');
+    clearTimeout(timer);
+    timer=setTimeout(function(){procura(q,false)},350);
+  }
+  /* input + keyup + change + search: qualquer jeito de digitar no
+     celular (teclado, colar, confirmar) dispara a busca */
+  ['input','keyup','change','search'].forEach(function(ev){
+    inp.addEventListener(ev,agenda);
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    clearTimeout(timer);
+    var q=inp.value.trim();
+    if(q.length<2){status('Digita o nome da tua cidade pra buscar o clima.');return}
+    procura(q,true);
   });
 }
 function climaInit(){
@@ -5844,38 +6075,7 @@ function climaInit(){
     return '<option value="'+f.id+'">'+esc(f.nome)+' · água boa '+f.temp[0]+'–'+f.temp[1]+' °C</option>'}).join('');
   sel.value='tucunare';
   sel.addEventListener('change',climaRender);
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var q=$('#clima-cidade').value.trim(),out=$('#clima-out'),box=$('#clima-cidades');
-    if(q.length<2){if(out)out.innerHTML='<p>Digita o nome da tua cidade pra buscar o clima.</p>';return}
-    climaUltimaTentativa={tipo:'cidade',q:q,origem:'clima'};
-    if(out)out.innerHTML='<p>Procurando '+esc(q)+'…</p>';
-    if(box)box.innerHTML='';
-    climaFetchJson('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)
-      +'&count=5&language=pt&format=json')
-    .then(function(j){
-      var res=(j&&j.results)||[];
-      if(!res.length){
-        if(out)out.innerHTML='<p><b>Não achei essa cidade.</b> Confere a escrita ou tenta a cidade maior mais perto do teu rio.</p>';
-        return;}
-      if(res.length===1){
-        climaBuscaForecast(res[0].latitude,res[0].longitude,
-          res[0].name+(res[0].admin1?', '+res[0].admin1:''));
-        return;}
-      if(out)out.innerHTML='<p>Achei mais de uma. Toca na tua:</p>';
-      if(box)box.innerHTML=res.map(function(r,i){
-        return '<button type="button" data-clima-idx="'+i+'">'
-          +esc(r.name+(r.admin1?', '+r.admin1:'')+(r.country?', '+r.country:''))+'</button>'}).join('');
-      if(box)box.querySelectorAll('[data-clima-idx]').forEach(function(b){
-        b.addEventListener('click',function(){
-          var r=res[+b.getAttribute('data-clima-idx')];
-          box.innerHTML='';
-          climaBuscaForecast(r.latitude,r.longitude,r.name+(r.admin1?', '+r.admin1:''));
-        });});
-    }).catch(function(){
-      if(out)out.innerHTML='<p><b>Não consegui buscar a cidade agora.</b> Confere tua internet e tenta de novo.</p>'+climaRetryBtn();
-    });
-  });
+  ligaBuscaCidade(form,$('#clima-cidade'),$('#clima-cidades'),'clima');
   var geo=$('#clima-geo');
   if(geo)geo.addEventListener('click',function(){
     var out=$('#clima-out');
@@ -6067,6 +6267,7 @@ function hojeRenderClima(){
     +'<div><b>'+esc(d.nascer)+'–'+esc(d.por)+'</b><span>Nascer e pôr do sol</span></div>'
     +'<div><b>'+(nota==null?'—':climaFmt(nota)+' / 10')+'</b><span>Nota de hoje: '+esc(melhor.nome)+'</span></div>'
     +'</div>'
+    +climaGraficoHtml(d)
     +'<div class="verdict '+(nota>=6.5?'ok':(d.aguaEst<melhor.temp[0]?'cold':'hot'))
     +'" style="margin-top:13px"><b>'+esc(hojeNotaRotulo(nota))+': '+esc(melhor.nome)
     +' é '+quem+'</b>Água estimada em '+climaFmt(d.aguaEst)+' °C e a faixa boa dele é '
@@ -6087,7 +6288,7 @@ function hojeClimaErro(){
 }
 function hojeAoClima(lat,lon,cidade){
   hojePrefs.lat=+lat;hojePrefs.lon=+lon;hojePrefs.cidade=cidade;hojeSalva();
-  var inp=$('#hoje-cidade');if(inp&&!inp.value)inp.value=cidade;
+  var inp=$('#hoje-cidade');if(inp)inp.value=(cidade==='tua localização'?'':cidade);
   hojeRender();
 }
 /* ----- notificações ----- */
@@ -6223,38 +6424,7 @@ function hojeInit(){
   var form=$('#hoje-form');if(!form)return;
   var inp=$('#hoje-cidade');
   if(inp&&hojePrefs.cidade)inp.value=hojePrefs.cidade;
-  form.addEventListener('submit',function(e){
-    e.preventDefault();
-    var q=inp.value.trim(),out=$('#hoje-clima'),box=$('#hoje-cidades');
-    if(q.length<2){if(out)out.innerHTML='<p style="margin-top:14px">Digita o nome da tua cidade pra buscar o clima.</p>';return}
-    climaUltimaTentativa={tipo:'cidade',q:q,origem:'hoje'};
-    if(out)out.innerHTML='<p style="margin-top:14px">Procurando '+esc(q)+'…</p>';
-    if(box)box.innerHTML='';
-    climaFetchJson('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)
-      +'&count=5&language=pt&format=json')
-    .then(function(j){
-      var res=(j&&j.results)||[];
-      if(!res.length){
-        if(out)out.innerHTML='<p style="margin-top:14px"><b>Não achei essa cidade.</b> Confere a escrita ou tenta a cidade maior mais perto do teu rio.</p>';
-        return;}
-      if(res.length===1){
-        climaBuscaForecast(res[0].latitude,res[0].longitude,
-          res[0].name+(res[0].admin1?', '+res[0].admin1:''));
-        return;}
-      if(out)out.innerHTML='<p style="margin-top:14px">Achei mais de uma. Toca na tua:</p>';
-      if(box)box.innerHTML=res.map(function(r,i){
-        return '<button type="button" data-hoje-idx="'+i+'">'
-          +esc(r.name+(r.admin1?', '+r.admin1:'')+(r.country?', '+r.country:''))+'</button>'}).join('');
-      if(box)box.querySelectorAll('[data-hoje-idx]').forEach(function(b){
-        b.addEventListener('click',function(){
-          var r=res[+b.getAttribute('data-hoje-idx')];
-          box.innerHTML='';
-          climaBuscaForecast(r.latitude,r.longitude,r.name+(r.admin1?', '+r.admin1:''));
-        });});
-    }).catch(function(){
-      if(out)out.innerHTML='<p style="margin-top:14px"><b>Não consegui buscar a cidade agora.</b> Confere tua internet e tenta de novo.</p>'+climaRetryBtn();
-    });
-  });
+  ligaBuscaCidade(form,inp,$('#hoje-cidades'),'hoje');
   var geo=$('#hoje-geo');
   if(geo)geo.addEventListener('click',function(){
     var out=$('#hoje-clima');
@@ -6401,8 +6571,10 @@ if(saiuDaConta()){
   /* nasceu deslogado: NÃO chama /api/eu sozinho, mesmo com cookie ou
      Bearer velho presente — a marca vence até entrar manualmente */
   apagaCopiasSessao();
-  if(/[?&]ta_saiu=1(?:&|$)/.test(window.location.search||''))
+  if(/[?&]ta_saiu=1(?:&|$)/.test(window.location.search||'')){
+    if(typeof goto==='function')goto('inicio',true);
     toast('Tu saiu da conta. Sair não cancela tua assinatura — entra de novo quando quiser.');
+  }
 }else atualizaEu().then(function(){
   if(voltouDoCartao){
     if(isPremium()){toast('Assinatura confirmada! Teu Premium tá ativo'+(user.premium_ate?' até '+fmtData(user.premium_ate):'')+'.');
