@@ -492,10 +492,11 @@ html.is-premium .top-cta{display:none}
 /* prova de audiência */
 .audience{background:linear-gradient(155deg,#1c0803,#571f0a 52%,#8a2b12);color:#fff;border-radius:var(--radius);
   padding:20px 18px;margin-top:12px;box-shadow:var(--shadow);overflow:hidden}
-.audience .who-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800;font-size:.9rem}
+.audience .who-line{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;font-weight:800;font-size:.9rem}
+.audience .who-line>*{min-width:0;max-width:100%}
 .audience .who-line .handle{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
-  border-radius:999px;padding:6px 12px}
-.audience .who-line small{color:#ffd9bd;font-weight:700}
+  border-radius:999px;padding:6px 12px;line-height:1.35;overflow-wrap:anywhere}
+.audience .who-line small{color:#ffd9bd;font-weight:700;flex:1 1 170px;min-width:0;line-height:1.4}
 .audience .mega{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:.95;
   font-size:clamp(3.1rem,14vw,4.6rem);letter-spacing:-.02em;margin:16px 0 4px}
 .audience .mega em{font-style:normal;color:var(--sun2)}
@@ -509,7 +510,10 @@ html.is-premium .top-cta{display:none}
 .audience .src-line{margin-top:14px;color:#f3c9a8;font-size:.79rem;font-weight:600;line-height:1.5}
 .audience .historia{margin-top:16px;display:grid;gap:10px}
 .audience .historia p{color:#ffe9d6;font-size:.94rem;font-weight:600;line-height:1.6}
-.grave-historia .audience{margin-top:14px}
+.grave-historia{display:flex;flex-direction:column;gap:14px;margin-bottom:18px}
+.grave-historia .audience{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.grave-historia .audience>*{min-width:0;max-width:100%}
+#scr-grave .premium-slot{margin-top:18px;clear:both}
 /* sem conteúdo do servidor (deslogado, carregando ou erro), o card
    da história nem aparece: nada de casca marrom vazia na tela */
 .grave-historia:not(:has([data-premium-html]:not(:empty))){display:none!important}
@@ -989,12 +993,16 @@ html.not-premium .sample-bar{display:flex}
   font:inherit;font-size:.78rem;line-height:1.45;background:var(--surface2);color:var(--ink);
   resize:none;overflow-wrap:anywhere}
 .pix-link{display:block;text-align:center;font-weight:800;color:var(--river);margin-top:12px;padding:6px}
-.handle-card{background:linear-gradient(135deg,var(--deep),var(--river));color:#fff;
+.handle-card{display:flex;flex-direction:column;align-items:flex-start;gap:11px;
+  background:linear-gradient(135deg,var(--deep),var(--river));color:#fff;
   border-radius:var(--radius);padding:18px;margin-bottom:16px}
-.handle-card .tag{background:rgba(255,255,255,.16);color:#ffe9d6}
+/* selo em linha própria: nunca cortado nem sobreposto ao texto seguinte */
+.handle-card .tag{display:inline-flex;align-self:flex-start;max-width:100%;
+  background:rgba(255,255,255,.16);color:#ffe9d6;line-height:1.35;
+  padding:7px 12px;white-space:normal;overflow-wrap:break-word}
 .handle-card b.handle{display:block;font-family:"Bricolage Grotesque",sans-serif;
-  font-size:1.9rem;font-weight:800;margin:9px 0 5px}
-.handle-card p{color:#d7ece3;font-size:.93rem;font-weight:600;line-height:1.55}
+  font-size:1.9rem;font-weight:800;line-height:1.15;margin:0;max-width:100%;overflow-wrap:anywhere}
+.handle-card p{color:#d7ece3;font-size:.93rem;font-weight:600;line-height:1.55;margin:0;max-width:100%}
 .premium-slot{margin:14px 0}
 .premium-slot:empty{display:none}
 html.not-premium .premium-slot{display:none!important}
@@ -1085,6 +1093,13 @@ html.premium-loaded-peixes .sample-peixes{display:none!important}
 .clima-form{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
 .clima-form input{flex:1 1 190px;border:0;border-radius:12px;padding:12px 13px;font:inherit;
   font-weight:700;background:#fff;color:#0b2b27;min-height:48px;min-width:0}
+.clima-form .clima-busca{flex:1 1 190px;display:flex;align-items:center;gap:8px;min-width:0;
+  background:#fff;border-radius:12px;padding:0 12px;min-height:48px;color:#075e54;cursor:text}
+.clima-form .clima-busca svg{flex:none}
+.clima-form .clima-busca:focus-within{outline:3px solid var(--sun2);outline-offset:2px}
+.clima-form .clima-busca input{flex:1 1 auto;min-width:0;border:0;border-radius:0;
+  background:transparent;padding:12px 0;min-height:48px}
+.clima-form .clima-busca input:focus-visible{outline:none}
 .clima-form .btn{flex:0 1 auto;justify-content:center}
 .clima-cidades{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
 .clima-cidades button{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);
@@ -1385,7 +1400,7 @@ body.sheet-open{overflow:hidden}
         <h2>E aí, meu pescador! Hoje <em>vale a pena?</em></h2>
         <p>Clima real, temperatura do ar e da água estimada, nota de cada peixe e aviso só dos marcados.</p>
         <form class="clima-form" id="hoje-form">
-          <input id="hoje-cidade" type="search" placeholder="Tua cidade… ex.: Uberaba, MG" aria-label="Cidade pra buscar o clima de hoje" autocomplete="off">
+          <label class="clima-busca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hoje-cidade" type="search" placeholder="Tua cidade… ex.: Uberaba, MG" aria-label="Cidade pra buscar o clima de hoje" autocomplete="off"></label>
           <button class="btn btn-sun" type="submit">Buscar clima</button>
           <button class="btn btn-outline-w" type="button" id="hoje-geo">Usar minha localização</button>
         </form>
@@ -1463,7 +1478,7 @@ body.sheet-open{overflow:hidden}
         <h3>Temperatura e previsão de verdade</h3>
         <p>Busca tua cidade (ou usa tua localização) e o app puxa o clima atual e a previsão. A <b>temperatura da água é estimativa</b> a partir do ar dos últimos dias — não é sensor dentro do rio.</p>
         <form class="clima-form" id="clima-form">
-          <input id="clima-cidade" type="search" placeholder="Tua cidade… ex.: Uberaba, MG" aria-label="Cidade pra buscar o clima" autocomplete="off">
+          <label class="clima-busca"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="clima-cidade" type="search" placeholder="Tua cidade… ex.: Uberaba, MG" aria-label="Cidade pra buscar o clima" autocomplete="off"></label>
           <button class="btn btn-sun" type="submit" id="clima-buscar">Buscar clima</button>
           <button class="btn btn-outline-w" type="button" id="clima-geo">Usar minha localização</button>
         </form>
@@ -5770,7 +5785,7 @@ function climaIcone(c){
 function climaGraficoHtml(d){
   var horas=d.horas||[],dias=d.dias||[];
   if(horas.length<12)return '';
-  var W=360,H=205,padL=17,padR=17,padT=32,padB=30;
+  var W=360,H=205,padL=25,padR=25,padT=32,padB=30;
   var plotW=W-padL-padR,plotH=H-padT-padB;
   var temps=horas.map(function(h){return h.temp});
   var lo=Math.min.apply(null,temps),hi=Math.max.apply(null,temps);
@@ -5789,14 +5804,19 @@ function climaGraficoHtml(d){
   var area=linha+' L'+pts[pts.length-1][0].toFixed(1)+' '+(padT+plotH)
     +' L'+pts[0][0].toFixed(1)+' '+(padT+plotH)+' Z';
   var rotulos='';
+  /* rótulo sempre centrado no ponto: ancorar o 1º em 'start' e o último
+     em 'end' jogava os dois pra cima do vizinho (09:00/12:00 encavalados).
+     padL/padR de 25 deixam a metade do rótulo caber dentro do gráfico. */
   horas.forEach(function(h,i){
     if(i%3!==0)return;
-    var anc=i===0?'start':(i>=horas.length-3?'end':'middle');
+    var agora=i===0;
     rotulos+='<text x="'+X(i).toFixed(1)+'" y="'+(Y(h.temp)-9).toFixed(1)
-      +'" text-anchor="'+anc+'" fill="#fff" font-size="13" font-weight="800">'
+      +'" text-anchor="middle" fill="'+(agora?'#ffb347':'#fff')
+      +'" font-size="12.5" font-weight="800">'
       +Math.round(h.temp)+'°</text>'
-      +'<text x="'+X(i).toFixed(1)+'" y="'+(H-9)+'" text-anchor="'+anc
-      +'" fill="#bfe0d5" font-size="12" font-weight="700">'+esc(h.hora)+'</text>';
+      +'<text x="'+X(i).toFixed(1)+'" y="'+(H-9)+'" text-anchor="middle" fill="'
+      +(agora?'#ffb347':'#bfe0d5')+'" font-size="11.5" font-weight="'
+      +(agora?'800':'700')+'">'+esc(h.hora)+'</text>';
   });
   var resumo='Temperatura por hora em '+d.cidade+', próximas 24 horas: '
     +horas.filter(function(h,i){return i%3===0})
