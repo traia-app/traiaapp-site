@@ -1872,6 +1872,7 @@ html.not-premium .premium-slot{display:none!important}
             <p class="buy-status" id="buy-status" role="status"></p>
             <button class="btn btn-sun buy-btn" type="button" id="buy-pix">Pix anual · R$ 119,90<small>365 dias de Premium, sem renovação automática</small></button>
             <button class="btn btn-line buy-btn" type="button" id="buy-cartao">Cartão · R$ 14,90/mês<small>Assinatura mensal no Mercado Pago, cancela quando quiser</small></button>
+            <button class="btn btn-line buy-btn" type="button" id="buy-conferir" hidden>Já assinei — conferir meu Premium<small>Pagou ou ganhou o Premium e ainda não abriu? Toca aqui</small></button>
             <p class="buy-fine">Pagamento pelo Mercado Pago, com tua conta do TraiaApp. Sem teste grátis e sem preço riscado: é esse o preço.</p>
           </div>
         </div>
@@ -2516,6 +2517,7 @@ $('#modules').addEventListener('click',function(e){
    Premium só libera quando GET /api/eu retorna premium:true. */
 (function(){
 var BASE='https://vypmzznplmtumalmdtik.supabase.co/functions/v1/traiaapp';
+var SESSAO_KEY='traiaapp_sessao',sessaoMemoria='';
 var user=null,pendingBuy=null,authMode='entrar',currentFish='traira';
 var pixOrder=null,pixTimer=null,pixChecks=0,cardTimer=null,lastFocusCheck=0;
 function $(s,r){return (r||document).querySelector(s)}
@@ -2538,12 +2540,32 @@ function erroClaro(data,fallback){
     return e.charAt(0).toUpperCase()+e.slice(1)+'.';
   return fallback;
 }
+/* A sessão volta no login/cadastro e fica salva neste aparelho: cookie de
+   outro domínio pode ser bloqueado no celular, então toda chamada da API
+   manda também Authorization: Bearer <sessao>. */
+function sessaoSalva(){
+  if(sessaoMemoria)return sessaoMemoria;
+  try{return localStorage.getItem(SESSAO_KEY)||''}catch(e){return ''}
+}
+function salvaSessao(token){
+  sessaoMemoria=(typeof token==='string'&&token)?token:'';
+  try{
+    if(sessaoMemoria)localStorage.setItem(SESSAO_KEY,sessaoMemoria);
+    else localStorage.removeItem(SESSAO_KEY);
+  }catch(e){/* sem localStorage, a sessão vale enquanto a página estiver aberta */}
+}
+function limpaSessao(){salvaSessao('')}
 function api(path,method,body){
   var opts={method:method||'GET',credentials:'include',headers:{}};
+  var sessao=sessaoSalva();
+  if(sessao)opts.headers.Authorization='Bearer '+sessao;
   if(body!==undefined){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}
   return fetch(BASE+path,opts).then(function(r){
     return r.text().then(function(t){
       var data={};try{data=t?JSON.parse(t):{}}catch(e){}
+      /* sessão vencida/revogada: apaga a cópia local pra não insistir nela.
+         Login/cadastro com senha errada (401) não apaga uma sessão válida. */
+      if(r.status===401&&path!=='/api/login'&&path!=='/api/cadastro')limpaSessao();
       return {status:r.status,data:data};
     });
   });
@@ -2607,6 +2629,8 @@ function aplicaEstado(){
     b.textContent=user?'Assinar o Premium':'Entrar ou criar conta';
   });
   var status=$('#buy-status'),buyPix=$('#buy-pix'),buyCartao=$('#buy-cartao');
+  var buyConferir=$('#buy-conferir');
+  if(buyConferir)buyConferir.hidden=!(user&&!prem);
   if(status&&buyPix&&buyCartao){
     if(prem){
       status.textContent='Premium ativo'+(user.premium_ate?' até '+fmtData(user.premium_ate):'')+'. Aproveita o app inteiro, meu pescador.';
@@ -2619,6 +2643,7 @@ function aplicaEstado(){
     }
   }
   carregaConteudoPremium();
+  vigiaPremium();
   if(typeof renderFish==='function'){
     var busca=$('#fish-search');renderFish(busca?busca.value:'');
   }
@@ -2628,7 +2653,7 @@ function aplicaEstado(){
 /* ---------- conteúdo Premium: só vem do servidor ----------
    Nada de conteúdo Premium fica no HTML/JS público: a página só tem a
    amostra grátis. Depois que GET /api/eu confirma premium:true, o
-   conteúdo é buscado em GET /api/premium/conteudo (cookie de sessão) e
+   conteúdo é buscado em GET /api/premium/conteudo (sessão salva, Bearer) e
    renderizado nos slots das mesmas telas. Sem Premium, os slots ficam
    vazios e quem aparece é o cadeado/planos. */
 var premiumConteudoEstado='',premiumConteudoSeq=0;
@@ -3057,14 +3082,7 @@ function carregaConteudoPremium(){
     slot.innerHTML='<div class="card lure"><div class="pad"><span class="tag sun">Premium</span>'
       +'<p style="margin-top:8px">Carregando teu conteúdo Premium…</p></div></div>';
   });
-  fetch('https://vypmzznplmtumalmdtik.supabase.co/functions/v1/traiaapp/api/premium/conteudo',
-    {method:'GET',credentials:'include'})
-  .then(function(r){
-    return r.text().then(function(t){
-      var data={};try{data=t?JSON.parse(t):{}}catch(e){}
-      return {status:r.status,data:data};
-    });
-  })
+  api('/api/premium/conteudo')
   .then(function(r){
     if(seq!==premiumConteudoSeq||!isPremium())return;
     if(r.status===200&&r.data){
@@ -3088,11 +3106,39 @@ if(typeof openFish==='function'){
   openFish=function(id,scroll){currentFish=id;openFishOriginal(id,scroll)};
 }
 function atualizaEu(){
+  var tinhaConta=!!user;
   return api('/api/eu').then(function(r){
-    user=(r.status===200&&r.data&&r.data.usuario)?r.data.usuario:null;
+    if(r.status===200&&r.data&&r.data.usuario)user=r.data.usuario;
+    else if(r.status===401)user=null;
+    /* outro erro (servidor/rede) não derruba quem já estava logado:
+       mantém o estado atual e a próxima conferência tenta de novo */
     aplicaEstado();
+    if(tinhaConta&&!user)
+      toast('Tua sessão caiu neste navegador. Entra de novo com teu e-mail que o Premium aparece.');
     return user;
-  }).catch(function(){aplicaEstado();return null});
+  }).catch(function(){aplicaEstado();return user});
+}
+/* Premium liberado com o app aberto (pagamento aprovado, concessão manual)
+   tem que aparecer sem precisar fechar e abrir: confere sozinho a cada 15s
+   enquanto a conta tá logada e ainda grátis, por até ~10 minutos. */
+var premiumPollTimer=null,premiumPollChecks=0;
+function vigiaPremium(){
+  if(!user||isPremium()){
+    if(premiumPollTimer){clearInterval(premiumPollTimer);premiumPollTimer=null}
+    premiumPollChecks=0;
+    return;
+  }
+  if(premiumPollTimer)return;
+  premiumPollTimer=setInterval(function(){
+    if(!user||isPremium()||document.hidden)return;
+    if(++premiumPollChecks>40){
+      clearInterval(premiumPollTimer);premiumPollTimer=null;return;
+    }
+    atualizaEu().then(function(){
+      if(isPremium())
+        toast('Premium liberado! App inteiro aberto pra ti, meu pescador.');
+    });
+  },15000);
 }
 
 /* ---------- modais ---------- */
@@ -3142,6 +3188,10 @@ $('#auth-form').addEventListener('submit',function(e){
     submit.disabled=false;
     submit.textContent=authMode==='entrar'?'Entrar':'Criar conta';
     if((r.status===200||r.status===201)&&r.data&&r.data.usuario){
+      /* salva a sessão retornada antes de qualquer outra chamada: é ela
+         que faz /api/eu reconhecer a conta (e o Premium) neste aparelho.
+         Sem sessao na resposta, limpa a anterior pra não misturar contas. */
+      salvaSessao(r.data.sessao||'');
       user=r.data.usuario;aplicaEstado();fechaSheets();
       $('#auth-senha').value='';
       if(isPremium())toast('Bem-vindo de volta! Teu Premium tá ativo'+(user.premium_ate?' até '+fmtData(user.premium_ate):'')+'.');
@@ -3150,6 +3200,9 @@ $('#auth-form').addEventListener('submit',function(e){
       if(compra==='pix'&&!isPremium())iniciaPix();
       else if(compra==='cartao'&&!isPremium())iniciaCartao();
       else if(!isPremium())goto('plano');
+      /* confere na hora com a sessão salva: /api/eu tem que reconhecer a
+         mesma conta — é essa resposta que libera o Premium na tela */
+      if(!compra)atualizaEu();
     }else if(r.status===409){
       mostraErro('Esse e-mail já tem conta. Toca em “Entrar” e usa tua senha.');
       abreAuth('entrar');mostraErro('Esse e-mail já tem conta. Entra com tua senha.');
@@ -3165,8 +3218,21 @@ $('#auth-form').addEventListener('submit',function(e){
 });
 
 /* ---------- minha conta / sair / cancelar ---------- */
-function abreConta(){
+function abreConta(jaConferiu){
   if(!user){abreAuth('entrar');return}
+  /* conta grátis na tela pode já ser Premium no servidor: confere uma vez
+     antes de abrir. jaConferiu evita o loop de conferir, voltar pra cá
+     ainda grátis e conferir de novo sem parar. */
+  if(!isPremium()&&!jaConferiu){
+    if(abreConta._conferindo)return;
+    abreConta._conferindo=true;
+    var termina=function(){
+      abreConta._conferindo=false;
+      if(user)abreConta(true);else abreAuth('entrar');
+    };
+    atualizaEu().then(termina,termina);
+    return;
+  }
   $('#conta-email').textContent=user.email;
   $('#conta-plano').textContent=isPremium()?'Premium ativo':'Grátis (amostra)';
   var ateLinha=$('#conta-ate-linha');
@@ -3180,21 +3246,21 @@ function abreConta(){
   $('#conta-erro').hidden=true;
   abreSheet('#conta-sheet');
 }
-$('#conta-btn').addEventListener('click',abreConta);
+$('#conta-btn').addEventListener('click',function(){abreConta()});
 $('#sheet-conta').addEventListener('click',function(){
   $('#sheet').classList.remove('on');abreConta();
 });
 $('#conta-planos').addEventListener('click',function(){fechaSheets();goto('plano')});
 $('#conta-sair').addEventListener('click',function(){
   var btn=this;btn.disabled=true;btn.textContent='Saindo…';
-  api('/api/logout','POST',{}).then(function(){
+  /* manda a sessão no logout e depois apaga a cópia salva neste aparelho;
+     mesmo sem rede, sair tem que sair — token salvo não fica pra trás */
+  var termina=function(){
     btn.disabled=false;btn.textContent='Sair da conta';
-    user=null;pendingBuy=null;aplicaEstado();fechaSheets();
+    limpaSessao();user=null;pendingBuy=null;aplicaEstado();fechaSheets();
     toast('Tu saiu da conta. A amostra grátis continua aberta.');
-  }).catch(function(){
-    btn.disabled=false;btn.textContent='Sair da conta';
-    var erro=$('#conta-erro');erro.textContent=SEM_CONEXAO;erro.hidden=false;
-  });
+  };
+  api('/api/logout','POST',{}).then(termina,termina);
 });
 $('#conta-cancelar').addEventListener('click',function(){
   var btn=this,erro=$('#conta-erro');
@@ -3378,6 +3444,30 @@ document.addEventListener('visibilitychange',function(){
   if(!document.hidden)confereAoVoltar();
 });
 window.addEventListener('focus',confereAoVoltar);
+window.addEventListener('pageshow',confereAoVoltar);
+/* abrir os planos também reconfere: quem acabou de pagar não fica no escuro */
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('[data-goto="plano"]')&&user&&!isPremium()){
+    premiumPollChecks=0;vigiaPremium();atualizaEu();
+  }
+});
+var btnConferir=$('#buy-conferir');
+if(btnConferir)btnConferir.addEventListener('click',function(){
+  if(!user){abreAuth('entrar');return}
+  var emailConta=user.email;
+  btnConferir.disabled=true;
+  btnConferir.innerHTML='Conferindo teu Premium…';
+  atualizaEu().then(function(){
+    btnConferir.disabled=false;
+    btnConferir.innerHTML='Já assinei — conferir meu Premium<small>Pagou ou ganhou o Premium e ainda não abriu? Toca aqui</small>';
+    if(isPremium())
+      toast('Premium liberado'+(user.premium_ate?' até '+fmtData(user.premium_ate):'')+'! App inteiro aberto pra ti.');
+    else if(!user)
+      abreAuth('entrar');
+    else
+      toast('Ainda não apareceu Premium pra conta '+emailConta+'. Se pagou com outro e-mail, sai e entra com ele.');
+  });
+});
 
 /* ---------- início ---------- */
 aplicaEstado();
