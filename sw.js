@@ -7,7 +7,7 @@
      o cache só segura a casca se a pescaria ficar sem sinal.
    - Pedido com ta_saiu/assinatura (sair da conta, volta do pagamento)
      nunca é respondido nem guardado pelo cache. */
-var CACHE = 'traiaapp-casca-v20261223-achadinhos-fechado';
+var CACHE = 'traiaapp-casca-v20261223-gratis-fechado';
 var CASCA = [
   'app.html',
   'assets/manifest.webmanifest',
