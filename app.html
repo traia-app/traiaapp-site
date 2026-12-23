@@ -922,7 +922,7 @@ footer{color:var(--muted);font-size:.88rem;padding:26px 0 8px;text-align:center;
 html.not-premium .premium-only{display:none!important}
 .lock-gate{display:none;background:var(--surface2);border:1.5px dashed var(--line);
   border-radius:var(--radius);padding:22px 18px;text-align:center}
-html.not-premium .lock-gate{display:block}
+html.not-premium .lock-gate,html:not(.is-premium) .lock-gate{display:block}
 .lock-gate.show{display:block}
 .lock-gate .lg-ic{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;
   background:var(--lockbg);color:var(--lock);display:grid;place-items:center}
@@ -1147,7 +1147,7 @@ html.is-premium .tag-sales{display:none!important}
    conteúdo fica só título, resumo curto e cadeado + planos.
    Logado Premium, nada muda. */
 html:not(.is-premium) .premium-slot{display:none!important}
-html.not-premium #hoje-home,html.not-premium #scr-inicio>.note{display:none!important}
+html.not-premium #hoje-home,html:not(.is-premium) #hoje-home,html.not-premium #scr-inicio>.note{display:none!important}
 html.not-premium #scr-hoje>*:not(h2):not(.lede):not(.lock-gate),
 html.not-premium #scr-pontos>*:not(h2):not(.lede):not(.lock-gate),
 html.not-premium #scr-peixes>*:not(h2):not(.lede):not(.lock-gate),
@@ -1163,7 +1163,23 @@ html.not-premium #scr-receitas>*:not(h2):not(.lede):not(.lock-gate),
 html.not-premium #scr-diario>*:not(h2):not(.lede):not(.lock-gate),
 html.not-premium #scr-meuspontos>*:not(h2):not(.lede):not(.lock-gate),
 html.not-premium #scr-minhatraia>*:not(h2):not(.lede):not(.lock-gate),
-html.not-premium #scr-obrigado>*:not(h2):not(.lede):not(.lock-gate){display:none!important}
+html.not-premium #scr-obrigado>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-hoje>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-pontos>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-peixes>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-iscas>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-achadinhos>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-aprenda>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-iniciante>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-grave>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-tucunare>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-traira>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-piranha>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-receitas>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-diario>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-meuspontos>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-minhatraia>*:not(h2):not(.lede):not(.lock-gate),
+html:not(.is-premium) #scr-obrigado>*:not(h2):not(.lede):not(.lock-gate){display:none!important}
 #scr-achadinhos .lock-gate{margin:0 0 16px}
 .clima{background:linear-gradient(150deg,var(--deep),var(--river) 72%,var(--river2));color:#fff;
   border-radius:var(--radius);padding:20px 18px;margin:14px 0;box-shadow:var(--shadow)}
@@ -2186,7 +2202,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="minhatraia"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.6 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.6 3.5-4 3.5"/></svg><span>Minha Traia e Ranking<small data-txt-premium="Estante, ranking e equipamento · protótipo">Estante, ranking e equipamento · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 23/12 — trilhas dos 3 peixes dentro de Peixes, fora do menu Mais</p>
+    <p class="versao-app">Versão 23/12 — conta grátis fechada de verdade: clima, nota e marcação só Premium</p>
   </div>
 </div>
 
@@ -2668,7 +2684,13 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 /* a marca de deslogado vence tudo: mesmo que uma resposta velha do
    /api/eu (cookie que sobrou) diga premium:true, Premium não abre */
-function isPremium(){return !saiuDaConta()&&!!(user&&user.premium)}
+/* Premium só com confirmação explícita do servidor na sessão atual:
+   premium:true (ou 1/"true"). Qualquer outra coisa — false, "false",
+   0, ausente, conta só logada — é grátis e fica no cadeado. */
+function premiumConfirmado(u){
+  return !!u&&(u.premium===true||u.premium===1||u.premium==='true');
+}
+function isPremium(){return !saiuDaConta()&&premiumConfirmado(user)}
 function fmtData(iso){
   if(!iso)return '';
   var d=new Date(iso);if(isNaN(d.getTime()))return '';
@@ -2705,7 +2727,7 @@ function limpaSessao(){salvaSessao('')}
    tenha sobrado, nem ao voltar o foco/recarregar). Só entrar manualmente
    de novo limpa a marca. */
 var SAIU_KEY='traiaapp_saiu_da_conta';
-var VERSAO_APP='20261223-free-fechado';
+var VERSAO_APP='20261223-gratis-fechado';
 function saiuDaConta(){
   if(window.__taSaiu)return true;
   try{
@@ -2784,9 +2806,15 @@ function api(path,method,body,timeoutMs,tokenOverride){
      logout (que revoga a sessão no servidor) são as exceções. */
   var bloqueiaSessao=saiuDaConta()
     &&path!=='/api/login'&&path!=='/api/cadastro'&&path!=='/api/logout';
-  var opts={method:method||'GET',
-    credentials:bloqueiaSessao?'omit':'include',headers:{}};
   var sessao=bloqueiaSessao?'':(tokenOverride||sessaoSalva());
+  /* com o Bearer da conta atual na mão, o cookie NÃO vai junto: cookie
+     Premium que sobrou de outra conta neste aparelho não pode vencer
+     a sessão da conta grátis e liberar o app. Sem Bearer, o cookie é
+     a única sessão e vai; login/cadastro/logout sempre com cookie
+     pro servidor gravar/limpar a sessão dele. */
+  var ehAuth=path==='/api/login'||path==='/api/cadastro'||path==='/api/logout';
+  var opts={method:method||'GET',
+    credentials:(bloqueiaSessao||(sessao&&!ehAuth))?'omit':'include',headers:{}};
   if(sessao)opts.headers.Authorization='Bearer '+sessao;
   if(body!==undefined){opts.headers['Content-Type']='application/json';opts.body=JSON.stringify(body)}
   var ctrl=('AbortController' in window)?new AbortController():null,timer=null;
@@ -2862,9 +2890,13 @@ function aplicaEstado(){
   /* free fechado: clima nenhum fica na tela nem na memória; Premium
      confirmado carrega o clima inicial (cidade salva ou localização) */
   if(!prem){
-    climaAtual=null;hojeClimaInicialFeito=false;
-    ['#hoje-clima','#clima-out','#hoje-cidades','#clima-cidades'].forEach(function(sel){
+    climaAtual=null;hojeClimaInicialFeito=false;climaUltimaTentativa=null;
+    ['#hoje-clima','#clima-out','#hoje-cidades','#clima-cidades',
+     '#hoje-notas','#hoje-peixes','#hoje-agenda'].forEach(function(sel){
       var el=$(sel);if(el)el.innerHTML='';});
+    /* cidade digitada na sessão Premium não fica esperando no grátis */
+    ['#hoje-cidade','#clima-cidade'].forEach(function(sel){
+      var el=$(sel);if(el)el.value='';});
   }else if(typeof hojeCarregaClimaInicial==='function')hojeCarregaClimaInicial();
   var btn=$('#conta-btn');
   if(btn)btn.textContent=!user?'Entrar':'Minha conta';
@@ -4598,11 +4630,22 @@ function atualizaEu(){
     return Promise.resolve(null);
   }
   var tinhaConta=!!user,seq=authSeq;
+  var emailAtual=user&&user.email?String(user.email).toLowerCase():'';
+  var tokenAtual=sessaoSalva();
   return api('/api/eu').then(function(r){
     /* resposta que chegou depois do Sair não ressuscita a conta,
        mesmo se o servidor ainda disser premium:true pelo cookie velho */
     if(seq!==authSeq||saiuDaConta()){if(user){user=null;aplicaEstado()}return null}
-    if(r.status===200&&r.data&&r.data.usuario){user=r.data.usuario;authConferido=true}
+    /* sessão trocou enquanto conferia (entrou outra conta): a resposta
+       velha não vale pra conta nova */
+    if(sessaoSalva()!==tokenAtual)return user;
+    if(r.status===200&&r.data&&r.data.usuario){
+      var respEmail=String(r.data.usuario.email||'').toLowerCase();
+      /* já logado e a resposta é de OUTRA conta (cookie/sessão velha
+         Premium): não troca o usuário nem libera nada — vale a conta
+         que entrou de verdade neste aparelho */
+      if(emailAtual&&respEmail&&respEmail!==emailAtual){aplicaEstado();return user}
+      user=r.data.usuario;authConferido=true}
     else if(r.status===401){user=null;authConferido=true}
     /* outro erro (servidor/rede) não derruba quem já estava logado:
        mantém o estado atual e a próxima conferência tenta de novo */
@@ -4925,7 +4968,12 @@ $('#auth-form').addEventListener('submit',function(e){
          Sem sessao na resposta, limpa a anterior pra não misturar contas. */
       limpaMarcaSaiu();
       salvaSessao(r.data.sessao||'');
-      authSeq++;authConferido=true;user=r.data.usuario;aplicaEstado();fechaSheets();
+      authSeq++;authConferido=true;user=r.data.usuario;
+      /* se o servidor respondeu outra conta que não a que digitou,
+         nada de Premium herdado: fica grátis até conferir de novo */
+      if(String(user.email||'').toLowerCase()!==email.toLowerCase())
+        user={email:email,premium:false};
+      aplicaEstado();fechaSheets();
       $('#auth-senha').value='';
       if(isPremium())toast('Bem-vindo de volta! Teu Premium tá ativo'+(user.premium_ate?' até '+fmtData(user.premium_ate):'')+'.');
       else toast(authMode==='criar'?'Conta criada! Agora escolhe teu plano Premium.':'Entrou! Agora escolhe teu plano Premium.');
@@ -5545,6 +5593,7 @@ function climaBuscaForecast(lat,lon,cidade){
     +'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,weather_code'
     +'&timezone=auto&past_days=2&forecast_days=8';
   return climaFetchJson(url).then(function(j){
+    if(!isPremium())return; /* caiu pra grátis no meio: clima não entra */
     var cur=j.current||{},daily=j.daily||{},hourly=j.hourly||{};
     /* média do ar das últimas ~48h até agora = estimativa da água */
     var agora=cur.time||'',soma=0,n=0;
@@ -5680,7 +5729,7 @@ function ligaBuscaCidade(form,inp,box,origem){
     climaUltimaTentativa={tipo:'cidade',q:q,origem:origem};
     status('Procurando '+esc(q)+'…');
     buscaCidades(q).then(function(res){
-      if(meu!==seq)return;
+      if(meu!==seq||!isPremium()){box.innerHTML='';return}
       /* confirmou (Enter/botão) e a primeira é a cidade digitada: vai direto */
       if(confirmando&&res.length){
         var norm=function(t){return String(t).toLowerCase()
@@ -5848,15 +5897,43 @@ function hojeDataKey(d){
 function hojePeixe(id){
   return CLIMA_PEIXES.filter(function(f){return f.id===id})[0]||null;
 }
+function hojeNotaHorario(f){
+  /* horário bom do peixe (vem do servidor em hoje_info): dentro da
+     janela dele a nota sobe, fora cai — é o que separa peixe de
+     mesma faixa de temperatura. Sem horário conhecido, neutro. */
+  var info=(typeof HOJE_INFO!=='undefined'&&HOJE_INFO[f.id])||{};
+  var txt=String(info.horario||'').toLowerCase();
+  if(!txt)return 0;
+  var agora=new Date(),h=agora.getHours()+agora.getMinutes()/60;
+  var janelas=[],m,re=/(\d{1,2})h(\d{2})?\s*[\u2013\u2014-]\s*(\d{1,2})h(\d{2})?/g;
+  while((m=re.exec(txt))!==null)
+    janelas.push([+m[1]+(+m[2]||0)/60,+m[3]+(+m[4]||0)/60]);
+  if(/amanhecer|madrugada/.test(txt))janelas.push([5,8.5]);
+  if(/fim de tarde|entardecer/.test(txt))janelas.push([16,19.5]);
+  if(/meio-dia|meio dia/.test(txt))janelas.push([10.5,14]);
+  if(/noite/.test(txt))janelas.push([19,23]);
+  if(/manh\u00e3/.test(txt)&&!/fim/.test(txt))janelas.push([6,10.5]);
+  if(!janelas.length)return 0;
+  var dentro=janelas.some(function(j){return h>=j[0]&&h<=j[1]});
+  return dentro?0.45:-0.35;
+}
 function hojeNota(f){
   if(!climaAtual)return null;
   var agua=climaAtual.aguaEst,lo=f.temp[0],hi=f.temp[1],mid=(lo+hi)/2;
-  var dist=agua<lo?lo-agua:(agua>hi?agua-hi:0),nota;
-  if(dist===0)nota=8.7-Math.abs(agua-mid)/((hi-lo)/2+2)*1.1;
-  else nota=Math.max(1.8,7.3-dist*1.15);
+  var meia=Math.max(1,(hi-lo)/2),nota;
+  if(agua>=lo&&agua<=hi)
+    /* centro da faixa = melhor dia dele; na borda já perde de verdade.
+       Antes a conta achatava todo mundo em 8,6 com água a 26,5 °C. */
+    nota=9.2-(Math.abs(agua-mid)/meia)*1.7;
+  else{
+    var dist=agua<lo?lo-agua:agua-hi;
+    nota=7.4-dist*1.25;
+  }
+  nota+=hojeNotaHorario(f);
   var chuva=climaAtual.chuva;
-  if(chuva!=null){if(chuva>80)nota-=1.2;else if(chuva>50)nota-=0.7;else if(chuva>30)nota-=0.3}
+  if(chuva!=null)nota-=Math.min(1.2,chuva/100*1.2);
   if(climaAtual.vento>30)nota-=1;else if(climaAtual.vento>20)nota-=0.5;
+  else if(climaAtual.vento>14)nota-=0.2;
   if(/trovoada/i.test(climaAtual.condicao))nota-=2;
   else if(/chuva/i.test(climaAtual.condicao))nota-=0.6;
   nota=Math.max(1,Math.min(9.8,Math.round(nota*10)/10));
