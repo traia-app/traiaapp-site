@@ -1085,7 +1085,7 @@ body.sheet-open{overflow:hidden}
 .sheet h3{padding-right:52px}
 .toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   max-height:38dvh;overflow-y:auto;overflow-wrap:anywhere;line-height:1.45;z-index:95}
-html.is-premium .sample-receitas,html.is-premium #vitrine{display:none!important}
+/* amostra só some quando o conteúdo Premium da tela carregou (premium-loaded-*) */
 .home-video{height:clamp(262px,58vw,420px);max-width:100%}
 .home-video .hv-in{max-width:100%}
 .home-video h1,.home-video p{overflow-wrap:anywhere}
@@ -1100,6 +1100,37 @@ html.is-premium .sample-receitas,html.is-premium #vitrine{display:none!important
 @media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .tool-box .form{margin-top:12px}
 .entry .acts .btn,.point-card .acts .btn{flex:1;justify-content:center}
+
+/* ---------- vistoria final: sem erro por chave ausente, sem bloco laranja ---------- */
+.note{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.note svg{color:var(--river)}
+.premium-md .md blockquote{background:var(--surface2);border:1px solid var(--line)}
+.premium-md .md blockquote p{color:var(--ink)}
+.recipe .rphoto{background:linear-gradient(140deg,var(--deep),var(--river))}
+.screen.on{animation:screenfade .18s ease}
+@keyframes screenfade{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+.app-top .who{flex:1 1 auto}
+.app-top .who>div{min-width:0}
+.app-top>span{flex:0 1 auto;min-width:0}
+.conta-pill{max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bottomnav{width:min(680px,calc(100% - 10px))}
+.bottomnav::before{content:"";position:absolute;left:6px;right:6px;bottom:100%;height:10px;
+  pointer-events:none;background:linear-gradient(0deg,var(--bg),transparent);opacity:.45}
+.bottomnav button{font-size:clamp(.58rem,2.55vw,.7rem);padding-left:1px;padding-right:1px;overflow:hidden}
+.sheet .box{width:min(560px,100%)}
+.sheet button.row span{min-width:0;overflow-wrap:anywhere}
+.sheet button.row small{overflow-wrap:anywhere}
+.md-sec summary{min-height:52px}
+.prem-toolbar{margin-top:12px}
+.prem-toolbar .chips{margin:0 0 4px}
+.prem-empty{margin-top:12px}
+.local-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.local-actions .btn{flex:1 1 150px;justify-content:center;text-align:center}
+.vale-local select,.vale-local input[type=range]{width:100%}
+.vale-local .verdict{color:#10231f}
+.premium-slot .card.lure{margin-top:0}
+.premium-slot .md-sec:first-of-type{margin-top:12px}
 </style>
 </head>
 <body>
@@ -2017,7 +2048,7 @@ html.is-premium .sample-receitas,html.is-premium #vitrine{display:none!important
   <button type="button" data-goto="pontos"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Rios</button>
   <button type="button" data-goto="peixes"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 7-7 11-7 3 0 5.5 1.4 7 3.5-1 1-1.6 2.2-1.6 3.5s.6 2.5 1.6 3.5C19.5 17.6 17 19 14 19c-4 0-8-2.5-11-7z"/></svg>Peixes</button>
   <button type="button" data-goto="receitas"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16M5 11a7 7 0 0 1 14 0M12 4v2M3 15h18M6 19h12"/></svg>Receitas</button>
-  <button type="button" id="btn-mais" aria-haspopup="dialog" aria-controls="sheet"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>Mais</button>
+  <button type="button" id="btn-mais" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>Mais</button>
 </nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Mais telas">
@@ -2192,6 +2223,10 @@ function openRecipes(fishId){
   if(window.__taPremium){
     goto('receitas',true);
     var f=FISH.filter(function(x){return x.id===fishId})[0];
+    var slotR=document.querySelector('[data-premium-slot="receitas"]');
+    if(slotR)$$('[data-prem-filter]',slotR).forEach(function(b){
+      var on=b.getAttribute('data-prem-filter')==='todas';
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')});
     var busca=document.querySelector('[data-premium-slot="receitas"] [data-prem-search]');
     if(busca&&f){busca.value=f.name;
       busca.dispatchEvent(new Event('input',{bubbles:true}));}
@@ -2230,10 +2265,15 @@ var TELAS=['inicio','hoje','pontos','peixes','iscas','achadinhos','aprenda','ini
 function goto(id,topo,semHash){
   if(TELAS.indexOf(id)===-1)id='naoencontrado';
   $$('.screen').forEach(function(s){s.classList.toggle('on',s.id==='scr-'+id)});
+  var naBarra=false;
   $$('.bottomnav button[data-goto]').forEach(function(b){
-    var on=b.dataset.goto===id;b.classList.toggle('on',on);
+    var on=b.dataset.goto===id;if(on)naBarra=true;b.classList.toggle('on',on);
     if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
+  var mais=$('#btn-mais');
+  if(mais){mais.classList.toggle('on',!naBarra);
+    mais.setAttribute('aria-expanded','false');
+    if(!naBarra)mais.setAttribute('aria-current','page');else mais.removeAttribute('aria-current');}
   $('#sheet').classList.remove('on');document.body.classList.remove('sheet-open');
   if(window.__taVideoSync)window.__taVideoSync(id);
   if(!semHash){try{if(location.hash!=='#'+id)history.pushState(null,'','#'+id)}catch(e){}}
@@ -2257,9 +2297,11 @@ document.addEventListener('click',function(e){
   var h=(window.location.hash||'').replace('#','');
   if(h&&h!=='app'&&h!=='termos')goto(TELAS.indexOf(h)>-1?h:'naoencontrado',true,true);
 })();
-function fechaMais(){$('#sheet').classList.remove('on');document.body.classList.remove('sheet-open')}
+function fechaMais(){$('#sheet').classList.remove('on');document.body.classList.remove('sheet-open');
+  var m=$('#btn-mais');if(m)m.setAttribute('aria-expanded','false')}
 $('#btn-mais').addEventListener('click',function(){
   $('#sheet').classList.add('on');document.body.classList.add('sheet-open');
+  this.setAttribute('aria-expanded','true');
   var box=$('#sheet .box');if(box)box.scrollTop=0;
 });
 var sheetX=$('#sheet-x');if(sheetX)sheetX.addEventListener('click',fechaMais);
@@ -3093,7 +3135,7 @@ function mdHtml(md,opts){
       var re=new RegExp('^#{'+lvl+'}\\s+');
       return lines.filter(function(l){return re.test(l)}).length;
     }
-    var lvl=conta(2)>=3?2:(conta(1)>=3?1:0);
+    var lvl=conta(1)>=4?1:(conta(2)>=3?2:(conta(1)>=3?1:0));
     if(lvl){
       var reSec=new RegExp('^#{'+lvl+'}\\s+(.+?)\\s*#*\\s*$');
       var pre=[],secs=[],cur=null;
@@ -3126,7 +3168,7 @@ var MD_TITULOS={receitas:'Receitas completas do Premium',
   peixes:'Guia completo dos peixes',cond:'Temperatura da água',
   today:'Avisos da pescaria por peixe',vale:'Hoje vale a pena?',
   grave:'Tutorial completo'};
-var MD_OPTS={receitas:{sections:true,key:'receitas'},peixes:{sections:true,key:'peixes'},
+var MD_OPTS={receitas:{sections:true,key:'receitas',openFirst:true},peixes:{sections:true,key:'peixes',openFirst:true},
   vale:{sections:true,key:'vale',tituloFixo:true},today:{sections:true,key:'today',tituloFixo:true},cond:{sections:true,key:'cond',tituloFixo:true},
   diario:{sections:true,key:'diario'},meuspontos:{sections:true,key:'meuspontos'},achadinhos:{sections:true,key:'achadinhos'},
   tucunare:{sections:true,key:'tucunare',openFirst:true},
@@ -3155,12 +3197,29 @@ function blocoPremiumMd(md,titulo,sub,opts,tag){
     r={html:'<details class="md-sec"><summary><span>Abrir o guia completo</span>'
       +'<span class="md-sec-go" aria-hidden="true">+</span></summary>'
       +'<div class="md-sec-body">'+r.html+'</div></details>',sections:1};
+  var toolbar='';
+  if(opts&&opts.key==='peixes'&&r.sections>1)
+    toolbar='<div class="prem-toolbar"><input class="prem-search" type="search" '
+      +'placeholder="Buscar peixe… ex.: traíra, tilápia" aria-label="Buscar peixe" data-prem-search>'
+      +'<p class="prem-count" data-prem-count>'+r.sections+' fichas · toca num peixe pra abrir</p>'
+      +'<div class="empty prem-empty" data-prem-empty hidden><b>Nenhum peixe nessa busca</b>Limpa a busca pra ver todas as fichas.</div></div>';
+  if(opts&&opts.key==='receitas'&&r.sections>1)
+    toolbar='<div class="prem-toolbar"><div class="chips" role="group" aria-label="Filtrar receitas">'
+      +[['todas','Todas'],['beira','Na beira do rio'],['rancho','No rancho'],
+        ['simples','Simples'],['caprichada','Mais caprichada']]
+        .map(function(f,i){return '<button type="button" data-prem-filter="'+f[0]+'"'
+          +(i===0?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+f[1]+'</button>'}).join('')
+      +'</div><input class="prem-search" type="search" '
+      +'placeholder="Buscar receita… ex.: moqueca, frito, caldo" aria-label="Buscar receita" data-prem-search>'
+      +'<p class="prem-count" data-prem-count>'+r.sections+' tópicos de receitas · toca pra abrir</p>'
+      +'<div class="empty prem-empty" data-prem-empty hidden><b>Nenhuma receita nesse filtro</b>Tenta outra busca ou volta pra “Todas”.</div></div>';
   return '<div class="card lure premium-md"><div class="pad">'
-    +'<span class="tag sun">'+esc(tag||'Premium')+'</span>'
+    +'<span class="tag">'+esc(tag||'Premium liberado')+'</span>'
     +'<h3 style="margin-top:8px">'+esc(titulo)+'</h3>'
     +(sub?'<p class="md-sub">'+esc(sub)+'</p>':'')
-    +(r.sections>2?'<p class="md-count">'+r.sections
+    +(r.sections>2&&!toolbar?'<p class="md-count">'+r.sections
       +' tópicos · toca num título pra abrir</p>':'')
+    +toolbar
     +'<div class="md">'+r.html+'</div></div></div>';
 }
 /* onde cada campo mora: <tela>.conteudo_md, guias_md.*, <tela>_md e,
@@ -3402,7 +3461,8 @@ function renderFichas(lista){
   if(!itens.length)return '';
   return '<input class="prem-search" type="search" placeholder="Buscar peixe…" aria-label="Buscar peixe" data-prem-search>'
     +'<p class="prem-count" data-prem-count>'+itens.length+' fichas completas</p>'
-    +itens.map(function(it){
+    +'<div class="empty prem-empty" data-prem-empty hidden><b>Nenhum peixe nessa busca</b>Limpa a busca pra ver todas as fichas.</div>'
+    +itens.map(function(it,idxF){
       var nome=campoTexto(it,['nome','titulo','name','title']);
       var img=fotoPremium(campoBruto(it,['img','imagem','foto','fotos','imagem_url','foto_url']))
         ||(slugPeixe(nome)?'assets/'+slugPeixe(nome)+'.jpg':'');
@@ -3416,8 +3476,9 @@ function renderFichas(lista){
       var cuidado=campoTexto(it,['cuidado','seguranca']);
       var mdItem=textoPremium(it.conteudo_md||it.guia_md);
       var sci=campoTexto(it,['sci','cientifico','nome_cientifico']);
-      return '<details class="card recipe" data-prem-card data-busca="'+esc(nome.toLowerCase())+'" style="margin-top:12px"><summary>'
-        +(img?'<span class="rphoto"><img src="'+esc(img)+'" alt="'+esc(nome)+'" loading="lazy" onerror="this.remove()"></span>':'')
+      var buscaF=(nome+' '+sci+' '+tec+' '+cuidado).toLowerCase();
+      return '<details class="card recipe" data-prem-card data-busca="'+esc(buscaF)+'"'+(idxF===0?' open':'')+' style="margin-top:12px"><summary>'
+        +(img?'<span class="rphoto"><img src="'+esc(img)+'" alt="'+esc(nome)+'" loading="lazy" onerror="this.parentNode.remove()"></span>':'')
         +'<span class="rmeta" style="display:block"><h3>'+esc(nome)+'</h3>'
         +(sci?'<p><i>'+esc(sci)+'</i></p>':'')
         +'<span class="open-hint">Abrir a ficha ↓</span></span></summary>'
@@ -3428,14 +3489,21 @@ function renderFichas(lista){
         +'</div></details>';
     }).join('');
 }
+function normTxtPrem(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function renderReceitasEstruturadas(lista){
   var itens=(lista||[]).filter(function(it){
     return it&&typeof it==='object'&&campoTexto(it,['titulo','nome','title','name']);
   });
   if(!itens.length)return '';
   var contagemReceita={};
-  return '<input class="prem-search" type="search" placeholder="Buscar receita…" aria-label="Buscar receita" data-prem-search>'
+  return '<div class="prem-toolbar"><div class="chips" role="group" aria-label="Filtrar receitas">'
+    +[['todas','Todas'],['beira','Na beira do rio'],['rancho','No rancho'],
+      ['simples','Simples'],['caprichada','Mais caprichada'],['crianca','Pouca espinha']]
+      .map(function(f,i){return '<button type="button" data-prem-filter="'+f[0]+'"'
+        +(i===0?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+f[1]+'</button>'}).join('')
+    +'</div><input class="prem-search" type="search" placeholder="Buscar receita… ex.: moqueca, frito, caldo" aria-label="Buscar receita" data-prem-search>'
     +'<p class="prem-count" data-prem-count>'+itens.length+' receitas</p>'
+    +'<div class="empty prem-empty" data-prem-empty hidden><b>Nenhuma receita nesse filtro</b>Tenta outra busca ou volta pra “Todas”.</div></div>'
     +itens.map(function(it){
       var titulo=campoTexto(it,['titulo','nome','title','name']);
       var peixe=campoTexto(it,['peixe','fish']);
@@ -3449,8 +3517,13 @@ function renderReceitasEstruturadas(lista){
       var nivel=campoTexto(it,['level','nivel']);
       var tempo=campoTexto(it,['tempo']);
       var aviso=campoTexto(it,['aviso','cuidado','seguranca']);
-      return '<details class="card recipe" data-prem-card data-busca="'+esc((titulo+' '+peixe).toLowerCase())+'" style="margin-top:12px"><summary>'
-        +(img?'<span class="rphoto"><img src="'+esc(img)+'" alt="Foto de '+esc(titulo)+'" loading="lazy" onerror="var r=this.parentNode.querySelector(\'.real\');if(r)r.remove();this.remove()"><span class="real">Foto real do prato</span></span>':'')
+      var ondeR=campoTexto(it,['where','onde','local']);
+      var kidR=it.kid===true||it.crianca===true;
+      var buscaR=(titulo+' '+peixe+' '+ing+' '+passo+' '+nivel+' '+tempo+' '+ondeR).toLowerCase();
+      return '<details class="card recipe" data-prem-card data-busca="'+esc(buscaR)+'"'
+        +' data-nivel="'+esc(normTxtPrem(nivel))+'" data-onde="'+esc(normTxtPrem(ondeR))+'"'
+        +(kidR?' data-kid="1"':'')+' style="margin-top:12px"><summary>'
+        +(img?'<span class="rphoto"><img src="'+esc(img)+'" alt="Foto de '+esc(titulo)+'" loading="lazy" onerror="this.parentNode.remove()"><span class="real">Foto real do prato</span></span>':'')
         +'<span class="rmeta" style="display:block">'
         +(nivel?'<span class="tag">'+esc(nivel)+'</span> ':'')
         +(tempo?'<span class="tag">'+esc(tempo)+'</span>':'')
@@ -3464,21 +3537,58 @@ function renderReceitasEstruturadas(lista){
         +'</div></details>';
     }).join('');
 }
-document.addEventListener('input',function(e){
-  var inp=e.target.closest?e.target.closest('[data-prem-search]'):null;
-  if(!inp)return;
-  var slot=inp.closest('.premium-slot');if(!slot)return;
-  var q=inp.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  var n=0;
+function filtraSlotPremium(slot){
+  if(!slot)return;
+  var inp=$('[data-prem-search]',slot);
+  var q=normTxtPrem(inp?inp.value:'');
+  var chip=$('[data-prem-filter].on',slot);
+  var filtro=chip?chip.getAttribute('data-prem-filter'):'todas';
+  var n=0,total=0;
   $$('[data-prem-card]',slot).forEach(function(card){
-    var hay=(card.getAttribute('data-busca')||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-    var show=!q||hay.indexOf(q)>-1;card.hidden=!show;if(show)n++;
+    total++;
+    var hay=normTxtPrem(card.getAttribute('data-busca')||card.textContent||'');
+    var okQ=!q||hay.indexOf(q)>-1;
+    var okF=true;
+    if(filtro&&filtro!=='todas'){
+      if(card.hasAttribute('data-nivel')||card.hasAttribute('data-onde')||card.hasAttribute('data-kid')){
+        okF=filtro==='crianca'?card.hasAttribute('data-kid')
+          :(card.getAttribute('data-nivel')||'').indexOf(filtro)>-1
+           ||(card.getAttribute('data-onde')||'').indexOf(filtro)>-1;
+      }else{
+        okF=hay.indexOf(filtro)>-1
+          ||(filtro==='beira'&&/beira|frito|caldo/.test(hay))
+          ||(filtro==='rancho'&&/rancho|assado|ensopado/.test(hay));
+      }
+    }
+    var show=okQ&&okF;card.hidden=!show;if(show)n++;
   });
   $$('[data-prem-sec]',slot).forEach(function(sec){
     sec.hidden=!$$('[data-prem-card]',sec).some(function(c){return !c.hidden});
   });
   var count=$('[data-prem-count]',slot);
-  if(count)count.textContent=n+(n===1?' item nesse filtro':' itens nesse filtro');
+  if(count&&(q||filtro!=='todas'))
+    count.textContent=n+(n===1?' item nesse filtro':' itens nesse filtro');
+  var vazio=$('[data-prem-empty]',slot);
+  if(vazio)vazio.hidden=!(total&&n===0);
+}
+document.addEventListener('input',function(e){
+  var inp=e.target.closest?e.target.closest('[data-prem-search]'):null;
+  if(inp){filtraSlotPremium(inp.closest('.premium-slot'));return}
+  var vale=e.target.closest?e.target.closest('[data-vale-peixe],[data-vale-temp]'):null;
+  if(vale)atualizaValeLocal(vale.closest('.premium-slot'));
+});
+document.addEventListener('change',function(e){
+  var vale=e.target.closest?e.target.closest('[data-vale-peixe],[data-vale-temp]'):null;
+  if(vale)atualizaValeLocal(vale.closest('.premium-slot'));
+});
+document.addEventListener('click',function(e){
+  var chip=e.target.closest?e.target.closest('[data-prem-filter]'):null;
+  if(!chip)return;
+  var slot=chip.closest('.premium-slot');if(!slot)return;
+  $$('[data-prem-filter]',slot).forEach(function(b){
+    var on=b===chip;b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',on?'true':'false')});
+  filtraSlotPremium(slot);
 });
 function valorPremium(v,tituloPadrao){
   if(v==null||v==='')return '';
@@ -3537,6 +3647,168 @@ function valorPremium(v,tituloPadrao){
   }
   return '';
 }
+
+/* ---------- conteúdo local Premium (telas sem guia no servidor) ----------
+   Rios, Iscas, Aprenda, Iniciante, Grave e a nota do dia vivem no app:
+   assinante nunca vê erro de carregamento por chave ausente. O que vem
+   do servidor (peixes, temperatura, notificações, trilhas, texto do
+   Grave) entra por cima quando chega. */
+function secLocal(titulo,corpo,aberta){
+  return '<details class="md-sec"'+(aberta?' open':'')+'><summary><span>'+titulo+'</span>'
+    +'<span class="md-sec-go" aria-hidden="true">+</span></summary>'
+    +'<div class="md-sec-body"><div class="md">'+corpo+'</div></div></details>';
+}
+function cardLocal(titulo,sub,inner){
+  return '<div class="card lure premium-md"><div class="pad">'
+    +'<span class="tag">Premium liberado</span>'
+    +'<h3 style="margin-top:8px">'+titulo+'</h3>'
+    +(sub?'<p class="md-sub">'+sub+'</p>':'')+inner+'</div></div>';
+}
+function acoesLocal(botoes){
+  return '<div class="local-actions">'+botoes.map(function(b){
+    return '<button class="btn '+(b[2]?'btn-sun':'btn-line')+' btn-small" type="button" data-goto="'+b[0]+'">'+b[1]+'</button>';
+  }).join('')+'</div>';
+}
+function atualizaValeLocal(slot){
+  if(!slot)return;
+  var sel=$('[data-vale-peixe]',slot),rng=$('[data-vale-temp]',slot),
+      out=$('[data-vale-out]',slot),lbl=$('[data-vale-temp-lbl]',slot);
+  if(!sel||!rng||!out)return;
+  var f=(typeof FISH!=='undefined'?FISH:[]).filter(function(x){return x.id===sel.value})[0];
+  if(!f)return;
+  var t=+rng.value;
+  if(lbl)lbl.textContent=t+' °C';
+  var cls,veredito,detalhe;
+  if(t<f.temp[0]){cls='cold';veredito='Água fria pra '+f.name.toLowerCase();
+    detalhe=f.frio+' Isca menor, lenta e no fundo: '+f.isca+'.';}
+  else if(t>f.temp[1]){cls='hot';veredito='Água quente pra '+f.name.toLowerCase();
+    detalhe=f.calor+' Melhor hora: '+f.horario+'.';}
+  else{cls='ok';veredito='Vale a pena: água na faixa do '+f.name.toLowerCase();
+    detalhe='Faixa boa estimada de '+f.tempTxt+'. Melhor hora: '+f.horario
+      +'. Começa por: '+f.isca+', em '+f.onde.toLowerCase()+'.';}
+  out.className='verdict '+cls;
+  out.innerHTML='<b>'+esc(veredito)+'</b>'+esc(detalhe)
+    +'<small>Temperatura é estimativa pela tua cidade/localização — não é sensor dentro do rio e não promete peixe.</small>';
+}
+function fallbackPremium(key,valor){
+  var peixes=(typeof FISH!=='undefined'?FISH:[]);
+  if(key==='vale'){
+    var textoV=valor&&typeof valor==='object'?campoTexto(valor,['texto','descricao','resumo']):'';
+    return '<div class="today vale-local"><span class="tag sun">Premium liberado</span>'
+      +'<h3>Hoje vale a pena?</h3>'
+      +'<p>'+esc(textoV||'Escolhe o peixe e a temperatura estimada da água na tua cidade. O app lê a faixa boa dele e te diz por onde começar.')+'</p>'
+      +'<div class="cond-fish"><label for="vale-peixe-local">Peixe que tu quer pegar</label>'
+      +'<select id="vale-peixe-local" data-vale-peixe>'
+      +peixes.map(function(f){return '<option value="'+f.id+'">'+esc(f.name)+' · água boa '+f.temp[0]+'–'+f.temp[1]+' °C</option>'}).join('')
+      +'</select><label style="margin-top:12px">Temperatura estimada da água: <b data-vale-temp-lbl>26 °C</b></label>'
+      +'<input type="range" min="14" max="34" step="1" value="26" data-vale-temp aria-label="Temperatura estimada da água em graus">'
+      +'<div class="scale"><span>14 °C · fria</span><span>34 °C · quente</span></div>'
+      +'<div class="verdict ok" data-vale-out role="status"></div></div>'
+      +'<p class="small">Frente fria derruba vários predadores por 2–3 dias: estabilidade vale mais que um dia isolado. Confere licença, defeso/piracema, cota e tamanho mínimo na regra local.</p>'
+      +acoesLocal([['peixes','Ver as fichas',1],['iscas','Isca certa'],['pontos','Rios e represas']])
+      +'</div>';
+  }
+  if(key==='today'){
+    return cardLocal('Avisos da pescaria por peixe',
+      'O resumo do dia pra tu sair de casa sabendo horário, água e isca de cada peixe.',
+      peixes.map(function(f,i){
+        return secLocal(esc(f.name)+' · '+esc(f.horario),
+          '<p><b>Água boa (estimativa):</b> '+esc(f.tempTxt)+'.</p>'
+          +'<p><b>Começa por:</b> '+esc(f.isca)+', em '+esc(f.onde.toLowerCase())+'.</p>'
+          +'<p><b>No frio:</b> '+esc(f.frio)+'</p><p><b>No calor:</b> '+esc(f.calor)+'</p>',i===0);
+      }).join('')
+      +'<div class="note"><span><b>Aviso só quando tu ativar:</b> essencial até 3 por dia, completo até 6, com pelo menos 90 minutos entre eles. Sem ativação, nenhum aviso.</span></div>'
+      +acoesLocal([['peixes','Abrir as fichas',1],['iscas','Isca certa']]));
+  }
+  if(key==='cond'){
+    return cardLocal('Temperatura da água',
+      'Estimativa pela tua cidade/localização — não é sensor dentro do rio.',
+      '<div class="dl">'+peixes.map(function(f){
+        return '<div><b>'+esc(f.name)+'</b><span>Água boa: '+esc(f.tempTxt)+' · '+esc(f.horario)+'</span></div>';
+      }).join('')+'</div>'
+      +secLocal('Água fria: isca menor, lenta e no fundo',
+        '<p>Água fria deixa o metabolismo lento. Diminui a isca, trabalha devagar e procura margem rasa com sol das 10h às 15h. Frente fria derruba vários predadores por 2–3 dias.</p>',true)
+      +secLocal('Calor forte: amanhecer, fim de tarde e sombra',
+        '<p>No calor forte, o peixe come cedo e no fim do dia; ao meio-dia procura sombra, capim e fundo. Peixe não tem relógio, tem termômetro.</p>')
+      +acoesLocal([['peixes','Ver as fichas',1],['hoje','Pescaria de hoje']]));
+  }
+  if(key==='pontos'){
+    return cardLocal('Guia de rios e represas',
+      'Rio de corredeira, represa e lago, barranco e margem — os cartões aqui em cima resumem cada tipo de água.',
+      secLocal('Antes de levar peixe',
+        '<p>Licença, defeso/piracema, cota e tamanho mínimo mudam por bacia e estado. Confere a regra local — segurança e regra vêm antes da fisgada.</p>',true)
+      +acoesLocal([['peixes','Peixes de cada água',1],['meuspontos','Marcar meu ponto'],['iscas','Isca certa']]));
+  }
+  if(key==='iscas'){
+    return cardLocal('Isca certa pra cada peixe',
+      'Superfície no amanhecer e fim de tarde; meia-água e fundo quando nubla, esfria ou o peixe segue e não pega.',
+      peixes.map(function(f,i){
+        return secLocal(esc(f.name)+' · '+esc(f.short),
+          '<p><b>Começa por:</b> '+esc(f.isca)+'.</p>'
+          +'<p><b>Onde:</b> '+esc(f.onde)+'. <b>Melhor hora:</b> '+esc(f.horario)+'.</p>',i===0);
+      }).join('')
+      +acoesLocal([['achadinhos','Ver iscas nos achadinhos',1],['peixes','Abrir as fichas']]));
+  }
+  if(key==='aprenda'){
+    return cardLocal('Trilha Aprenda completa',
+      'Do iniciante ao intermediário, em lições curtas e na linguagem da beira do rio.',
+      secLocal('A ordem da trilha',
+        '<p>1. <b>Iniciante do zero</b> — conjunto por bolso, nós e primeiro arremesso.<br>'
+        +'2. <b>Ficha dos peixes</b> — água, isca e horário de cada um.<br>'
+        +'3. <b>Trilhas por peixe</b> — tucunaré, traíra e piranha na prática.<br>'
+        +'4. <b>Grave sua pescaria</b> — registra e mostra tua fisgada.</p>'
+        +'<p>Segurança no barranco e piracema/regras ficam logo aqui embaixo, sempre abertas.</p>',true)
+      +secLocal('Como usar cada lição',
+        '<p>Uma etapa por saída: lê, pesca aplicando só aquilo e registra no Diário o que funcionou. Horário, isca e lugar anotados viram teu mapa — é assim que a trilha vira peixe.</p>')
+      +acoesLocal([['iniciante','Começar do zero',1],['peixes','Ficha dos peixes'],
+        ['tucunare','Tucunaré'],['traira','Traíra'],['piranha','Piranha'],['grave','Grave sua pescaria']]));
+  }
+  if(key==='iniciante'){
+    return cardLocal('Iniciante do zero: do bambu à carretilha',
+      'Pra quem nunca pescou: o que comprar em cada bolso, bambu e telescópica, molinete barato e top, carretilha fácil sem cabeleira, nós, arremesso, primeira isca e o roteiro das 4 primeiras saídas.',
+      secLocal('1 · O que comprar primeiro',
+        '<p>Começa simples: vara, linha, anzol, chumbo, boia e uma isca do peixe que tem perto de ti. Alicate e caixa de anzol/chumbo vêm junto. Carretilha top e caixa cheia de artificial esperam tu saber que peixe tu pesca.</p>',true)
+      +secLocal('2 · Bambu e telescópica: a escola do barranco',
+        '<p>Vara de bambu ou telescópica com boia e isca natural pega traíra, piranha, lambari e piau sem complicação. Arremesso curto, colado na estrutura, e fisgada firme quando a boia afundar ou andar de lado.</p>')
+      +secLocal('3 · Molinete barato até o top',
+        '<p>Molinete é o passo seguinte: arremessa mais longe, recolhe artificial e briga com peixe maior. Linha na medida do conjunto, freio regulado pra linha não estourar na fisgada e nada de encher o carretel até a boca.</p>')
+      +secLocal('4 · Carretilha fácil, sem cabeleira',
+        '<p>Carretilha pede treino: começa com freio mais apertado e isca mais pesada, arremesso curto e polegar leve no carretel. Solta o freio aos poucos conforme o arremesso sai limpo.</p>')
+      +secLocal('5 · Nós, arremesso e primeira isca',
+        '<p>Aprende um nó forte pro anzol e um pra emendar linha, testa puxando antes de pescar. Primeira isca: a do peixe da tua água — lambari vivo e massa pegam de tudo; artificial começa pela meia-água, recolhendo devagar com pausas.</p>')
+      +secLocal('6 · Roteiro das 4 primeiras saídas',
+        '<p>Saída 1: barranco conhecido, peixe fácil, só pra fisgar. Saída 2: mesmo lugar, horário melhor. Saída 3: troca a isca conforme a água. Saída 4: registra no Diário o que funcionou — horário, isca e lugar viram teu mapa.</p>')
+      +acoesLocal([['achadinhos','Conjuntos nos achadinhos',1],['aprenda','Trilha Aprenda'],['diario','Diário de pescaria']]));
+  }
+  if(key==='grave'){
+    var tituloG=valor&&typeof valor==='object'
+      ?(campoTexto(valor,['titulo','title'])||'Grave sua pescaria'):'Grave sua pescaria';
+    var textoG=valor&&typeof valor==='object'
+      ?campoTexto(valor,['texto','descricao','resumo']):'';
+    if(textoG&&ehMd(textoG))textoG='';
+    return '<div class="rec-hero"><span class="rec-dot"><i></i> REC · PREMIUM LIBERADO</span>'
+      +'<h2>'+esc(tituloG)+'</h2>'
+      +'<p>'+esc(textoG||'Está com dificuldade de fazer seus vídeos? Aprende com quem já viralizou pescando: o gancho dos primeiros segundos, a virada e o horário de postar — tutorial pra iPhone e Android, só com o celular que tu já tem.')+'</p>'
+      +'<div class="facts"><span>+6,3 milhões de views só pescando</span>'
+      +'<span>4 vídeos acima de 700 mil</span><span>11 acima de 100 mil</span></div></div>'
+      +cardLocal('Tutorial completo',
+        'Método de quem já viralizou pescando, pra tu repetir até acertar — sem promessa de viralizar.',
+        secLocal('1 · O gancho dos primeiros segundos',
+          '<p>Começa pelo momento forte: a fisgada, o peixe pulando, a vara envergada. Nada de introdução longa — quem assiste decide em segundos se fica. Grava pensando na virada: o que muda do começo pro fim do vídeo?</p>',true)
+        +secLocal('2 · Configuração: iPhone e Android',
+          '<p>Vídeo <b>vertical 9:16</b>, câmera traseira quando der. <b>60 FPS primeiro</b> se teu celular tiver; 30 FPS só se não tiver. Limpa a lente, trava o foco/exposição no peixe e deixa espaço livre no aparelho antes de sair.</p>')
+        +secLocal('3 · Enquadramento sem aparecer se não quiser',
+          '<p>Suporte de peito mostra vara, mão e água do teu ponto de vista; tripé no barranco pega a cena inteira. Enquadra antes do arremesso e confere se o horizonte tá reto e o peixe cabe no quadro na hora da briga.</p>')
+        +secLocal('4 · Áudio, vento e edição',
+          '<p>Vento estoura o áudio: grava de costas pro vento quando der e fala perto do celular. Na edição, corta o tempo morto, deixa a fisgada respirar e coloca legenda grande — muita gente assiste sem som.</p>')
+        +secLocal('5 · Horário de postar e constância',
+          '<p>Posta quando pescador tá no celular: fim de tarde e noite costumam render mais que madrugada. Um vídeo bom por saída vale mais que dez tremidos — constância com gancho forte é o que constrói audiência.</p>')
+        +acoesLocal([['achadinhos','Suporte e tripé nos achadinhos',1],['diario','Registrar a captura']]));
+  }
+  return '';
+}
+var CHAVES_LOCAIS={vale:1,today:1,cond:1,pontos:1,iscas:1,aprenda:1,iniciante:1,grave:1};
+
 function conteudoDaTela(data,key){
   if(!data||typeof data!=='object')return null;
   var chaves=ALIASES_TELA[key]||[key];
@@ -3608,20 +3880,34 @@ function renderizaConteudoPremium(data){
         var htmlTool=valorPremium(valor,PREMIUM_TITULOS[key]||'Conteúdo Premium');
         slot.innerHTML=htmlTool||'';
       }
-      else if(key==='vale'||key==='today'||key==='cond'){
-        /* conteúdo do dia pode ser curto: resumo/texto já é a tela */
-        var htmlDia=valorPremium(valor,PREMIUM_TITULOS[key]||'Conteúdo Premium');
-        if(htmlDia){completo=true;slot.innerHTML=htmlDia}
-        else slot.innerHTML=cardErroPremium();
+      else if(CHAVES_LOCAIS[key]){
+        /* tela local do app: conteúdo estruturado, nunca erro por chave ausente */
+        var htmlLocal=fallbackPremium(key,valor);
+        if(htmlLocal){completo=true;slot.innerHTML=htmlLocal}
+        else{
+          var resumoL=valorPremium(valor,PREMIUM_TITULOS[key]||'Conteúdo Premium');
+          if(resumoL){completo=true;slot.innerHTML=resumoL}
+          else slot.innerHTML=cardErroPremium();
+        }
       }
       else{
         var resumo=valorPremium(valor,PREMIUM_TITULOS[key]||'Conteúdo Premium');
-        slot.innerHTML=(resumo||'')+cardErroPremium();
+        if(resumo){completo=true;slot.innerHTML=resumo}
+        else slot.innerHTML=cardErroPremium();
       }
     }catch(e){
-      completo=false;
-      slot.innerHTML=(key==='diario'||key==='meuspontos')?'':cardErroPremium();
+      var htmlCatch=CHAVES_LOCAIS[key]?fallbackPremium(key,null):'';
+      completo=!!htmlCatch;
+      slot.innerHTML=htmlCatch||((key==='diario'||key==='meuspontos')?'':cardErroPremium());
     }
+    /* seções do guia viram fichas buscáveis/filtráveis */
+    $$('.md-sec',slot).forEach(function(sec){
+      if(!sec.hasAttribute('data-prem-card')){
+        sec.setAttribute('data-prem-card','');
+        sec.setAttribute('data-busca',(sec.textContent||'').toLowerCase());
+      }
+    });
+    if(key==='vale')atualizaValeLocal(slot);
     document.documentElement.classList.toggle('premium-loaded-'+key,completo);
   });
 }
@@ -3631,6 +3917,9 @@ function erroConteudoPremium(){
     .replace(/\bpremium-loaded-[a-z]+\b/g,'').replace(/\s+/g,' ');
   premiumSlots().forEach(function(slot){
     var key=slot.getAttribute('data-premium-slot');
+    var localErro=CHAVES_LOCAIS[key]?fallbackPremium(key,null):'';
+    if(localErro){slot.innerHTML=localErro;
+      if(key==='vale')atualizaValeLocal(slot);return}
     slot.innerHTML=(key==='diario'||key==='meuspontos')?''
       :'<div class="card lure"><div class="pad"><span class="tag sun">Premium</span>'
       +'<h3 style="margin-top:8px">Não consegui carregar teu conteúdo Premium</h3>'
@@ -3648,6 +3937,9 @@ function carregaConteudoPremium(tentativa){
   var seq=++premiumConteudoSeq;
   premiumSlots().forEach(function(slot){
     var key=slot.getAttribute('data-premium-slot');
+    var localLoad=CHAVES_LOCAIS[key]?fallbackPremium(key,null):'';
+    if(localLoad){slot.innerHTML=localLoad;
+      if(key==='vale')atualizaValeLocal(slot);return}
     slot.innerHTML=(key==='diario'||key==='meuspontos')?''
       :'<div class="card lure"><div class="pad"><span class="tag sun">Premium</span>'
       +'<p style="margin-top:8px">Carregando teu conteúdo Premium…</p></div></div>';
