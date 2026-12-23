@@ -360,7 +360,8 @@ html.is-premium .top-cta{display:none}
 .teaser .go{font-weight:800;display:block;margin-top:10px}
 
 
-/* ---------- vitrine dentro dos Achadinhos (67 produtos, só ML) ---------- */
+/* ---------- vitrine dentro dos Achadinhos (66 exibidos + suporte
+   cabeado sem foto real = 67 quando as fotos chegarem; só ML) ---------- */
 .vit{margin-top:14px}
 .vit .notice{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);
   border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.88rem;line-height:1.45}
@@ -1783,15 +1784,15 @@ body.sheet-open{overflow:hidden}
     <!-- ACHADINHOS · vitrine inteira dentro do app -->
     <section class="screen" id="scr-achadinhos">
       <h2>Achadinhos TraiaApp</h2>
-      <p class="lede" data-txt-premium="A leva completa liberada: 67 produtos só do Mercado Livre, cada um na sua seção, com busca e filtros. Preço e frete tu confirma no anúncio.">A vitrine completa, com os <b>67 produtos</b> só do Mercado Livre — camisa com camisa, molinete com molinete — é do Premium e fica fechada no grátis, sem amostra.</p>
+      <p class="lede" data-ach-lede data-txt-premium="A leva completa liberada: 66 produtos só do Mercado Livre, cada um na sua seção, com busca e filtros. Preço e frete tu confirma no anúncio.">A vitrine completa, com os <b><span data-ach-total>66</span> produtos</b> só do Mercado Livre — camisa com camisa, molinete com molinete — é do Premium e fica fechada no grátis, sem amostra.</p>
 
       <!-- cadeado dos Achadinhos: deslogado/grátis vê só os 9 da amostra
-           aqui embaixo; os outros 58 (preço, foto e link) só chegam do
+           aqui embaixo; os outros 57 (preço, foto e link) só chegam do
            servidor pro assinante Premium logado -->
       <div class="lock-gate" id="achadinhos-lock">
         <div class="lg-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
         <h3>Os Achadinhos são do Premium</h3>
-        <p>A leva completa de 67 produtos só do Mercado Livre, reconferida a cada 5 dias, com foto real, busca e filtros — fechada pra quem não assina, sem amostra.</p>
+        <p>A leva completa de <span data-ach-total>66</span> produtos só do Mercado Livre, reconferida a cada 5 dias, com foto real, busca e filtros — fechada pra quem não assina, sem amostra.</p>
         <div class="lg-btns"><button class="btn btn-sun" type="button" data-goto="plano">Quero assinar</button><button class="btn btn-line" type="button" data-ta-lockcta>Entrar ou criar conta</button></div>
         <p class="lg-price">Cartão R$ 14,90/mês · Pix anual R$ 119,90 por 365 dias · sem teste grátis</p>
       </div>
@@ -1806,7 +1807,7 @@ body.sheet-open{overflow:hidden}
       </ul>
       <div class="card lure sales-only"><div class="pad"><span class="tag sun">Premium</span>
         <h3 style="margin-top:8px">Lista completa pra assinante</h3>
-        <p>Na amostra grátis aparecem só 9 achadinhos, 1 de cada seção. A leva completa, com os 67 produtos e todas as categorias, é do Premium de R$ 14,90/mês — e um achadinho bom já pode economizar mais que a mensalidade.</p>
+        <p>Na amostra grátis aparecem só 9 achadinhos, 1 de cada seção. A leva completa, com os <span data-ach-total>66</span> produtos e todas as categorias, é do Premium de R$ 14,90/mês — e um achadinho bom já pode economizar mais que a mensalidade.</p>
         <button class="btn btn-sun" type="button" data-goto="plano" style="margin-top:12px">Quero assinar</button></div></div>
     </section>
 
@@ -2118,7 +2119,7 @@ body.sheet-open{overflow:hidden}
             <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Clima da tua cidade (temperatura, gráfico por hora, busca de cidade) e pescaria de hoje completa: “Vou pescar hoje”, peixes marcados, nota do dia por peixe e notificações</li>
             <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Guia de rios e represas, 14 peixes e 42 receitas completos</li>
             <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Trilhas: iniciante, Aprenda, tucunaré, traíra e piranha</li>
-            <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Achadinhos completos a cada 5 dias + vitrine de 67 produtos</li>
+            <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Achadinhos completos a cada 5 dias + vitrine de <span data-ach-total>66</span> produtos</li>
             <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Grave sua pescaria, Diário e Meus pontos</li>
           </ul>
           <button class="btn btn-line sales-only" type="button" data-goto="inicio" style="margin-top:14px">Ver a apresentação</button>
@@ -2134,7 +2135,7 @@ body.sheet-open{overflow:hidden}
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Condições completas e melhor horário</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha iniciante completa: do bambu à carretilha, com conjuntos por bolso</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha Aprenda completa</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Achadinhos completos, refeitos a cada 5 dias, + vitrine inteira de 67 produtos só do Mercado Livre</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Achadinhos completos, refeitos a cada 5 dias, + vitrine inteira de <span data-ach-total>66</span> produtos só do Mercado Livre</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha completa Tucunaré na prática + protocolo do peixe manhoso</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha completa Traíra na prática: toca, frog, bambu com boia e fisgada sem susto</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha completa Piranha na prática: cardume, bagunça, empate de aço e mão longe da boca</li>
@@ -2204,7 +2205,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="minhatraia"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.6 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.6 3.5-4 3.5"/></svg><span>Minha Traia e Ranking<small data-txt-premium="Estante, ranking e equipamento · protótipo">Estante, ranking e equipamento · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 23/12 — app leve: fotos separadas sob demanda, checkout conferido</p>
+    <p class="versao-app">Versão 23/12 — achadinhos sem aviso falso</p>
   </div>
 </div>
 
@@ -2977,7 +2978,7 @@ TRAVAS.forEach(function(t){
   else el.insertBefore(gate,el.firstChild);
 });
 /* Achadinhos no grátis: só o cadeado (#achadinhos-lock), sem amostra
-   — os 67 completos só chegam do servidor pro assinante logado. */
+   — a leva completa só chega do servidor pro assinante logado. */
 /* ---------- estado da conta na tela ---------- */
 var estadoAnterior='';
 function aplicaEstado(){
@@ -3727,7 +3728,7 @@ function itemPremium(item){
 }
 /* ---------- catálogo/fichas/receitas estruturados ----------
    Aceita lista, objeto agrupado por seção e campo resumo ao lado
-   (achadinhos: {resumo:…, produtos:[67]} renderiza os 67). */
+   (achadinhos: {resumo:…, produtos:[66]} renderiza a leva inteira). */
 function rotuloGrupo(k){
   var t=String(k||'').replace(/[_-]+/g,' ').trim();
   return t?t.charAt(0).toUpperCase()+t.slice(1):'Achadinhos';
@@ -3920,6 +3921,30 @@ function fotoPremiumFalhou(img){
   }
   img.removeAttribute('data-src');img.removeAttribute('src');img.alt='';
 }
+/* Total exibido dos Achadinhos: 66 enquanto o suporte de celular
+   (67º, cabeado no backend/Grave) não tem foto real e não entra na
+   lista; quando as fotos chegarem e ele entrar, volta a 67 sozinho. */
+function achTemSuporte(lista){
+  return (lista||[]).some(function(it){
+    if(!it||typeof it!=='object')return false;
+    var url=textoPremium(campoBruto(it,['url','link','href','link_afiliado','url_afiliado','link_ml','url_ml']));
+    if(/meli\.la\/2yh2zXa\b/.test(url))return true;
+    return /suporte/i.test(campoTexto(it,['nome','titulo','title','name']))
+      &&/celular|mesa/i.test(campoTexto(it,['nome','titulo','title','name']));
+  });
+}
+function atualizaTotalAchadinhos(n){
+  if(!(n>=66))return; /* carga parcial não rebaixa o total da leva */
+  $$('[data-ach-total]').forEach(function(el){el.textContent=n});
+  $$('[data-ach-lede]').forEach(function(el){
+    var troca=function(t){return String(t||'').replace(/\b6[67] produtos\b/,n+' produtos')};
+    el.setAttribute('data-txt-premium',troca(el.getAttribute('data-txt-premium')));
+    if(el.dataset.txtSample)el.dataset.txtSample=troca(el.dataset.txtSample);
+    /* texto Premium é puro; o da amostra tem o <span> já atualizado */
+    if(!el.querySelector('[data-ach-total]')&&troca(el.textContent)!==el.textContent)
+      el.textContent=troca(el.textContent);
+  });
+}
 function renderProdutos(lista){
   var vistos={},itens=(lista||[]).filter(function(it){
     if(!it||typeof it!=='object')return false;
@@ -3931,6 +3956,7 @@ function renderProdutos(lista){
     if(vistos[chave])return false;vistos[chave]=1;return true;
   });
   if(!itens.length)return '';
+  atualizaTotalAchadinhos(itens.length);
   /* mescla pelo código do link com o mapa que veio do servidor: foto
      real do anúncio e seção de cada produto — foto nunca some */
   itens.forEach(function(it){
@@ -4530,7 +4556,7 @@ function renderizaConteudoPremium(data){
       var lista=listaDaTela(data,key,valor);
       var listaProfunda=buscaListaProfunda(data,key);
       if(listaProfunda&&(!lista||listaProfunda.length>lista.length))lista=listaProfunda;
-      var minimo={peixes:14,receitas:42,achadinhos:67}[key]||0;
+      var minimo={peixes:14,receitas:42,achadinhos:(lista&&achTemSuporte(lista)?67:66)}[key]||0;
       /* receitas: quem manda é o conteudo_md do servidor confirmado
          Premium; lista estruturada (de qualquer outra parte da carga)
          não passa na frente dele. Sem markdown, a lista estruturada
