@@ -1,13 +1,20 @@
-/* TraiaApp — service worker da casca (instalável no celular).
-   Subir ESTE arquivo ao lado do app.html, com o nome sw.js.
+/* TraiaApp — service worker do app leve (instalável no celular).
+   Subir ESTE arquivo ao lado do app.html, com o nome sw.js, junto da
+   pasta assets/ (fotos separadas, baixadas sob demanda).
    Regras:
    - NUNCA guarda conteúdo Premium nem resposta de API: só a casca
-     pública (app.html, manifest e ícones).
+     pública (app.html, manifest, ícones) e as FOTOS públicas de
+     assets/ que a pessoa realmente abriu (cache sob demanda).
    - app.html é rede-primeiro: versão nova publicada chega na hora;
      o cache só segura a casca se a pescaria ficar sem sinal.
+   - Foto de assets/: cache primeiro com revalidação em segundo
+     plano — reabrir Achadinhos/Receitas/Peixes não baixa tudo de
+     novo no 4G. Nada é pré-baixado: foto que nunca abriu não entra.
    - Pedido com ta_saiu/assinatura (sair da conta, volta do pagamento)
-     nunca é respondido nem guardado pelo cache. */
-var CACHE = 'traiaapp-casca-v20261223-gratis-fechado';
+     nunca é respondido nem guardado pelo cache. Ao sair, o app apaga
+     todos os caches deste aparelho. */
+var CACHE = 'traiaapp-casca-v20261223-app-leve';
+var CACHE_FOTOS = 'traiaapp-fotos-v20261223-app-leve';
 var CASCA = [
   'app.html',
   'assets/manifest.webmanifest',
@@ -30,7 +37,7 @@ self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (nomes) {
       return Promise.all(nomes.map(function (n) {
-        return n === CACHE ? null : caches.delete(n);
+        return (n === CACHE || n === CACHE_FOTOS) ? null : caches.delete(n);
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -80,6 +87,27 @@ self.addEventListener('fetch', function (e) {
           return resp;
         }).catch(function () { return guardado; });
         return guardado || rede;
+      })
+    );
+    return;
+  }
+
+  /* fotos separadas de assets/ (produtos, receitas, peixes, capa):
+     só entram no cache depois de abertas na tela; na volta, servem
+     do aparelho e revalidam em segundo plano. Vídeo fica fora
+     (pedido em pedaços/range não vai pro cache). */
+  if (/\/assets\/.+\.(webp|jpe?g|png)$/i.test(url.pathname)) {
+    e.respondWith(
+      caches.open(CACHE_FOTOS).then(function (cache) {
+        return cache.match(req, { ignoreSearch: true }).then(function (guardado) {
+          var rede = fetch(req).then(function (resp) {
+            if (resp && resp.ok && resp.status === 200) {
+              cache.put(req, resp.clone()).catch(function () {});
+            }
+            return resp;
+          }).catch(function () { return guardado; });
+          return guardado || rede;
+        });
       })
     );
   }
