@@ -783,10 +783,6 @@ html.is-premium .top-cta{display:none}
 .recipe summary h3,.recipe summary p{overflow-wrap:anywhere}
 .recipe .rbody{min-width:0;overflow-wrap:anywhere}
 .recipe summary h3{font-size:1.08rem;margin:8px 0 4px}
-#recipe-list{display:grid;gap:14px}
-#recipe-list>h3,#recipe-list>p,#recipe-list>.empty{grid-column:1/-1}
-#recipe-list .recipe{margin-top:0}
-@media(min-width:760px){#recipe-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#recipe-list .recipe{min-width:0}}
 .recipe summary p{color:var(--muted);font-size:.88rem;font-weight:600}
 .recipe summary .open-hint{color:var(--sun);font-weight:800;font-size:.86rem}
 .recipe[open] summary .open-hint{display:none}
@@ -805,7 +801,7 @@ html.is-premium .top-cta{display:none}
 .plan h3{font-size:1.05rem}
 .plan .price{font-family:"Bricolage Grotesque",sans-serif;font-size:1.85rem;font-weight:800;margin:8px 0 2px}
 .plan .price small{font-size:.85rem;font-weight:700}
-.plan .price .split .price-line .split .price-line .plan ul{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:8px;font-size:.88rem;font-weight:600}
+.plan ul{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:8px;font-size:.88rem;font-weight:600}
 .plan li{display:flex;gap:8px;align-items:flex-start;line-height:1.4}
 .plan li svg{flex:none;margin-top:2px;color:var(--river2)}
 .plan.pro li svg{color:var(--sun2)}
@@ -1144,8 +1140,6 @@ html.not-premium .premium-slot{display:none!important}
 html.is-premium [data-sample-only],html.is-premium .sales-only{display:none!important}
 html:not(.is-premium) .premium-only{display:none!important}
 html.is-premium .tag-sales{display:none!important}
-html.premium-loaded-achadinhos #vitrine{display:none!important}
-html.premium-loaded-peixes .sample-peixes{display:none!important}
 /* FECHAMENTO TOTAL DO FREE (decisão do Elivon em 23/12): deslogado/
    grátis NÃO usa o app — só apresentação, planos/preços, entrar/
    criar conta, baixar/instalar e termos. Clima, amostra de
@@ -1153,7 +1147,6 @@ html.premium-loaded-peixes .sample-peixes{display:none!important}
    conteúdo fica só título, resumo curto e cadeado + planos.
    Logado Premium, nada muda. */
 html:not(.is-premium) .premium-slot{display:none!important}
-#vitrine,.sample-peixes,.sample-receitas{display:none!important}
 html.not-premium #hoje-home,html.not-premium #scr-inicio>.note{display:none!important}
 html.not-premium #scr-hoje>*:not(h2):not(.lede):not(.lock-gate),
 html.not-premium #scr-pontos>*:not(h2):not(.lede):not(.lock-gate),
@@ -1209,7 +1202,6 @@ html.not-premium #scr-obrigado>*:not(h2):not(.lede):not(.lock-gate){display:none
 .clima select{width:100%;border:0;border-radius:12px;padding:12px 13px;font:inherit;font-weight:800;
   background:#fff;color:#0b2b27;min-height:48px;margin-top:8px}
 .clima label{display:block;font-weight:800;font-size:.86rem;margin-top:14px;color:#e6f3ee}
-html.premium-loaded-receitas .sample-receitas{display:none!important}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun2);outline-offset:2px}
 .prem-search{width:100%;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
   border-radius:14px;padding:13px 16px;font:inherit;font-weight:600;margin:12px 0}
@@ -1753,21 +1745,6 @@ body.sheet-open{overflow:hidden}
       <div class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg><span><b>Peixe não tem relógio, tem termômetro:</b> água fria deixa o metabolismo lento (isca menor, lenta, no fundo); água na faixa, ele come. As faixas são <b>estimativa</b> de atividade, não medição nem garantia — e a temperatura do app vem da cidade/localização, não de sensor no rio.</span></div>
 
       <div class="premium-slot" data-premium-slot="peixes"></div>
-      <div class="sample-peixes">
-      <h3 class="sec-t">Achar pelo teu dia</h3>
-      <div class="chips" id="fish-sit">
-        <button type="button" class="on" data-sit="todos">Todos</button>
-        <button type="button" data-sit="calma">Água calma</button>
-        <button type="button" data-sit="correnteza">Correnteza</button>
-        <button type="button" data-sit="noite">Noite / fundo</button>
-        <button type="button" data-sit="bambu">Barranco / bambu</button>
-        <button type="button" data-sit="artificial">Artificial</button>
-        <button type="button" data-sit="natural">Natural / massa</button>
-      </div>
-      <input class="search" id="fish-search" type="search" placeholder="Buscar peixe… ex.: traíra" aria-label="Buscar peixe">
-      <div class="fish-grid" id="fish-grid"></div>
-      <div id="fish-detail"></div>
-      </div>
       <div class="note">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
         <span>Antes de pescar, confere a <b>regra da tua bacia e do teu estado</b>: licença, defeso/piracema, cota, tamanho mínimo e se isca viva é permitida. Isso muda de rio pra rio — o app não crava número sem a regra local na mão.</span>
@@ -1802,7 +1779,6 @@ body.sheet-open{overflow:hidden}
       </div>
 
 <div class="premium-slot" data-premium-slot="achadinhos"></div>
-<div class="vit" id="vitrine" hidden></div>
       <h3 class="sec-t">Como o achadinho é escolhido</h3>
       <ul class="check">
         <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Está entre os <b>mais vendidos</b> da categoria de pesca</li>
@@ -1856,7 +1832,6 @@ body.sheet-open{overflow:hidden}
         <p>Água que cada um gosta, isca, horário, equipamento, trabalho e erros — com achadinhos só do Mercado Livre.</p>
         <span class="go">Abrir as fichas →</span>
       </button>
-      <div id="modules"></div>
       <div class="premium-slot" data-premium-slot="aprenda"></div>
 
       <h3 class="sec-t">Antes de sair de casa</h3>
@@ -1899,6 +1874,7 @@ body.sheet-open{overflow:hidden}
 
     <!-- TUCUNARÉ NA PRÁTICA -->
     <section class="screen" id="scr-tucunare">
+      <button class="btn btn-line btn-small" type="button" data-goto="peixes" style="margin-bottom:12px">← Voltar pra ficha do Tucunaré</button>
       <h2>Tucunaré na prática</h2>
       <p class="lede">A trilha completa dele é do Premium.</p>
       <div class="premium-slot" data-premium-slot="tucunare"></div>
@@ -1906,6 +1882,7 @@ body.sheet-open{overflow:hidden}
 
     <!-- TRAÍRA NA PRÁTICA -->
     <section class="screen" id="scr-traira">
+      <button class="btn btn-line btn-small" type="button" data-goto="peixes" style="margin-bottom:12px">← Voltar pra ficha da Traíra</button>
       <h2>Traíra na prática</h2>
       <p class="lede">A trilha completa dele é do Premium.</p>
       <div class="premium-slot" data-premium-slot="traira"></div>
@@ -1913,6 +1890,7 @@ body.sheet-open{overflow:hidden}
 
     <!-- PIRANHA NA PRÁTICA -->
     <section class="screen" id="scr-piranha">
+      <button class="btn btn-line btn-small" type="button" data-goto="peixes" style="margin-bottom:12px">← Voltar pra ficha da Piranha</button>
       <h2>Piranha na prática</h2>
       <p class="lede">A trilha completa dele é do Premium.</p>
       <div class="premium-slot" data-premium-slot="piranha"></div>
@@ -1929,22 +1907,6 @@ body.sheet-open{overflow:hidden}
       </div>
 
       <div class="premium-slot" data-premium-slot="receitas"></div>
-      <div class="sample-receitas">
-      <h3 class="sec-t">Onde tu vai fazer?</h3>
-      <div class="chips" id="recipe-filters">
-        <button type="button" class="on" data-rfilter="todas">Todas</button>
-        <button type="button" data-rfilter="beira">Na beira do rio · frito e caldo</button>
-        <button type="button" data-rfilter="rancho">No rancho · assado e ensopado</button>
-        <button type="button" data-rfilter="simples">Simples</button>
-        <button type="button" data-rfilter="caprichada">Mais caprichada</button>
-        <button type="button" data-rfilter="crianca">Pouca espinha pra criança · conferir filé</button>
-      </div>
-      <div class="field" style="margin-bottom:12px"><label for="recipe-fish-sel">Peixe</label>
-        <select id="recipe-fish-sel" aria-label="Filtrar receitas por peixe"></select></div>
-      <input class="search" id="recipe-search" type="search" placeholder="Buscar receita… ex.: moqueca, frito, caldo" aria-label="Buscar receita">
-      <p class="recipe-count" id="recipe-count" role="status"></p>
-      <div id="recipe-list"></div>
-      </div>
       <h3 class="sec-t">Método do fritado de rancho</h3>
       <div class="card lure" style="margin-top:14px"><div class="pad">
         <span class="tag sun">Método do fritado de rancho</span>
@@ -2219,15 +2181,12 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="grave"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg><span>Grave sua pescaria<small data-txt-premium="Tutorial de gravação liberado">Tutorial de gravação · Premium</small></span></button>
     <button class="row" type="button" data-goto="diario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/><circle cx="12" cy="9" r="2"/></svg><span>Diário de pescaria<small data-txt-premium="Foto, capturas e recordes">Foto, capturas e recordes · Premium</small></span></button>
     <button class="row" type="button" data-goto="meuspontos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/><path d="M9.5 10h.01M14.5 10h.01"/></svg><span>Meus pontos<small data-txt-premium="Mapa privado, só teu">Mapa privado, só teu · Premium</small></span></button>
-    <button class="row" type="button" data-goto="tucunare"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 7-7 11-7 3 0 5.5 1.4 7 3.5-1 1-1.6 2.2-1.6 3.5s.6 2.5 1.6 3.5C19.5 17.6 17 19 14 19c-4 0-8-2.5-11-7z"/></svg><span>Tucunaré na prática<small data-txt-premium="Trilha completa liberada">Trilha Premium completa</small></span></button>
-    <button class="row" type="button" data-goto="traira"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 7-7 11-7 3 0 5.5 1.4 7 3.5-1 1-1.6 2.2-1.6 3.5s.6 2.5 1.6 3.5C19.5 17.6 17 19 14 19c-4 0-8-2.5-11-7z"/></svg><span>Traíra na prática<small data-txt-premium="Trilha completa liberada">Trilha Premium completa</small></span></button>
-    <button class="row" type="button" data-goto="piranha"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 7-7 11-7 3 0 5.5 1.4 7 3.5-1 1-1.6 2.2-1.6 3.5s.6 2.5 1.6 3.5C19.5 17.6 17 19 14 19c-4 0-8-2.5-11-7z"/></svg><span>Piranha na prática<small data-txt-premium="Trilha completa liberada">Trilha Premium completa</small></span></button>
     <button class="row" type="button" data-goto="iscas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8a5 5 0 0 0 10 0v-1"/><path d="M22 10l-2.5-2M22 10l-3 .5"/><circle cx="12" cy="3" r="1.4"/></svg><span>Iscas<small data-txt-premium="A isca certa pra cada peixe">A isca certa pra cada peixe · Premium</small></span></button>
     <button class="row" type="button" data-goto="aprenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/></svg><span>Aprenda<small data-txt-premium="Trilha completa liberada">Trilha completa · Premium</small></span></button>
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="minhatraia"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.6 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.6 3.5-4 3.5"/></svg><span>Minha Traia e Ranking<small data-txt-premium="Estante, ranking e equipamento · protótipo">Estante, ranking e equipamento · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 23/12 — trilhas reescritas pro pescador, sem tabela de bastidor</p>
+    <p class="versao-app">Versão 23/12 — trilhas dos 3 peixes dentro de Peixes, fora do menu Mais</p>
   </div>
 </div>
 
@@ -2374,6 +2333,16 @@ var NOMES_PEIXE_GUIA={traira:'Traíra',piranha:'Piranha',tucunare:'Tucunaré',ti
   lambari:'Lambari',piau:'Piau / piapara',pacu:'Pacu',tambaqui:'Tambaqui',
   pintado:'Pintado (surubim)',dourado:'Dourado',curimba:'Curimba (curimbatá)',
   jundia:'Jundiá (bagre)',mandi:'Mandi (mandim)',matrinxa:'Matrinxã'};
+/* trilhas completas: só estes 3 peixes têm; o botão mora na ficha
+   deles em Peixes (fora do menu Mais, decisão de 23/12) */
+var TRILHA_PEIXE={tucunare:'Trilha completa: Tucunaré na prática',
+  traira:'Trilha completa: Traíra na prática',
+  piranha:'Trilha completa: Piranha na prática'};
+function botaoTrilhaPeixe(slug){
+  return TRILHA_PEIXE[slug]?'<div class="local-actions" style="margin-top:14px">'
+    +'<button class="btn btn-sun" type="button" data-goto="'+slug+'">'
+    +TRILHA_PEIXE[slug]+'</button></div>':'';
+}
 var ORDEM_PEIXE_GUIA=['traira','piranha','tucunare','tilapia','lambari','piau','pacu',
   'tambaqui','pintado','dourado','curimba','jundia','mandi','matrinxa'];
 var ALIAS_PEIXE={bagre:'jundia',piapara:'piau',curimbata:'curimba',
@@ -2471,82 +2440,13 @@ function mdFallbackReceitas(){
     }).join('\n\n');
   }).join('\n\n');
 }
-var FISH=[]; /* amostra encerrada em 23/12: ficha nenhuma no cliente; as 14 vêm do servidor no Premium */
-
-
-/* amostra grátis: as 3 receitas do tucunaré; as demais vêm do servidor no Premium */
-var RECIPES={}; /* idem: as 42 receitas vêm do servidor no Premium */
-var RECIPE_WARN='Regra local primeiro (licença, defeso, cota e tamanho mínimo). Peixe no gelo até a hora de fazer; sem gelo, cozinha logo. Panela seca antes do óleo, peixe seco pra fritar, cabo pra dentro e óleo usado na garrafa, nunca no rio. Espinha fina não some na fritura nem ticando — só fica menor/crocante. Farinha/ovo que tocaram peixe cru se descarta; marinada crua só vira molho depois de ferver 1 minuto. Ponto: carne opaca até o centro, lascando fácil (cerca de 63 °C na parte mais grossa).';
-function recipeCard(f,r){
-  var idx=RECIPES[f.id].list.indexOf(r);
-  return '<details class="card recipe"><summary>'
-    +'<span class="rphoto"><img src="'+fotoReceita(f.id,idx)+'" width="880" height="550" loading="lazy" decoding="async" alt="Foto real de '+r.title.toLowerCase()+' pronto pra servir" onerror="var r=this.parentNode.querySelector(\'.real\');if(r)r.remove();this.remove()"><span class="real">Foto real do prato</span></span>'
-    +'<span class="rmeta" style="display:block">'
-    +'<span class="tag'+(r.level==='caprichada'?' sun':'')+'">'+(r.level==='caprichada'?'Mais caprichada':'Simples')+'</span> '
-    +'<span class="tag">'+(r.where==='beira'?'Na beira do rio':'No rancho')+'</span> '
-    +'<span class="tag">'+r.tempo+'</span>'
-    +(r.kid?' <span class="tag sun">Pouca espinha · conferir filé</span>':'')
-    +'<h3>'+r.title+'</h3><p>'+f.name+' · toca pra ver ingredientes e passo a passo</p>'
-    +'<span class="open-hint">Abrir receita ↓</span></span></summary>'
-    +'<div class="rbody"><h4>Ingredientes</h4><p>'+r.ing+'</p>'
-    +'<h4>Passo a passo</h4><p>'+r.passo+'</p>'
-    +(r.extra?'<h4>Acompanha / dica</h4><p>'+r.extra+'</p>':'')
-    +'<div class="warn"><b>Limpeza e espinha do '+f.name.toLowerCase()+':</b> '+RECIPES[f.id].limpeza+'<br><b>Segurança:</b> '+RECIPE_WARN+'</div>'
-    +'</div></details>';
-}
-function fishRecipesHTML(f){
-  var rec=RECIPES[f.id];if(!rec)return '';
-  return '<div class="recipe-box"><b>Receitas de rancho do '+f.name.toLowerCase()+'</b>'
-    +'<p>2 simples pra beira da represa e 1 mais caprichada. <b>Limpeza/espinha:</b> '+rec.limpeza+'</p>'
-    +rec.list.map(function(r){return recipeCard(f,r)}).join('')
-    +'<button class="btn btn-sun btn-small" type="button" data-recipe-fish="'+f.id+'" style="margin-top:14px;margin-right:8px">Ver no filtro de receitas</button>'
-    +'<button class="btn btn-line btn-small" type="button" data-goto="achadinhos" style="margin-top:14px">Achadinhos da cozinha</button></div>';
-}
-var recipeFilter='todas';
-function normTxt(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-function renderRecipes(){
-  var sel=$('#recipe-fish-sel');if(!sel)return;
-  if(!window.__taPremium){ /* free fechado: receita nenhuma renderiza */
-    var listaF=$('#recipe-list');if(listaF)listaF.innerHTML='';
-    var contaF=$('#recipe-count');if(contaF)contaF.textContent='';
-    return;
-  }
-  var fishId=sel.value,q=normTxt($('#recipe-search').value),out=[],n=0;
-  if(!window.__taPremium)fishId='tucunare';
-  FISH.forEach(function(f){
-    if(!RECIPES[f.id])return;
-    if(fishId!=='todos'&&f.id!==fishId)return;
-    var cards=RECIPES[f.id].list.filter(function(r){
-      var okF=recipeFilter==='todas'||r.where===recipeFilter||r.level===recipeFilter||(recipeFilter==='crianca'&&r.kid);
-      var okQ=!q||normTxt(f.name+' '+r.title+' '+r.ing).indexOf(q)>-1;
-      return okF&&okQ;
-    });
-    if(!cards.length)return;
-    n+=cards.length;
-    out.push('<h3 class="sec-t">'+f.name+' <button type="button" data-fish="'+f.id+'">Abrir a ficha</button></h3>'
-      +'<p class="lede" style="margin-top:-4px"><b>Limpeza/espinha:</b> '+RECIPES[f.id].limpeza+'</p>'
-      +cards.map(function(r){return recipeCard(f,r)}).join(''));
-  });
-  $('#recipe-count').textContent=n+(n===1?' receita nesse filtro.':' receitas nesse filtro.')
-    +(recipeFilter==='crianca'?' Na amostra, só o filé de tucunaré — e mesmo assim confere com o dedo antes de servir pra criança ou idoso.':'');
-  $('#recipe-list').innerHTML=(out.join('')+(window.__taPremium?'':'<div class="lock-gate show" style="margin-top:14px"><div class="lg-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>'
-      +'<h3>As outras 39 receitas são do Premium</h3>'
-      +'<p>Na amostra grátis tu prova as 3 do tucunaré. No Premium são 42 receitas: 2 simples + 1 caprichada pra cada um dos 14 peixes, com foto real do prato.</p>'
-      +'<div class="lg-btns"><button class="btn btn-sun" type="button" data-goto="plano">Quero assinar</button></div>'
-      +'<p class="lg-price">Cartão R$ 14,90/mês · Pix anual R$ 119,90 por 365 dias · sem teste grátis</p></div>'))
-    ||'<div class="empty"><b>Nenhuma receita nesse filtro</b>Tenta outro peixe, outra busca ou volta pra “Todas”.</div>';
-  if(!window.__taPremium)$('#recipe-count').textContent='Amostra grátis: 3 receitas de tucunaré pra provar. As 42 completas são do Premium.';
-  var selEl=$('#recipe-fish-sel');
-  if(selEl&&selEl.options[0])selEl.options[0].textContent=window.__taPremium?'Todas as receitas da amostra':'Amostra grátis · 3 receitas';
-}
 function openRecipes(fishId){
   if(window.__taPremium){
     goto('receitas',true);
     var NOMES_REC={traira:'Traíra',piranha:'Piranha',tucunare:'Tucunaré',tilapia:'Tilápia',
       lambari:'Lambari',piau:'Piau',pacu:'Pacu',tambaqui:'Tambaqui',pintado:'Pintado',
       dourado:'Dourado',curimba:'Curimba',jundia:'Jundiá',mandi:'Mandi',matrinxa:'Matrinxã'};
-    var f=FISH.filter(function(x){return x.id===fishId})[0]
-      ||(NOMES_REC[fishId]?{id:fishId,name:NOMES_REC[fishId]}:null);
+    var f=NOMES_REC[fishId]?{id:fishId,name:NOMES_REC[fishId]}:null;
     var slotR=document.querySelector('[data-premium-slot="receitas"]');
     if(slotR)$$('[data-prem-filter]',slotR).forEach(function(b){
       var on=b.getAttribute('data-prem-filter')==='todas';
@@ -2559,7 +2459,6 @@ function openRecipes(fishId){
   goto('receitas',true); /* free fechado: cai no cadeado das receitas */
 }
 
-var MODULES=[]; /* idem: lições vêm do servidor no Premium */
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 var toastTimer;
@@ -2601,7 +2500,6 @@ window.addEventListener('hashchange',function(){
 document.addEventListener('click',function(e){
   var g=e.target.closest('[data-goto]');if(g){e.preventDefault();goto(g.dataset.goto,true);return}
   var rf=e.target.closest('[data-recipe-fish]');if(rf){openRecipes(rf.dataset.recipeFish);return}
-  var f=e.target.closest('[data-fish]');if(f){goto('peixes');openFish(f.dataset.fish,true);return}
   var t=e.target.closest('[data-toast]');if(t){toast(t.dataset.toast)}
 });
 (function(){
@@ -2618,102 +2516,6 @@ $('#btn-mais').addEventListener('click',function(){
 var sheetX=$('#sheet-x');if(sheetX)sheetX.addEventListener('click',fechaMais);
 $('#sheet').addEventListener('click',function(e){if(e.target===this)fechaMais()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fechaMais()});
-
-/* peixes */
-var fishGrid=$('#fish-grid');
-var fishSit='todos';
-function renderFish(q){
-  if(!window.__taPremium){ /* free fechado: ficha nenhuma renderiza */
-    if(fishGrid)fishGrid.innerHTML='';
-    var detF=$('#fish-detail');if(detF)detF.innerHTML='';
-    return;
-  }
-  q=(q||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  var list=FISH.filter(function(f){
-    var okSit=fishSit==='todos'||(f.sit||[]).indexOf(fishSit)>-1;
-    var okQ=!q||f.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').indexOf(q)>-1;
-    return okSit&&okQ;
-  });
-  var cardsHtml=list.map(function(f){
-    return '<button type="button" class="card fish" data-open-fish="'+f.id+'">'
-      +'<img src="'+f.img+'" alt="'+f.alt+'" loading="lazy"><span class="pad" style="display:block">'
-      +'<h3>'+f.name+'</h3><p>'+f.short+'</p>'
-      +'<span class="temp-chip"><i></i>Água boa: '+f.temp[0]+'–'+f.temp[1]+' °C (estimativa)</span>'
-      +'<p class="hora">Melhor hora: '+f.horario+'</p>'
-      +'<span class="tag lvl">'+f.lvl+'</span></span></button>';
-  }).join('');
-  fishGrid.innerHTML=(cardsHtml||'<p class="lede">Nenhum peixe nesse filtro. Tenta outra situação ou limpa a busca.</p>')
-    +(window.__taPremium?'':'<button type="button" class="card fish-lock" data-goto="plano"><span class="pad" style="display:block">'
-      +'<span class="tag sun">Premium</span><h3>As 14 fichas completas são do Premium</h3>'
-      +'<p>Na amostra grátis tu abre traíra, piranha e tucunaré com ficha básica. No Premium: os 14 peixes com ficha completa, receitas e achadinhos de cada um.</p>'
-      +'<span class="tag sun">Cartão R$ 14,90/mês · Pix anual R$ 119,90</span></span></button>');
-}
-renderFish('');
-$('#fish-search').addEventListener('input',function(){renderFish(this.value)});
-$('#fish-sit').addEventListener('click',function(e){
-  var b=e.target.closest('[data-sit]');if(!b)return;fishSit=b.dataset.sit;
-  $$('#fish-sit button').forEach(function(x){x.classList.toggle('on',x===b)});
-  renderFish($('#fish-search').value);
-});
-function openFish(id,scroll){
-  if(!window.__taPremium){var detF2=$('#fish-detail');if(detF2)detF2.innerHTML='';return}
-  var f=FISH.filter(function(x){return x.id===id})[0];if(!f)return;
-  $('#fish-detail').innerHTML='<article class="detail"><img src="'+f.img+'" alt="'+f.alt+'"><div class="pad">'
-    +'<span class="tag">'+f.lvl+'</span><h3 style="margin-top:8px">'+f.name+'</h3><div class="sci">'+f.sci+'</div>'
-    +'<span class="temp-chip"><i></i>Água boa: '+f.tempTxt+' (estimativa)</span>'
-    +'<div class="dl"><div><b>Isca</b><span>'+f.isca+'</span></div>'
-    +'<div><b>Melhor horário</b><span>'+f.horario+'</span></div>'
-    +'<div><b>No frio</b><span>'+f.frio+'</span></div>'
-    +'<div><b>No calor</b><span>'+f.calor+'</span></div>'
-    +'<div><b>Época</b><span>'+f.epoca+'</span></div>'
-    +'<div><b>Água que ele gosta / onde procurar</b><span>'+f.onde+'</span></div>'
-    +'</div>'
-    +'<p class="tec"><b>Como pegar:</b> '+f.tec+'</p>'
-    +'<p class="tec"><b>Segurança:</b> '+f.cuidado+'</p>'
-    +(RECIPES[f.id]?fishRecipesHTML(f):window.__taPremium?'<div class="note"><span><b>Receitas dele:</b> as 3 receitas deste peixe estão na tela Receitas, no guia completo do teu Premium.<button class="btn btn-line btn-small note-btn" type="button" data-goto="receitas">Abrir receitas</button></span></div>':'<div class="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Receitas dele e achadinhos por peixe são do Premium.</b> Na amostra grátis fica a ficha básica.<button class="btn btn-line btn-small note-btn" type="button" data-goto="plano">Quero assinar</button></span></div>')
-    +(f.id==='tucunare'?'<button class="btn btn-sun" type="button" data-goto="tucunare" style="margin-top:15px;margin-right:8px">Abrir Tucunaré na prática</button>':'')
-    +(f.id==='traira'?'<button class="btn btn-sun" type="button" data-goto="traira" style="margin-top:15px;margin-right:8px">Abrir Traíra na prática</button>':'')
-    +(f.id==='piranha'?'<button class="btn btn-sun" type="button" data-goto="piranha" style="margin-top:15px;margin-right:8px">Abrir Piranha na prática</button>':'')
-    +'<button class="btn btn-sun" type="button" data-goto="achadinhos" style="margin-top:15px">Ver isca na vitrine</button>'
-    +'</div></article>';
-  if(scroll)$('#fish-detail').scrollIntoView({behavior:'smooth',block:'start'});
-}
-fishGrid.addEventListener('click',function(e){
-  var b=e.target.closest('[data-open-fish]');if(b)openFish(b.dataset.openFish,true);
-});
-openFish('traira',false);
-$('#recipe-fish-sel').innerHTML='<option value="todos">Amostra grátis · 3 receitas</option>'
-  +FISH.filter(function(f){return RECIPES[f.id]}).map(function(f){return '<option value="'+f.id+'">'+f.name+' · 3 receitas</option>'}).join('');
-$('#recipe-fish-sel').addEventListener('change',renderRecipes);
-$('#recipe-search').addEventListener('input',renderRecipes);
-$('#recipe-filters').addEventListener('click',function(e){
-  var b=e.target.closest('[data-rfilter]');if(!b)return;recipeFilter=b.dataset.rfilter;
-  $$('#recipe-filters button').forEach(function(x){x.classList.toggle('on',x===b)});
-  renderRecipes();
-});
-renderRecipes();
-
-/* aprenda + loja */
-$('#modules').innerHTML=MODULES.map(function(m,i){
-  return '<button type="button" class="card module" data-module="'+i+'"><span class="pad" style="display:flex;gap:13px;align-items:flex-start;width:100%">'
-    +'<span class="n">'+(i+1)+'</span><span><h3>'+m.t+'</h3><p>'+m.d+'</p>'
-    +'<span class="tag" style="margin-top:8px">'+m.lvl+'</span></span>'
-    +'<span class="tag sun free">Premium</span></span></button>';
-}).join('');
-$('#modules').addEventListener('click',function(e){
-  var b=e.target.closest('[data-module]');if(!b)return;var m=MODULES[+b.dataset.module];
-  if(window.__taPremium&&m.body){
-    var box=$('#module-body');
-    if(!box){box=document.createElement('div');box.id='module-body';$('#modules').appendChild(box)}
-    var aberto=box.dataset.aberto===m.t;
-    box.innerHTML=aberto?'':'<div class="card lure"><div class="pad"><span class="tag">Premium · '+m.lvl+'</span>'
-      +'<h3 style="margin-top:8px">'+m.t+'</h3><div style="margin-top:8px">'+m.body+'</div></div></div>';
-    box.dataset.aberto=aberto?'':m.t;
-    if(!aberto)box.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  else if(window.__taPremium)toast('“'+m.t+'” — lição liberada no teu Premium.');
-  else{toast('“'+m.t+'” entra no Premium.');goto('plano')}
-});
 
 /* ---------- carrossel da capa ---------- */
 (function(){
@@ -2846,206 +2648,12 @@ $('#modules').addEventListener('click',function(e){
 </script>
 
 <script>
-(function(){
-  var root=document.getElementById('vitrine');
-  if(!root||!document.getElementById('vit-busca')) return; /* sem amostra embutida: catálogo só do servidor, no Premium */
-  /* ---------- catálogo: busca + categoria + preço + ordenação ----------
-     Cada produto vive só na sua seção; filtro e busca só escondem
-     cards — nunca misturam nem duplicam produto de outra seção. */
-  var sections=Array.prototype.slice.call(root.querySelectorAll('.catalog-section'));
-  var searchInput=document.getElementById('vit-busca');
-  var sortSelect=document.getElementById('vit-ordenar');
-  var resultsEl=document.getElementById('vit-resultados');
-  var clearBtn=document.getElementById('vit-limpar');
-  var emptyEl=document.getElementById('vit-sem-resultados');
-  var catButtons=Array.prototype.slice.call(root.querySelectorAll('.filters button[data-filter]'));
-  var priceButtons=Array.prototype.slice.call(root.querySelectorAll('[data-price-filter]'));
-  function normalize(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
-  function priceOf(c){return parseFloat(c.getAttribute('data-price'))||0}
-  function catsOf(c){return (c.getAttribute('data-category')||'').split(/\s+/)}
-  sections.forEach(function(section){
-    Array.prototype.forEach.call(section.querySelectorAll('.card'),function(card){
-      card._search=normalize(card.textContent+' '+(card.getAttribute('data-category')||''));
-    });
-  });
-  var state={cat:'todos',price:'todos',sort:'recomendados',q:''};
-  function matchesPrice(card){
-    var p=priceOf(card);
-    if(state.price==='ate-50') return p<=50;
-    if(state.price==='ate-100') return p<=100;
-    if(state.price==='premium') return card.getAttribute('data-badge')==='premium';
-    return true;
-  }
-  function matchesSearch(card){
-    if(!state.q) return true;
-    var hay=card._search||normalize(card.textContent);
-    return normalize(state.q).split(/\s+/).filter(Boolean).every(function(tok){
-      return hay.indexOf(tok)!==-1;
-    });
-  }
-  function sortGrid(grid){
-    var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
-    var sorted=cards.slice().sort(function(a,b){
-      if(state.sort==='menor') return priceOf(a)-priceOf(b);
-      if(state.sort==='maior') return priceOf(b)-priceOf(a);
-      return (parseInt(a.getAttribute('data-order'),10)||0)-(parseInt(b.getAttribute('data-order'),10)||0);
-    });
-    /* só mexe no DOM se a ordem mudou, pra não cancelar download de foto */
-    var changed=sorted.some(function(card,i){return card!==cards[i]});
-    if(changed) sorted.forEach(function(card){grid.appendChild(card)});
-    return sorted;
-  }
-  function apply(){
-    var total=0;
-    sections.forEach(function(section){
-      var cards=sortGrid(section.querySelector('.grid'));
-      var visible=0;
-      cards.forEach(function(card){
-        var show=(state.cat==='todos'||catsOf(card).indexOf(state.cat)!==-1)
-          &&matchesPrice(card)&&matchesSearch(card);
-        card.hidden=!show;
-        if(show) visible++;
-      });
-      section.hidden=visible===0;
-      total+=visible;
-      var countEl=section.querySelector('.section-count');
-      if(countEl) countEl.textContent=visible+(visible===1?' item':' itens')+((document.documentElement.classList.contains('is-premium')&&document.documentElement.classList.contains('premium-loaded-achadinhos'))?'':' de amostra');
-    });
-    catButtons.forEach(function(b){
-      b.setAttribute('aria-pressed',b.getAttribute('data-filter')===state.cat?'true':'false');
-    });
-    priceButtons.forEach(function(b){
-      b.setAttribute('aria-pressed',b.getAttribute('data-price-filter')===state.price?'true':'false');
-    });
-    if(searchInput.value!==state.q) searchInput.value=state.q;
-    sortSelect.value=state.sort;
-    var active=state.cat!=='todos'||state.price!=='todos'||state.sort!=='recomendados'||!!state.q;
-    clearBtn.hidden=!active;
-    emptyEl.hidden=total!==0;
-    resultsEl.textContent=total===0?'Nenhum produto encontrado'
-      :!active?total+((document.documentElement.classList.contains('is-premium')&&document.documentElement.classList.contains('premium-loaded-achadinhos'))?' achadinhos na vitrine':' achadinhos de amostra')
-      :total+(total===1?' produto encontrado':' produtos encontrados');
-  }
-  catButtons.forEach(function(btn){
-    btn.addEventListener('click',function(){state.cat=btn.getAttribute('data-filter');apply()});
-  });
-  priceButtons.forEach(function(btn){
-    btn.addEventListener('click',function(){state.price=btn.getAttribute('data-price-filter');apply()});
-  });
-  sortSelect.addEventListener('change',function(){state.sort=sortSelect.value;apply()});
-  searchInput.addEventListener('input',function(){state.q=searchInput.value.trim();apply()});
-  function clearAll(){state={cat:'todos',price:'todos',sort:'recomendados',q:''};apply()}
-  clearBtn.addEventListener('click',clearAll);
-  Array.prototype.forEach.call(root.querySelectorAll('[data-clear]'),function(btn){
-    btn.addEventListener('click',clearAll);
-  });
-  apply();
-  window.__taVitrineApply=apply;
-
-  /* botão ainda sem link de afiliado (href="#"): avisa em vez de fingir destino.
-     Ao colar o link real no href, o botão abre o anúncio normalmente. */
-  root.addEventListener('click',function(ev){
-    var link=ev.target.closest?ev.target.closest('a.buy'):null;
-    if(link&&link.getAttribute('href')==='#'){
-      ev.preventDefault();
-      if(typeof toast==='function')
-        toast('Esse link ainda está sendo preparado, compadre. Volta já já!');
-    }
-  });
-
-  /* ---------- carrossel de 3 fotos reais por card ----------
-     Uma só <img> por card (a primeira, eager); as outras ficam em
-     data-foto-1/2/3 e o src só troca depois que a próxima foto baixou —
-     nunca pinta branco. */
-  var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var boxes=Array.prototype.slice.call(root.querySelectorAll('[data-carousel]'));
-  var viewObserver=null;
-  if('IntersectionObserver' in window){
-    viewObserver=new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){entry.target._inView=entry.isIntersecting});
-    },{threshold:0.35});
-  }
-  boxes.forEach(function(box,boxIndex){
-    var img=box.querySelector('.card-photo');
-    var dotsWrap=box.querySelector('.carousel-dots');
-    var count=box.querySelector('.carousel-count');
-    var photos=[box.getAttribute('data-foto-1'),box.getAttribute('data-foto-2'),box.getAttribute('data-foto-3')].filter(Boolean);
-    if(photos.length<2)photos=(box.getAttribute('data-photos')||'').split('|').filter(Boolean);
-    if(!img||!dotsWrap||photos.length<2) return;
-    var index=0,pausedUntil=0,wanted=null;
-    function dots(){return Array.prototype.slice.call(dotsWrap.querySelectorAll('.carousel-dot'))}
-    function paint(){
-      dots().forEach(function(dot,k){
-        dot.classList.toggle('is-active',k===index);
-        if(k===index) dot.setAttribute('aria-current','true');
-        else dot.removeAttribute('aria-current');
-        dot.setAttribute('aria-label','Foto '+(k+1)+' de '+photos.length);
-      });
-      if(count) count.textContent=(index+1)+'/'+photos.length;
-    }
-    function show(target,tries){
-      if(target===index){wanted=null;return}
-      var pre=new Image();
-      pre.onload=function(){
-        if(wanted!==null&&wanted!==target) return;
-        wanted=null;index=target;img.src=photos[target];paint();
-      };
-      pre.onerror=function(){
-        if((tries||0)>=3){if(wanted===target)wanted=null;return}
-        setTimeout(function(){show(target,(tries||0)+1)},1200*((tries||0)+1));
-      };
-      pre.src=photos[target];
-    }
-    function goTo(i){
-      pausedUntil=Date.now()+12000;
-      var target=((i%photos.length)+photos.length)%photos.length;
-      wanted=target;show(target,0);
-    }
-    img.addEventListener('error',function(){
-      img._tries=(img._tries||0)+1;
-      if(img._tries>4) return;
-      var src=photos[index];
-      setTimeout(function(){img.removeAttribute('src');img.src=src},1500*img._tries);
-    });
-    dotsWrap.addEventListener('click',function(ev){
-      var dot=ev.target.closest?ev.target.closest('.carousel-dot'):null;
-      if(!dot) return;
-      var k=dots().indexOf(dot);
-      if(k!==-1) goTo(k);
-    });
-    var touchX=null,touchY=null;
-    box.addEventListener('touchstart',function(ev){
-      touchX=ev.touches[0].clientX;touchY=ev.touches[0].clientY;
-    },{passive:true});
-    box.addEventListener('touchend',function(ev){
-      if(touchX!==null){
-        var dx=ev.changedTouches[0].clientX-touchX;
-        var dy=ev.changedTouches[0].clientY-touchY;
-        if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)) goTo(index+(dx<0?1:-1));
-      }
-      touchX=null;touchY=null;
-    },{passive:true});
-    if(!reduceMotion){
-      if(viewObserver) viewObserver.observe(box);
-      setInterval(function(){
-        if(document.hidden||Date.now()<pausedUntil) return;
-        if(viewObserver&&!box._inView) return;
-        if(box.offsetParent===null) return;
-        if(wanted!==null) return;
-        show((index+1)%photos.length,0);
-      },4200+(boxIndex%5)*450);
-    }
-    paint();
-  });
-})();
-</script>
-<script>
 /* TraiaApp: conta + Premium ligados no backend real (Supabase Edge Function).
    Premium só libera quando GET /api/eu retorna premium:true. */
 (function(){
 var BASE='https://vypmzznplmtumalmdtik.supabase.co/functions/v1/traiaapp';
 var SESSAO_KEY='traiaapp_sessao',sessaoMemoria='';
-var user=null,pendingBuy=null,authMode='entrar',currentFish='traira';
+var user=null,pendingBuy=null,authMode='entrar';
 /* muda a cada entrar/sair: conferência antiga em andamento não ressuscita
    a conta depois que a pessoa saiu */
 var authSeq=0;
@@ -3234,8 +2842,7 @@ TRAVAS.forEach(function(t){
   else el.insertBefore(gate,el.firstChild);
 });
 /* Achadinhos no grátis: só o cadeado (#achadinhos-lock), sem amostra
-   — a vitrine embutida fica escondida pelo CSS do fechamento total e
-   os 66 completos só chegam do servidor pro assinante logado. */
+   — os 66 completos só chegam do servidor pro assinante logado. */
 /* ---------- estado da conta na tela ---------- */
 var estadoAnterior='';
 function aplicaEstado(){
@@ -3313,17 +2920,11 @@ function aplicaEstado(){
         :'Pra assinar, entra ou cria tua conta — leva menos de um minuto.';
     }
   }
-  if(window.__taVitrineApply)window.__taVitrineApply();
   if(window.__taAtualizaIsca)window.__taAtualizaIsca();
   carregaConteudoPremium();
   vigiaPremium();
   montaFerramentas();
   if(!mudou)return;
-  if(typeof renderFish==='function'){
-    var busca=$('#fish-search');renderFish(busca?busca.value:'');
-  }
-  if(typeof renderRecipes==='function')renderRecipes();
-  if(typeof openFish==='function'&&currentFish)openFish(currentFish,false);
 }
 /* ---------- conteúdo Premium: só vem do servidor ----------
    Nada de conteúdo Premium fica no HTML/JS público: a página só tem a
@@ -3754,6 +3355,7 @@ function mdHtml(md,opts){
           +'><summary>'+thumb+'<span class="md-sec-title">'+mdInline(sec.title)+'</span>'
           +'<span class="md-sec-go" aria-hidden="true">+</span></summary>'
           +'<div class="md-sec-body">'+corpoSec
+          +(opts.key==='peixes'?botaoTrilhaPeixe(slugPeixeNaFrase(sec.title)):'')
           +'</div></details>';
       }).join('');
       if(geralHtml)html+='<div class="md-geral">'+geralHtml+'</div>';
@@ -4319,6 +3921,7 @@ function renderFichas(lista){
         +(tec?'<p style="margin-top:12px"><b>Como pegar:</b> '+esc(tec)+'</p>':'')
         +(cuidado?'<p style="margin-top:8px"><b>Segurança:</b> '+esc(cuidado)+'</p>':'')
         +(mdItem?'<div class="md">'+mdHtml(limpaMdInterno(mdItem,'peixes'),{sections:true}).html+'</div>':'')
+        +botaoTrilhaPeixe(slugF)
         +(slugPeixe(nome)?'<div class="local-actions"><button class="btn btn-sun btn-small" type="button" data-recipe-fish="'+slugPeixe(nome)+'">Receitas dele</button>'
           +'<button class="btn btn-line btn-small" type="button" data-goto="achadinhos">Achadinhos pra ele</button></div>':'')
         +'</div></details>';
@@ -4646,11 +4249,11 @@ function atualizaValeLocal(slot){
       out=$('[data-vale-out]',slot),lbl=$('[data-vale-temp-lbl]',slot);
   if(!sel||!rng||!out)return;
   var base=(typeof CLIMA_PEIXES!=='undefined'&&CLIMA_PEIXES.length)?CLIMA_PEIXES
-    :(typeof FISH!=='undefined'?FISH:[]);
+    :[];
   var f=base.filter(function(x){return x.id===sel.value})[0];
   if(!f)return;
   var nomeF=f.nome||f.name||'peixe';
-  var sampleF=(typeof FISH!=='undefined'?FISH:[]).filter(function(x){return x.id===f.id})[0];
+  var sampleF=null;
   var infoF=(typeof HOJE_INFO!=='undefined'&&HOJE_INFO[f.id])?HOJE_INFO[f.id]:null;
   var iscaF=(typeof ISCA_INFO!=='undefined'&&ISCA_INFO[f.id])?ISCA_INFO[f.id]:null;
   var frioF=(sampleF&&sampleF.frio)||'Metabolismo lento: margem rasa com sol das 10h às 15h, isca menor, lenta e no fundo.';
@@ -4989,11 +4592,6 @@ window.addEventListener('online',function(){
   if(isPremium()&&premiumConteudoEstado==='erro'){
     premiumConteudoEstado='';carregaConteudoPremium();}
 });
-/* acompanha qual ficha tá aberta pra redesenhar ao liberar/trancar */
-if(typeof openFish==='function'){
-  var openFishOriginal=openFish;
-  openFish=function(id,scroll){currentFish=id;openFishOriginal(id,scroll)};
-}
 function atualizaEu(){
   if(saiuDaConta()){
     if(user){user=null;aplicaEstado()}
