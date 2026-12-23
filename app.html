@@ -1089,10 +1089,21 @@ html.not-premium .premium-slot{display:none!important}
 .premium-md .md pre code{background:none;color:inherit;padding:0}
 .premium-md .md hr{border:0;border-top:1px solid var(--line);margin:17px 0}
 .premium-md .md img{width:100%;height:auto;border-radius:14px;margin:10px 0;display:block}
-.premium-md .md table{width:100%;border-collapse:collapse;font-size:.88rem;line-height:1.45;margin:13px 0}
+.premium-md .md table{width:100%;border-collapse:collapse;font-size:.9rem;line-height:1.5;margin:13px 0}
 .premium-md .md th{background:var(--chip);color:var(--river);text-align:left;font-weight:800}
-.premium-md .md th,.premium-md .md td{padding:8px 9px;border-bottom:1px solid var(--line);
-  vertical-align:top;overflow-wrap:anywhere}
+.premium-md .md th,.premium-md .md td{padding:9px 10px;border-bottom:1px solid var(--line);
+  vertical-align:top;overflow-wrap:break-word}
+.premium-md .md .md-cards{display:grid;gap:10px;margin:13px 0}
+.premium-md .md .md-card{border:1px solid var(--line);background:var(--surface2);
+  border-radius:14px;padding:12px 14px}
+.premium-md .md .md-card b{display:block;font-size:1rem;line-height:1.35;margin-bottom:6px}
+.premium-md .md .md-card dl{display:grid;gap:5px;margin:0}
+.premium-md .md .md-card dl div{display:flex;gap:8px;align-items:baseline}
+.premium-md .md .md-card dt{flex:none;min-width:92px;color:var(--river);font-weight:800;
+  font-size:.8rem;line-height:1.4}
+.premium-md .md .md-card dd{margin:0;line-height:1.5;overflow-wrap:break-word;min-width:0}
+@media(max-width:420px){.premium-md .md .md-card dl div{display:block}
+  .premium-md .md .md-card dt{min-width:0}}
 .premium-md .md .md-h1{font-size:1.28rem;line-height:1.25;margin:16px 0 7px}
 .premium-md .md .md-h2{font-size:1.13rem;line-height:1.3;margin:19px 0 6px;color:var(--river)}
 .premium-md .md .md-h3{font-size:1rem;line-height:1.35;margin:16px 0 5px}
@@ -1263,10 +1274,15 @@ body.sheet-open{overflow:hidden}
 .bottomnav{z-index:50}
 .sheet{overscroll-behavior:contain}
 .sheet .box{max-height:calc(100dvh - 28px);overflow-y:auto;overscroll-behavior:contain;
-  -webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable}
-.sheet-x,.ta-x{position:sticky;top:0;float:right;z-index:3;display:grid;place-items:center;
-  margin:-4px -4px 4px 10px;box-shadow:0 4px 14px rgba(4,33,30,.14)}
-.sheet h3{padding-right:52px}
+  -webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-gutter:stable;padding-top:0}
+.sheet-head{position:sticky;top:0;z-index:4;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;background:var(--surface);
+  margin:0 -18px;padding:16px 18px 10px;border-radius:26px 26px 0 0}
+.sheet-head h3{margin:0;padding:0}
+.sheet-x,.ta-x{position:static;float:none;flex:none;display:grid;place-items:center;
+  margin:0;box-shadow:0 4px 14px rgba(4,33,30,.14)}
+#sheet{padding:0}
+#sheet .box{max-height:calc(100dvh - 24px);border-radius:26px 26px 0 0}
 .toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   max-height:38dvh;overflow-y:auto;overflow-wrap:anywhere;line-height:1.45;z-index:95}
 /* amostra só some quando o conteúdo Premium da tela carregou (premium-loaded-*) */
@@ -2195,8 +2211,7 @@ body.sheet-open{overflow:hidden}
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Mais telas">
   <div class="box">
-    <button class="sheet-x" type="button" id="sheet-x" aria-label="Fechar">×</button>
-    <h3>Mais</h3>
+    <div class="sheet-head"><h3>Mais</h3><button class="sheet-x" type="button" id="sheet-x" aria-label="Fechar">×</button></div>
     <button class="row" type="button" id="sheet-conta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="sheet-conta-txt">Entrar ou criar conta<small>Pra assinar o Premium e salvar teu acesso</small></span></button>
     <button class="row row-sair" type="button" id="sheet-sair" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span>Sair da conta<small>Sair não cancela tua assinatura</small></span></button>
     <button class="row" type="button" id="sheet-instalar" data-instalar><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span id="sheet-instalar-txt">Baixar o app<small>Instalar o TraiaApp na tela inicial do celular</small></span></button>
@@ -2212,15 +2227,14 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="minhatraia"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.6 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.6 3.5-4 3.5"/></svg><span>Minha Traia e Ranking<small data-txt-premium="Estante, ranking e equipamento · protótipo">Estante, ranking e equipamento · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 23/12 — free fechado: só apresentação, planos, login e baixar</p>
+    <p class="versao-app">Versão 23/12 — trilhas reescritas pro pescador, sem tabela de bastidor</p>
   </div>
 </div>
 
 
 <div class="sheet ta-sheet" id="instalar-sheet" role="dialog" aria-modal="true" aria-label="Baixar o TraiaApp no celular">
   <div class="box">
-    <button class="ta-x" type="button" data-instalar-fechar aria-label="Fechar">×</button>
-    <h3>Baixar o TraiaApp no celular</h3>
+    <div class="sheet-head"><h3>Baixar o TraiaApp no celular</h3><button class="ta-x" type="button" data-instalar-fechar aria-label="Fechar">×</button></div>
     <p class="ta-sub" id="instalar-sub">Instala na tela inicial e abre igual aplicativo, sem passar por loja.</p>
     <!-- passo a passo já no HTML: a folha nunca abre vazia; o JS troca
          pelo passo a passo do aparelho (iPhone ou Android) -->
@@ -2237,8 +2251,7 @@ body.sheet-open{overflow:hidden}
 
 <div class="sheet ta-sheet" id="auth-sheet" role="dialog" aria-modal="true" aria-label="Entrar ou criar conta">
   <div class="box">
-    <button class="ta-x" type="button" data-ta-close aria-label="Fechar">×</button>
-    <h3 id="auth-title">Entrar no TraiaApp</h3>
+    <div class="sheet-head"><h3 id="auth-title">Entrar no TraiaApp</h3><button class="ta-x" type="button" data-ta-close aria-label="Fechar">×</button></div>
     <p class="ta-sub" id="auth-sub">Com tua conta tu assina o Premium e o acesso fica salvo neste aparelho.</p>
     <div class="ta-tabs" role="tablist" aria-label="Entrar ou criar conta">
       <button type="button" id="tab-entrar" class="on" role="tab" aria-selected="true">Entrar</button>
@@ -2262,8 +2275,7 @@ body.sheet-open{overflow:hidden}
 
 <div class="sheet ta-sheet" id="conta-sheet" role="dialog" aria-modal="true" aria-label="Minha conta">
   <div class="box">
-    <button class="ta-x" type="button" data-ta-close aria-label="Fechar">×</button>
-    <h3>Minha conta</h3>
+    <div class="sheet-head"><h3>Minha conta</h3><button class="ta-x" type="button" data-ta-close aria-label="Fechar">×</button></div>
     <div class="conta-linha"><span>E-mail</span><b id="conta-email">—</b></div>
     <div class="conta-linha"><span>Plano</span><b id="conta-plano">—</b></div>
     <div class="conta-linha" id="conta-ate-linha" hidden><span>Premium até</span><b id="conta-ate">—</b></div>
@@ -2280,8 +2292,7 @@ body.sheet-open{overflow:hidden}
 
 <div class="sheet ta-sheet" id="sair-sheet" role="alertdialog" aria-modal="true" aria-label="Sair da conta">
   <div class="box">
-    <button class="ta-x" type="button" id="sair-x" aria-label="Fechar">×</button>
-    <h3>Sair da conta?</h3>
+    <div class="sheet-head"><h3>Sair da conta?</h3><button class="ta-x" type="button" id="sair-x" aria-label="Fechar">×</button></div>
     <p class="ta-sub" style="margin-right:34px">Você pode entrar de novo quando quiser. <b>Sair não cancela tua assinatura</b> — teu Premium continua ativo na conta, é só entrar com o mesmo e-mail.</p>
     <div class="sair-confirm-btns">
       <button class="btn btn-danger" type="button" id="sair-confirmar">Sair</button>
@@ -2292,8 +2303,7 @@ body.sheet-open{overflow:hidden}
 
 <div class="sheet ta-sheet" id="pix-sheet" role="dialog" aria-modal="true" aria-label="Pagar Premium no Pix">
   <div class="box">
-    <button class="ta-x" type="button" data-ta-close aria-label="Fechar">×</button>
-    <h3>Premium no Pix anual</h3>
+    <div class="sheet-head"><h3>Premium no Pix anual</h3><button class="ta-x" type="button" data-ta-close aria-label="Fechar">×</button></div>
     <p class="pix-valor">R$ 119,90<small>365 dias de Premium · sem renovação automática</small></p>
     <div class="pix-qr" id="pix-qr-box" hidden><img id="pix-qr" alt="QR Code do Pix de R$ 119,90 do TraiaApp Premium anual"></div>
     <p class="ta-sub" style="margin:12px 0 8px">Escaneia o QR Code no app do teu banco ou usa o copia e cola:</p>
@@ -3376,9 +3386,9 @@ function limpaSlotsPremium(){
 }
 /* texto de bastidor (spec do guia) nunca aparece pro pescador:
    some seção/linha interna, variável {cidade} e carimbo de elaboração */
-var RE_INTERNO=/bastidor|elaborado em|elaborado \d|gerado em|tom curto|sem enjoar|regras para n[aã]o enjoar|abertura do app|vari[aá]ve(is|l)\s*:|prompt|instru[cç][aã]o interna|n[aã]o mostrar|uso interno|spec do|roteiro interno|metadado|frontmatter|canais (pesquisados|consultados)|pesquisado em|video[_ ]?id|channel[_ ]?id/i;
+var RE_INTERNO=/bastidor|elaborado em|elaborado \d|gerado em|tom curto|sem enjoar|regras para n[aã]o enjoar|abertura do app|vari[aá]ve(is|l)\s*:|prompt|instru[cç][aã]o interna|n[aã]o mostrar|uso interno|spec do|roteiro interno|metadado|frontmatter|canais (pesquisados|consultados)|pesquisado em|video[_ ]?id|channel[_ ]?id|legenda (autom[aá]tica|incerta)|linha do tempo|extra[ií]do pro app|pro app\s*:|views na coleta|uso interno de estudo|estudo dos \d+ v[ií]deos|v[ií]deo por v[ií]deo|complemento web|s[ií]ntese pro app|se[cç][aã]o premium sugerida|sugest[õo]es concretas|achadinhos novos vindos|como entra no|como mostrar no|o que nunca notificar|exemplos combinados|fontes da revis[aã]o|regra geral para o app|ranking e justificativa/i;
 var RE_LOJA_FORA=/shopee|amazon|magalu|magazine luiza|aliexpress|shein/i;
-var RE_SECAO_INTERNA=/^(bastidores?|fontes?( e refer[êe]ncias)?|refer[êe]ncias?( de conte[úu]do)?|canais( pesquisados| consultados)?|pesquisa( de mercado| de concorr[êe]ncia| de conte[úu]do)?|concorrentes|observa[cç][õo]es internas|notas internas|roteiro interno|spec(ifica[cç][aã]o)?|prompt|instru[cç][õo]es internas|metadados|como foi feito|por tr[áa]s( do app| do guia)?|ids?|links?( de pesquisa| pesquisados)?|tom de voz do (guia|app|texto))\b/i;
+var RE_SECAO_INTERNA=/^(bastidores?|fontes?( e refer[êe]ncias)?|refer[êe]ncias?( de conte[úu]do)?|canais( pesquisados| consultados)?|pesquisa( de mercado| de concorr[êe]ncia| de conte[úu]do)?|concorrentes|observa[cç][õo]es internas|notas internas|roteiro interno|spec(ifica[cç][aã]o)?|prompt|instru[cç][õo]es internas|metadados|como foi feito|por tr[áa]s( do app| do guia)?|ids?|links?( de pesquisa| pesquisados)?|tom de voz do (guia|app|texto)|m[eé]todo(?=\s*$)|v[ií]deo \d+|os \d+ v[ií]deos|s[ií]ntese|o que n[aã]o fazer|ajustes nas telas)\b/i;
 function limpaTextoInterno(t){
   t=textoPremium(t);
   if(!t||RE_INTERNO.test(t)||RE_LOJA_FORA.test(t))return '';
@@ -3390,9 +3400,19 @@ function limpaMdInterno(md,key){
   var txt=String(md||'').replace(/\r\n?/g,'\n')
     .replace(/^---\n[\s\S]*?\n---\n/,'')
     .replace(/<!--[\s\S]*?-->/g,'');
-  var lines=txt.split('\n'),out=[],pulando=0;
+  var lines=txt.split('\n'),out=[],pulando=0,pulandoTab=false;
   for(var i=0;i<lines.length;i++){
     var l=lines[i],h=l.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
+    /* tabela de bastidor (canal, views, duração de referência) some
+       inteira, cabeçalho e linhas — nunca vira tela do assinante */
+    if(/^\s*\|/.test(l)&&/canal|views|dura[cç][aã]o|visualiza[cç][õo]es/i.test(l)
+       &&!/peixe|isca|hor[aá]rio|temperatura/i.test(l))pulandoTab=true;
+    if(pulandoTab){
+      if(/^\s*\|/.test(l))continue;
+      pulandoTab=false;
+    }
+    l=l.replace(/\s*\(legenda incerta\)/gi,'')
+       .replace(/^\s*[-*+]\s*\[\d{1,2}:\d{2}(:\d{2})?(-\d{1,2}:\d{2}(:\d{2})?)?\]\s*/,'- ');
     if(h){
       if(pulando&&h[1].length<=pulando)pulando=0;
       var tituloLimpo=h[2].replace(/[*_`]/g,'').trim();
@@ -3573,15 +3593,28 @@ function mdBlocos(md){
       &&/^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i+1])
       &&lines[i+1].indexOf('-')>-1){
       var cab=mdCelulas(line);i+=2;
-      var corpo='';
+      var linhasTab=[];
       while(i<lines.length&&lines[i].trim()&&lines[i].indexOf('|')>-1){
-        corpo+='<tr>'+mdCelulas(lines[i]).map(function(c){
-          return '<td>'+mdInline(c)+'</td>'}).join('')+'</tr>';
-        i++;
+        linhasTab.push(mdCelulas(lines[i]));i++;
       }
-      out.push('<table><thead><tr>'+cab.map(function(c){
-        return '<th>'+mdInline(c)+'</th>'}).join('')
-        +'</tr></thead><tbody>'+corpo+'</tbody></table>');
+      if(cab.length>=3){
+        /* tabela larga no celular vira card por linha: título da
+           primeira coluna e os outros campos rotulados embaixo —
+           nunca coluna espremida quebrando letra a letra */
+        out.push('<div class="md-cards">'+linhasTab.map(function(cels){
+          return '<div class="md-card"><b>'+mdInline(cels[0]||'')+'</b><dl>'
+            +cab.slice(1).map(function(rot,j){
+              return cels[j+1]?'<div><dt>'+mdInline(rot)+'</dt><dd>'
+                +mdInline(cels[j+1])+'</dd></div>':''}).join('')
+            +'</dl></div>'}).join('')+'</div>');
+      }else{
+        out.push('<table><thead><tr>'+cab.map(function(c){
+          return '<th>'+mdInline(c)+'</th>'}).join('')
+          +'</tr></thead><tbody>'+linhasTab.map(function(cels){
+            return '<tr>'+cels.map(function(c){
+              return '<td>'+mdInline(c)+'</td>'}).join('')+'</tr>'}).join('')
+          +'</tbody></table>');
+      }
       continue;
     }
     if(/^\s*([-*+]|\d+[.)])\s+/.test(line)){
