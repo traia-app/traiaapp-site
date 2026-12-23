@@ -743,21 +743,23 @@ html.is-premium .top-cta{display:none}
 .recipe-hero p{color:#ffe9d6;font-size:.95rem}
 .recipe-hero .facts span{background:rgba(255,255,255,.16);color:#fff}
 .recipe-count{color:var(--muted);font-weight:700;font-size:.9rem;margin:2px 0 12px}
-.recipe{margin-top:12px}
-.recipe summary{list-style:none;cursor:pointer;padding:0;min-height:44px}
+.recipe{margin-top:12px;min-width:0;max-width:100%}
+.recipe summary{display:block;width:100%;min-width:0;list-style:none;cursor:pointer;padding:0;min-height:44px}
 .recipe summary::-webkit-details-marker{display:none}
-.recipe .rphoto{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;
+.recipe .rphoto{display:block;position:relative;width:100%;max-width:100%;aspect-ratio:16/10;overflow:hidden;
   background:linear-gradient(140deg,#4a2408,#9a4a12 60%,var(--sun))}
 .recipe .rphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .recipe .rphoto .real{position:absolute;left:10px;bottom:10px;background:rgba(20,12,4,.78);color:#ffe9d6;
   font-size:.7rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
   padding:5px 9px;border-radius:999px}
-.recipe .rmeta{padding:14px 16px 15px}
+.recipe .rmeta{display:block;width:100%;min-width:0;padding:14px 16px 15px;overflow-wrap:anywhere}
+.recipe summary h3,.recipe summary p{overflow-wrap:anywhere}
+.recipe .rbody{min-width:0;overflow-wrap:anywhere}
 .recipe summary h3{font-size:1.08rem;margin:8px 0 4px}
 #recipe-list{display:grid;gap:14px}
 #recipe-list>h3,#recipe-list>p,#recipe-list>.empty{grid-column:1/-1}
 #recipe-list .recipe{margin-top:0}
-@media(min-width:760px){#recipe-list{grid-template-columns:1fr 1fr;align-items:start}}
+@media(min-width:760px){#recipe-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}#recipe-list .recipe{min-width:0}}
 .recipe summary p{color:var(--muted);font-size:.88rem;font-weight:600}
 .recipe summary .open-hint{color:var(--sun);font-weight:800;font-size:.86rem}
 .recipe[open] summary .open-hint{display:none}
@@ -1027,8 +1029,8 @@ html.not-premium .premium-slot{display:none!important}
 .md-sec-body{padding:2px 15px 14px;border-top:1px solid var(--line)}
 .md-sec-thumb{flex:none;width:54px;height:54px;border-radius:12px;object-fit:cover;display:block}
 .md-sec-title{flex:1;min-width:0}
-.md-foto-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 4px}
-.md-foto-strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.md-foto-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px}
+.md-foto-strip img{width:100%;max-width:100%;min-width:0;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
 @media(max-width:420px){
   .cond-grid{grid-template-columns:repeat(2,1fr)}
   .plans{grid-template-columns:1fr}
@@ -1267,12 +1269,6 @@ body.sheet-open{overflow:hidden}
 .isca-out h3{font-size:1.1rem;margin-bottom:6px}
 .isca-out p{color:var(--muted);font-size:.94rem;margin-top:6px}
 .isca-out p b{color:var(--ink)}
-.gravar-mini{display:inline-flex;align-items:center;gap:8px;margin:12px 0 2px;padding:9px 16px;
-  border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);
-  font-family:inherit;font-weight:800;font-size:.92rem;cursor:pointer}
-.gravar-mini .rec-dot{background:none;padding:0}
-.gravar-mini .rec-dot i{display:block;width:9px;height:9px;border-radius:50%;background:#e5484d}
-.gravar-mini:active{transform:scale(.97)}
 .duo-acoes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 @media(max-width:420px){.duo-acoes{grid-template-columns:1fr}}
 
@@ -1332,7 +1328,6 @@ body.sheet-open{overflow:hidden}
         </div>
         <p class="sair-status" id="sair-status" role="status"></p>
       </div>
-      <button class="gravar-mini" type="button" data-goto="grave" aria-label="Gravar — abrir o Grave sua pescaria"><span class="rec-dot"><i></i></span>Gravar</button>
       <!-- PESCARIA DE HOJE: clima, nota, peixes marcados e avisos -->
       <div class="today hoje-home" id="hoje-home">
         <span class="tag sun">Pescaria de hoje</span>
