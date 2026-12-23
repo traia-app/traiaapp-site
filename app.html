@@ -1035,6 +1035,28 @@ html:not(.is-premium) .premium-only{display:none!important}
 html.is-premium .tag-sales{display:none!important}
 html.premium-loaded-achadinhos #vitrine{display:none!important}
 html.premium-loaded-peixes .sample-peixes{display:none!important}
+.clima{background:linear-gradient(150deg,var(--deep),var(--river) 72%,var(--river2));color:#fff;
+  border-radius:var(--radius);padding:20px 18px;margin:14px 0;box-shadow:var(--shadow)}
+.clima h3{font-size:1.45rem;font-weight:800;margin:10px 0 7px}
+.clima p{color:#d7ece3;font-size:.94rem}
+.clima-form{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.clima-form input{flex:1 1 190px;border:0;border-radius:12px;padding:12px 13px;font:inherit;
+  font-weight:700;background:#fff;color:#0b2b27;min-height:48px;min-width:0}
+.clima-form .btn{flex:0 1 auto;justify-content:center}
+.clima-cidades{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.clima-cidades button{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5);
+  color:#fff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:.88rem}
+.clima-out{margin-top:15px}
+.clima-out:empty{display:none}
+.clima-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+@media(min-width:560px){.clima-grid{grid-template-columns:repeat(4,1fr)}}
+.clima-grid div{background:rgba(255,255,255,.12);border-radius:15px;padding:12px 13px}
+.clima-grid b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;line-height:1.1}
+.clima-grid span{display:block;color:#bfe0d5;font-size:.78rem;font-weight:700;line-height:1.35;margin-top:3px}
+.clima .small{font-size:.83rem;color:#bfe0d5;font-weight:600;margin-top:12px;line-height:1.5}
+.clima select{width:100%;border:0;border-radius:12px;padding:12px 13px;font:inherit;font-weight:800;
+  background:#fff;color:#0b2b27;min-height:48px;margin-top:8px}
+.clima label{display:block;font-weight:800;font-size:.86rem;margin-top:14px;color:#e6f3ee}
 html.premium-loaded-receitas .sample-receitas{display:none!important}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--sun2);outline-offset:2px}
 .prem-search{width:100%;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
@@ -1321,6 +1343,20 @@ body.sheet-open{overflow:hidden}
     <section class="screen" id="scr-hoje">
       <h2>Pescaria de hoje</h2>
       <p class="lede">Nota do dia, avisos por peixe e temperatura da água. Toca num título pra abrir só o que tu quer — nada de guia despejado de uma vez.</p>
+      <div class="clima premium-only" id="clima-card">
+        <span class="tag sun">Clima real da tua cidade</span>
+        <h3>Temperatura e previsão de verdade</h3>
+        <p>Busca tua cidade (ou usa tua localização) e o app puxa o clima atual e a previsão. A <b>temperatura da água é estimativa</b> a partir do ar dos últimos dias — não é sensor dentro do rio.</p>
+        <form class="clima-form" id="clima-form">
+          <input id="clima-cidade" type="search" placeholder="Tua cidade… ex.: Uberaba, MG" aria-label="Cidade pra buscar o clima" autocomplete="off">
+          <button class="btn btn-sun" type="submit" id="clima-buscar">Buscar clima</button>
+          <button class="btn btn-outline-w" type="button" id="clima-geo">Usar minha localização</button>
+        </form>
+        <div class="clima-cidades" id="clima-cidades"></div>
+        <label for="clima-peixe">Peixe que tu quer pegar</label>
+        <select id="clima-peixe" aria-label="Peixe pra comparar com a temperatura estimada da água"></select>
+        <div class="clima-out" id="clima-out" role="status"></div>
+      </div>
       <div class="premium-slot" data-premium-slot="vale"></div>
       <div class="premium-slot" data-premium-slot="today"></div>
       <div class="premium-slot" data-premium-slot="cond"></div>
@@ -1736,7 +1772,7 @@ body.sheet-open{overflow:hidden}
           <span class="section-count">1 item de amostra</span>
         </div>
         <div class="grid">
-<article class="card" data-category="conforto" data-price="72.99" data-badge="custo-beneficio" data-order="0">
+<article class="card" data-category="conforto" data-price="78.99" data-badge="custo-beneficio" data-order="0">
             <div class="carousel" data-carousel data-photos="assets/produtos/fogareiro-portatil-gas-kala-camping-pesca.webp|assets/produtos/fogareiro-portatil-gas-kala-camping-pesca-2.webp|assets/produtos/fogareiro-portatil-gas-kala-camping-pesca-3.webp">
               <img class="card-photo is-active" src="data:image/webp;base64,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" loading="eager" decoding="async" alt="Fogareiro Portátil a Gás Kala Camping e Pesca" />
               <span class="carousel-count" aria-hidden="true">1/3</span>
@@ -1750,7 +1786,7 @@ body.sheet-open{overflow:hidden}
             <h3>Fogareiro Portátil a Gás Kala Camping e Pesca</h3>
             <p class="spec"><span class="spec-sub">Fogareiro</span> portátil a gás</p>
             <p class="benefit">O baratinho que todo pescador leva: fogareiro portátil a gás pra cozinhar na beira do rio sem fazer fogueira.</p>
-            <p class="price"><span class="value">R$ 72,99</span></p>
+            <p class="price"><span class="value">R$ 78,99</span></p>
             <p class="price-note">Preço de dez/2026 · confira no anúncio.</p>
             <a class="buy" href="https://meli.la/2wWcq9X" target="_blank" rel="sponsored noopener">Ver no Mercado Livre
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
@@ -2581,7 +2617,7 @@ $('#modules').addEventListener('click',function(e){
       section.hidden=visible===0;
       total+=visible;
       var countEl=section.querySelector('.section-count');
-      if(countEl) countEl.textContent=visible+(visible===1?' item':' itens')+' de amostra';
+      if(countEl) countEl.textContent=visible+(visible===1?' item':' itens')+(window.__taPremium?'':' de amostra');
     });
     catButtons.forEach(function(b){
       b.setAttribute('aria-pressed',b.getAttribute('data-filter')===state.cat?'true':'false');
@@ -2595,7 +2631,7 @@ $('#modules').addEventListener('click',function(e){
     clearBtn.hidden=!active;
     emptyEl.hidden=total!==0;
     resultsEl.textContent=total===0?'Nenhum produto encontrado'
-      :!active?total+' achadinhos de amostra'
+      :!active?total+(window.__taPremium?' achadinhos na vitrine':' achadinhos de amostra')
       :total+(total===1?' produto encontrado':' produtos encontrados');
   }
   catButtons.forEach(function(btn){
@@ -2612,6 +2648,7 @@ $('#modules').addEventListener('click',function(e){
     btn.addEventListener('click',clearAll);
   });
   apply();
+  window.__taVitrineApply=apply;
 
   /* botão ainda sem link de afiliado (href="#"): avisa em vez de fingir destino.
      Ao colar o link real no href, o botão abre o anúncio normalmente. */
@@ -2873,6 +2910,7 @@ function aplicaEstado(){
         :'Pra assinar, entra ou cria tua conta — leva menos de um minuto.';
     }
   }
+  if(window.__taVitrineApply)window.__taVitrineApply();
   carregaConteudoPremium();
   vigiaPremium();
   montaFerramentas();
@@ -3328,6 +3366,40 @@ function precoFmt(v){
   }
   return limpaTextoInterno(t);
 }
+/* Preços reconferidos nos links meli.la em 23/12/2026: código do link ->
+   [preço antigo no card, preço atual no anúncio]. Só troca quando o preço
+   vindo do catálogo ainda é o antigo; se o catálogo já trouxer outro valor,
+   vale o do catálogo. */
+var PRECOS_CONFERIDOS_2026_12_23={
+  '2h3ZYkq':[69.46,72.20],   /* Molinete Saint Shark 1000 */
+  '2wWcq9X':[72.99,78.99],   /* Fogareiro portátil a gás Kala */
+  '1hSLCiY':[51.79,64.90],   /* Isca Yara Destroyer 11.5cm */
+  '1wMFam8':[156.00,174.69], /* Isca Jackall Bonnie 85 Silent */
+  '2tErVBZ':[44.55,44.44],   /* Isca Marine Inna 9cm */
+  '2SyCH5Z':[55.90,58.90],   /* Molinete Marine Sports Arena 1000 FD */
+  '2CQmNKD':[182.00,195.54], /* Molinete Shimano FX FC 4000 */
+  '1kLg8Rb':[704.00,738.00], /* Carretilha Shimano SLX 151XG esquerda */
+  '14e7ZmG':[213.90,216.19]  /* Vara Saint Pantanal 30-60lb */
+};
+function precoNumero(v){
+  if(v&&typeof v==='object')v=v.valor!=null?v.valor:(v.preco!=null?v.preco:v.price);
+  if(typeof v==='number'&&isFinite(v))return v;
+  if(v==null)return null;
+  var t=String(v).replace(/R\$\s*/i,'').trim();
+  if(t.indexOf(',')>-1)t=t.replace(/\./g,'').replace(',','.');
+  var n=parseFloat(t);
+  return isFinite(n)?n:null;
+}
+function precoAtualizado(url,bruto){
+  var m=/meli\.la\/([A-Za-z0-9]+)/.exec(url||'');
+  var par=m?PRECOS_CONFERIDOS_2026_12_23[m[1]]:null;
+  if(par){
+    var n=precoNumero(bruto);
+    if(n!=null&&Math.round(n*100)===Math.round(par[0]*100))
+      return precoFmt(par[1]);
+  }
+  return precoFmt(bruto);
+}
 function itemPremium(item){
   if(typeof item==='string'||typeof item==='number'){
     var txt=limpaTextoInterno(item);
@@ -3336,8 +3408,8 @@ function itemPremium(item){
   if(!item||typeof item!=='object')return '';
   var titulo=campoTexto(item,['titulo','title','nome','name']);
   var texto=campoTexto(item,['texto','descricao','description','aviso','resumo','beneficio','desc']);
-  var preco=precoFmt(campoBruto(item,['preco','price','preco_texto','valor']));
   var url=urlML(campoBruto(item,['url','link','href','link_afiliado','url_afiliado','link_ml','url_ml']));
+  var preco=precoAtualizado(url,campoBruto(item,['preco','price','preco_texto','valor']));
   var img=fotoPremium(campoBruto(item,['img','imagem','foto','fotos','imagens','imagem_url','foto_url','thumb','thumbnail']));
   var html='<div class="premium-item">';
   if(img)html+='<img class="premium-img" src="'+esc(img)+'" alt="'+esc(titulo)+'" loading="lazy" onerror="this.remove()">';
@@ -3429,7 +3501,7 @@ function renderProdutos(lista){
         var titulo=campoTexto(it,['nome','titulo','title','name']);
         var img=fotoPremium(campoBruto(it,['img','imagem','foto','fotos','imagens','imagem_url','foto_url','thumb','thumbnail']));
         var url=urlML(campoBruto(it,['url','link','href','link_afiliado','url_afiliado','link_ml','url_ml']));
-        var preco=precoFmt(campoBruto(it,['preco','price','preco_texto','valor']));
+        var preco=precoAtualizado(url,campoBruto(it,['preco','price','preco_texto','valor']));
         var desc=campoTexto(it,['beneficio','descricao','texto','spec','resumo','descricao_curta','desc']);
         var midia='';
         if(img&&/\.(mp4|webm|mov)(\?|$)/i.test(img))
@@ -3480,12 +3552,15 @@ function renderFichas(lista){
       return '<details class="card recipe" data-prem-card data-busca="'+esc(buscaF)+'"'+(idxF===0?' open':'')+' style="margin-top:12px"><summary>'
         +(img?'<span class="rphoto"><img src="'+esc(img)+'" alt="'+esc(nome)+'" loading="lazy" onerror="this.parentNode.remove()"></span>':'')
         +'<span class="rmeta" style="display:block"><h3>'+esc(nome)+'</h3>'
+        +(campoTexto(it,['short','resumo_curto'])?'<p>'+esc(campoTexto(it,['short','resumo_curto']))+'</p>':'')
         +(sci?'<p><i>'+esc(sci)+'</i></p>':'')
         +'<span class="open-hint">Abrir a ficha ↓</span></span></summary>'
         +'<div class="rbody">'+(dl?'<div class="dl">'+dl+'</div>':'')
         +(tec?'<p style="margin-top:12px"><b>Como pegar:</b> '+esc(tec)+'</p>':'')
         +(cuidado?'<p style="margin-top:8px"><b>Segurança:</b> '+esc(cuidado)+'</p>':'')
         +(mdItem?'<div class="md">'+mdHtml(limpaMdInterno(mdItem,'peixes'),{sections:true}).html+'</div>':'')
+        +(slugPeixe(nome)?'<div class="local-actions"><button class="btn btn-sun btn-small" type="button" data-recipe-fish="'+slugPeixe(nome)+'">Receitas dele</button>'
+          +'<button class="btn btn-line btn-small" type="button" data-goto="achadinhos">Achadinhos pra ele</button></div>':'')
         +'</div></details>';
     }).join('');
 }
@@ -3495,46 +3570,77 @@ function renderReceitasEstruturadas(lista){
     return it&&typeof it==='object'&&campoTexto(it,['titulo','nome','title','name']);
   });
   if(!itens.length)return '';
-  var contagemReceita={};
+  /* organizadas por peixe: grupo por peixe, simples antes da caprichada,
+     foto real do prato de cada receita (assets/receitas/<peixe>-<n>.webp) */
+  var ORDEM=['traira','piranha','tucunare','tilapia','lambari','piau','pacu',
+    'tambaqui','pintado','dourado','curimba','jundia','mandi','matrinxa'];
+  var NOMES={traira:'Traíra',piranha:'Piranha',tucunare:'Tucunaré',tilapia:'Tilápia',
+    lambari:'Lambari',piau:'Piau',pacu:'Pacu',tambaqui:'Tambaqui',pintado:'Pintado',
+    dourado:'Dourado',curimba:'Curimba',jundia:'Jundiá',mandi:'Mandi',matrinxa:'Matrinxã'};
+  function slugDe(it){
+    return slugPeixe(campoTexto(it,['peixe','fish']))
+      ||slugPeixe(campoTexto(it,['titulo','nome','title','name']).split(/\s+/).slice(-1)[0])
+      ||slugPeixe(campoTexto(it,['titulo','nome','title','name']));
+  }
+  var grupos={},ordemGrupos=[];
+  itens.forEach(function(it){
+    var slug=slugDe(it)||'outras';
+    if(!grupos[slug]){grupos[slug]=[];ordemGrupos.push(slug)}
+    grupos[slug].push(it);
+  });
+  ordemGrupos.sort(function(a,b){
+    var ia=ORDEM.indexOf(a),ib=ORDEM.indexOf(b);
+    return (ia<0?99:ia)-(ib<0?99:ib);});
+  function cardReceita(it,slug,idxRec){
+    var titulo=campoTexto(it,['titulo','nome','title','name']);
+    var peixe=campoTexto(it,['peixe','fish'])||NOMES[slug]||'';
+    var img=fotoPremium(campoBruto(it,['img','imagem','foto','fotos','imagem_url','foto_url']))
+      ||(slug&&slug!=='outras'&&idxRec<3?'assets/receitas/'+slug+'-'+idxRec+'.webp':'');
+    var ing=campoTexto(it,['ingredientes','ing']);
+    var passo=campoTexto(it,['passo','preparo','modo_de_preparo','descricao','texto','resumo']);
+    var mdItem=textoPremium(it.conteudo_md||it.guia_md);
+    var nivel=campoTexto(it,['level','nivel']);
+    var tempo=campoTexto(it,['tempo']);
+    var aviso=campoTexto(it,['aviso','cuidado','seguranca']);
+    var ondeR=campoTexto(it,['where','onde','local']);
+    var kidR=it.kid===true||it.crianca===true;
+    var buscaR=(titulo+' '+peixe+' '+ing+' '+passo+' '+nivel+' '+tempo+' '+ondeR).toLowerCase();
+    return '<details class="card recipe" data-prem-card data-busca="'+esc(buscaR)+'"'
+      +' data-nivel="'+esc(normTxtPrem(nivel))+'" data-onde="'+esc(normTxtPrem(ondeR))+'"'
+      +(kidR?' data-kid="1"':'')+' style="margin-top:12px"><summary>'
+      +(img?'<span class="rphoto"><img src="'+esc(img)+'" alt="Foto real de '+esc(titulo)+' pronto pra servir" loading="lazy" onerror="this.parentNode.remove()"><span class="real">Foto real do prato</span></span>':'')
+      +'<span class="rmeta" style="display:block">'
+      +(nivel?'<span class="tag">'+esc(nivel)+'</span> ':'')
+      +(ondeR?'<span class="tag">'+esc(ondeR==='beira'?'Na beira do rio':ondeR==='rancho'?'No rancho':ondeR)+'</span> ':'')
+      +(tempo?'<span class="tag">'+esc(tempo)+'</span>':'')
+      +'<h3>'+esc(titulo)+'</h3>'+(peixe?'<p>'+esc(peixe)+' · toca pra ver ingredientes e passo a passo</p>':'')
+      +'<span class="open-hint">Abrir receita ↓</span></span></summary>'
+      +'<div class="rbody">'
+      +(ing?'<h4>Ingredientes</h4><p>'+esc(ing)+'</p>':'')
+      +(passo?'<h4>Passo a passo</h4><p>'+esc(passo)+'</p>':'')
+      +(aviso?'<div class="warn">'+esc(aviso)+'</div>':'')
+      +(mdItem?'<div class="md">'+mdHtml(limpaMdInterno(mdItem,'receitas'),{sections:true}).html+'</div>':'')
+      +'</div></details>';
+  }
   return '<div class="prem-toolbar"><div class="chips" role="group" aria-label="Filtrar receitas">'
     +[['todas','Todas'],['beira','Na beira do rio'],['rancho','No rancho'],
       ['simples','Simples'],['caprichada','Mais caprichada'],['crianca','Pouca espinha']]
       .map(function(f,i){return '<button type="button" data-prem-filter="'+f[0]+'"'
         +(i===0?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+f[1]+'</button>'}).join('')
-    +'</div><input class="prem-search" type="search" placeholder="Buscar receita… ex.: moqueca, frito, caldo" aria-label="Buscar receita" data-prem-search>'
-    +'<p class="prem-count" data-prem-count>'+itens.length+' receitas</p>'
+    +'</div><input class="prem-search" type="search" placeholder="Buscar receita ou peixe… ex.: moqueca, tilápia, caldo" aria-label="Buscar receita" data-prem-search>'
+    +'<p class="prem-count" data-prem-count>'+itens.length+' receitas · organizadas por peixe, com foto real do prato</p>'
     +'<div class="empty prem-empty" data-prem-empty hidden><b>Nenhuma receita nesse filtro</b>Tenta outra busca ou volta pra “Todas”.</div></div>'
-    +itens.map(function(it){
-      var titulo=campoTexto(it,['titulo','nome','title','name']);
-      var peixe=campoTexto(it,['peixe','fish']);
-      var slug=slugPeixe(peixe);
-      var idxRec=slug?(contagemReceita[slug]=(contagemReceita[slug]||0)+1)-1:0;
-      var img=fotoPremium(campoBruto(it,['img','imagem','foto','fotos','imagem_url','foto_url']))
-        ||(slug&&idxRec<3?'assets/receitas/'+slug+'-'+idxRec+'.webp':'');
-      var ing=campoTexto(it,['ingredientes','ing']);
-      var passo=campoTexto(it,['passo','preparo','modo_de_preparo','descricao','texto','resumo']);
-      var mdItem=textoPremium(it.conteudo_md||it.guia_md);
-      var nivel=campoTexto(it,['level','nivel']);
-      var tempo=campoTexto(it,['tempo']);
-      var aviso=campoTexto(it,['aviso','cuidado','seguranca']);
-      var ondeR=campoTexto(it,['where','onde','local']);
-      var kidR=it.kid===true||it.crianca===true;
-      var buscaR=(titulo+' '+peixe+' '+ing+' '+passo+' '+nivel+' '+tempo+' '+ondeR).toLowerCase();
-      return '<details class="card recipe" data-prem-card data-busca="'+esc(buscaR)+'"'
-        +' data-nivel="'+esc(normTxtPrem(nivel))+'" data-onde="'+esc(normTxtPrem(ondeR))+'"'
-        +(kidR?' data-kid="1"':'')+' style="margin-top:12px"><summary>'
-        +(img?'<span class="rphoto"><img src="'+esc(img)+'" alt="Foto de '+esc(titulo)+'" loading="lazy" onerror="this.parentNode.remove()"><span class="real">Foto real do prato</span></span>':'')
-        +'<span class="rmeta" style="display:block">'
-        +(nivel?'<span class="tag">'+esc(nivel)+'</span> ':'')
-        +(tempo?'<span class="tag">'+esc(tempo)+'</span>':'')
-        +'<h3>'+esc(titulo)+'</h3>'+(peixe?'<p>'+esc(peixe)+'</p>':'')
-        +'<span class="open-hint">Abrir receita ↓</span></span></summary>'
-        +'<div class="rbody">'
-        +(ing?'<h4>Ingredientes</h4><p>'+esc(ing)+'</p>':'')
-        +(passo?'<h4>Passo a passo</h4><p>'+esc(passo)+'</p>':'')
-        +(aviso?'<div class="warn">'+esc(aviso)+'</div>':'')
-        +(mdItem?'<div class="md">'+mdHtml(limpaMdInterno(mdItem,'receitas'),{sections:true}).html+'</div>':'')
-        +'</div></details>';
+    +ordemGrupos.map(function(slug){
+      var doPeixe=grupos[slug].slice().sort(function(a,b){
+        var na=normTxtPrem(campoTexto(a,['level','nivel'])),
+            nb=normTxtPrem(campoTexto(b,['level','nivel']));
+        return (na.indexOf('caprichada')>-1?1:0)-(nb.indexOf('caprichada')>-1?1:0);});
+      var nomeGrupo=NOMES[slug]||campoTexto(doPeixe[0],['peixe','fish'])||'Outras receitas';
+      return '<div class="prem-sec" data-prem-sec><h3 style="margin-top:22px">'
+        +esc(nomeGrupo)+' <span class="tag">'+doPeixe.length
+        +(doPeixe.length===1?' receita':' receitas')+'</span></h3>'
+        +doPeixe.map(function(it,idx){return cardReceita(it,slug,idx)}).join('')
+        +'</div>';
     }).join('');
 }
 function filtraSlotPremium(slot){
@@ -3566,8 +3672,12 @@ function filtraSlotPremium(slot){
     sec.hidden=!$$('[data-prem-card]',sec).some(function(c){return !c.hidden});
   });
   var count=$('[data-prem-count]',slot);
-  if(count&&(q||filtro!=='todas'))
-    count.textContent=n+(n===1?' item nesse filtro':' itens nesse filtro');
+  if(count){
+    if(!count.dataset.totalTxt)count.dataset.totalTxt=count.textContent;
+    count.textContent=(q||filtro!=='todas')
+      ?n+(n===1?' item nesse filtro':' itens nesse filtro')
+      :count.dataset.totalTxt;
+  }
   var vazio=$('[data-prem-empty]',slot);
   if(vazio)vazio.hidden=!(total&&n===0);
 }
@@ -3828,6 +3938,71 @@ function cardErroPremium(){
     +'<button class="btn btn-sun btn-small" type="button" data-premium-retry style="margin-top:12px">Tentar de novo</button>'
     +'</div></div>';
 }
+/* Busca profunda no retorno do servidor: aceita lista em qualquer nível,
+   objeto agrupado por seção e mapa por peixe/receita — o formato exato
+   do backend não pode deixar o assinante só com a amostra. */
+function buscaListaProfunda(data,key){
+  if(['peixes','receitas','achadinhos'].indexOf(key)===-1)return null;
+  var melhor=null,vistos=[];
+  function pontua(arr){
+    if(!Array.isArray(arr)||!arr.length)return 0;
+    var n=0;
+    arr.forEach(function(it){
+      if(!it||typeof it!=='object')return;
+      if(key==='peixes'&&slugPeixe(campoTexto(it,['nome','titulo','name','title'])))n++;
+      else if(key==='receitas'&&campoTexto(it,['titulo','nome','title','name'])
+        &&(it.ingredientes||it.ing||it.passo||it.preparo||it.peixe||it.conteudo_md))n++;
+      else if(key==='achadinhos'&&campoTexto(it,['nome','titulo','name','title'])
+        &&(urlML(campoBruto(it,['url','link','href','link_afiliado','url_afiliado']))
+          ||precoFmt(campoBruto(it,['preco','price','valor']))))n++;
+    });
+    return n;
+  }
+  function considera(arr){
+    var n=pontua(arr);
+    if(n&&(!melhor||n>pontua(melhor)))melhor=arr;
+  }
+  function anda(obj,prof){
+    if(!obj||typeof obj!=='object'||prof>7||vistos.indexOf(obj)>-1)return;
+    vistos.push(obj);
+    if(Array.isArray(obj)){considera(obj);
+      obj.forEach(function(v){anda(v,prof+1)});return;}
+    /* mapa por chave: {traira:{...},tilapia:{...}} vira lista com nome */
+    var chaves=Object.keys(obj);
+    var mapa=chaves.filter(function(k){
+      var v=obj[k];return v&&typeof v==='object'&&!Array.isArray(v)
+        &&(slugPeixe(k)||campoTexto(v,['nome','titulo','name','title']));});
+    if(mapa.length>=3)considera(mapa.map(function(k){
+      var copia={};Object.keys(obj[k]).forEach(function(c){copia[c]=obj[k][c]});
+      if(!copia.nome&&!copia.titulo)copia.nome=rotuloGrupo(k);
+      return copia;}));
+    chaves.forEach(function(k){anda(obj[k],prof+1)});
+  }
+  anda(data,0);
+  return melhor;
+}
+function buscaMdProfunda(data,key){
+  var termos={peixes:['traíra','tucunaré','tilápia','lambari','pintado','dourado'],
+    receitas:['receita','ingredientes','passo a passo'],
+    tucunare:['tucunaré'],traira:['traíra'],piranha:['piranha']}[key];
+  if(!termos)return '';
+  var melhor='',vistos=[];
+  function anda(obj,prof){
+    if(obj==null||prof>7)return;
+    if(typeof obj==='string'){
+      if(obj.length>400&&obj.length>melhor.length){
+        var baixo=obj.toLowerCase(),hits=termos.filter(function(t){
+          return baixo.indexOf(t)>-1}).length;
+        if(hits>=(key==='peixes'?4:1))melhor=obj;
+      }
+      return;}
+    if(typeof obj!=='object'||vistos.indexOf(obj)>-1)return;
+    vistos.push(obj);
+    Object.keys(obj).forEach(function(k){anda(obj[k],prof+1)});
+  }
+  anda(data,0);
+  return melhor;
+}
 function renderizaConteudoPremium(data){
   /* cada tela isolada: erro numa não derruba as outras */
   premiumSlots().forEach(function(slot){
@@ -3835,15 +4010,31 @@ function renderizaConteudoPremium(data){
     var completo=false;
     try{
       var valor=conteudoDaTela(data,key);
-      var md=mdDaTela(data,key,valor);
+      var md=mdDaTela(data,key,valor)||buscaMdProfunda(data,key);
       var mdLimpo=md?limpaMdInterno(md,key):'';
       var html='';
       var lista=listaDaTela(data,key,valor);
-      if(lista&&key==='achadinhos')html=renderProdutos(lista);
-      else if(lista&&key==='peixes')html=renderFichas(lista);
-      else if(lista&&key==='receitas')html=renderReceitasEstruturadas(lista);
+      var listaProfunda=buscaListaProfunda(data,key);
+      if(listaProfunda&&(!lista||listaProfunda.length>lista.length))lista=listaProfunda;
+      var minimo={peixes:14,receitas:42,achadinhos:20}[key]||0;
+      if(key==='achadinhos'&&lista&&lista.length)html=renderProdutos(lista);
+      else if(key==='peixes'&&lista&&lista.length>=minimo)html=renderFichas(lista);
+      else if(key==='receitas'&&lista&&lista.length>=minimo)html=renderReceitasEstruturadas(lista);
+      else if(minimo&&mdLimpo.length<=80&&lista&&lista.length){
+        /* veio parcial do servidor: mostra o que veio + tentar de novo,
+           sem esconder a amostra nem fingir que completou */
+        html=(key==='peixes'?renderFichas(lista):renderReceitasEstruturadas(lista))
+          +'<div class="note" style="margin-top:12px"><span><b>Carregou só parte do teu Premium.</b> '
+          +'Toca em tentar de novo que eu busco o resto no servidor.</span></div>'
+          +'<button class="btn btn-sun btn-small" type="button" data-premium-retry>Tentar de novo</button>';
+        slot.innerHTML='<div class="card lure"><div class="pad"><span class="tag sun">Premium</span>'
+          +'<h3 style="margin-top:8px">'+esc(PREMIUM_TITULOS[key]||'Conteúdo Premium')+'</h3>'
+          +html+'</div></div>';
+        document.documentElement.classList.toggle('premium-loaded-'+key,false);
+        return;
+      }
       if(html){
-        completo=true;
+        completo=key!=='achadinhos'||(lista&&lista.length>=40);
         var sub='';
         if(valor&&typeof valor==='object'&&!Array.isArray(valor)){
           sub=campoTexto(valor,['resumo','texto','descricao']);
@@ -3919,6 +4110,7 @@ function erroConteudoPremium(){
     var key=slot.getAttribute('data-premium-slot');
     var localErro=CHAVES_LOCAIS[key]?fallbackPremium(key,null):'';
     if(localErro){slot.innerHTML=localErro;
+
       if(key==='vale')atualizaValeLocal(slot);return}
     slot.innerHTML=(key==='diario'||key==='meuspontos')?''
       :'<div class="card lure"><div class="pad"><span class="tag sun">Premium</span>'
@@ -3939,12 +4131,13 @@ function carregaConteudoPremium(tentativa){
     var key=slot.getAttribute('data-premium-slot');
     var localLoad=CHAVES_LOCAIS[key]?fallbackPremium(key,null):'';
     if(localLoad){slot.innerHTML=localLoad;
+
       if(key==='vale')atualizaValeLocal(slot);return}
     slot.innerHTML=(key==='diario'||key==='meuspontos')?''
       :'<div class="card lure"><div class="pad"><span class="tag sun">Premium</span>'
       +'<p style="margin-top:8px">Carregando teu conteúdo Premium…</p></div></div>';
   });
-  api('/api/premium/conteudo','GET',undefined,45000)
+  api('/api/premium/conteudo','GET',undefined,60000)
   .then(function(r){
     if(seq!==premiumConteudoSeq||!isPremium())return;
     if(r.status===200&&r.data&&typeof r.data==='object'){
@@ -3955,20 +4148,22 @@ function carregaConteudoPremium(tentativa){
       toast('Tua sessão caiu neste navegador. Entra de novo com teu e-mail que o Premium aparece.');
     }else if(r.status===403){
       premiumConteudoEstado='';atualizaEu();
-    }else if(!tentativa){
+    }else if((tentativa||0)<2){
       premiumConteudoEstado='';
       setTimeout(function(){
-        if(seq===premiumConteudoSeq&&isPremium())carregaConteudoPremium(1);
-      },1500);
+        if(seq===premiumConteudoSeq&&isPremium())
+          carregaConteudoPremium((tentativa||0)+1);
+      },1500*((tentativa||0)+1));
     }else erroConteudoPremium();
   })
   .catch(function(){
     if(seq!==premiumConteudoSeq||!isPremium())return;
-    if(!tentativa){
+    if((tentativa||0)<2){
       premiumConteudoEstado='';
       setTimeout(function(){
-        if(seq===premiumConteudoSeq&&isPremium())carregaConteudoPremium(1);
-      },1500);
+        if(seq===premiumConteudoSeq&&isPremium())
+          carregaConteudoPremium((tentativa||0)+1);
+      },1500*((tentativa||0)+1));
     }else erroConteudoPremium();
   });
 }
@@ -3976,6 +4171,14 @@ document.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('[data-premium-retry]')){
     premiumConteudoEstado='';carregaConteudoPremium();
   }
+  else if(e.target.closest&&e.target.closest('[data-goto]')
+    &&isPremium()&&premiumConteudoEstado==='erro'){
+    premiumConteudoEstado='';carregaConteudoPremium();
+  }
+});
+window.addEventListener('online',function(){
+  if(isPremium()&&premiumConteudoEstado==='erro'){
+    premiumConteudoEstado='';carregaConteudoPremium();}
 });
 /* acompanha qual ficha tá aberta pra redesenhar ao liberar/trancar */
 if(typeof openFish==='function'){
@@ -4629,6 +4832,151 @@ document.addEventListener('error',function(e){
   }
   if(el.tagName==='VIDEO'&&el.closest('.premium-slot'))el.remove();
 },true);
+
+/* ---------- clima real por cidade (Open-Meteo, sem chave) ----------
+   Geocoding + forecast públicos. Temperatura da água é ESTIMATIVA a
+   partir da média do ar dos últimos dias — rotulada como estimativa,
+   nunca como medição no rio. */
+var climaAtual=null;
+var CLIMA_PEIXES=[['traira','Traíra',22,30],['piranha','Piranha',23,29],
+ ['tucunare','Tucunaré',25,30],['tilapia','Tilápia',24,30],['lambari','Lambari',22,28],
+ ['piau','Piau',23,29],['pacu','Pacu',24,30],['tambaqui','Tambaqui',25,31],
+ ['pintado','Pintado',22,28],['dourado','Dourado',20,27],['curimba','Curimba',20,27],
+ ['jundia','Jundiá',18,26],['mandi','Mandi',20,27],['matrinxa','Matrinxã',23,29]]
+ .map(function(a){return{id:a[0],nome:a[1],temp:[a[2],a[3]]}});
+function climaCodigo(c){
+  if(c===0)return 'Céu limpo';
+  if(c===1||c===2)return 'Parcialmente nublado';
+  if(c===3)return 'Nublado';
+  if(c===45||c===48)return 'Neblina';
+  if(c>=51&&c<=57)return 'Garoa';
+  if(c>=61&&c<=67)return 'Chuva';
+  if(c>=80&&c<=82)return 'Pancadas de chuva';
+  if(c>=95)return 'Trovoada';
+  return 'Tempo firme';
+}
+function climaFmt(n){return (Math.round(n*10)/10).toString().replace('.',',')}
+function climaRender(){
+  var out=$('#clima-out');if(!out||!climaAtual)return;
+  var d=climaAtual,sel=$('#clima-peixe');
+  var f=CLIMA_PEIXES.filter(function(x){return x.id===(sel?sel.value:'')})[0]||CLIMA_PEIXES[2];
+  var agua=d.aguaEst,cls,veredito,detalhe;
+  if(agua<f.temp[0]){cls='cold';veredito='Água estimada fria pra '+f.nome.toLowerCase();
+    detalhe='Faixa boa estimada: '+f.temp[0]+'–'+f.temp[1]+' °C. No frio, metabolismo lento: isca menor, lenta e no fundo, margem rasa com sol das 10h às 15h. A ficha completa dele tá na tela Peixes.';}
+  else if(agua>f.temp[1]){cls='hot';veredito='Água estimada quente pra '+f.nome.toLowerCase();
+    detalhe='Faixa boa estimada: '+f.temp[0]+'–'+f.temp[1]+' °C. No calor forte, amanhecer e fim de tarde; ao meio-dia, sombra, capim e fundo. A ficha completa dele tá na tela Peixes.';}
+  else{cls='ok';veredito='Vale a pena: água estimada na faixa do '+f.nome.toLowerCase();
+    detalhe='Faixa boa estimada: '+f.temp[0]+'–'+f.temp[1]+' °C — e a estimativa de hoje caiu dentro dela. Isca, horário e técnica dele tão na ficha completa, na tela Peixes.';}
+  out.innerHTML='<p><b>'+esc(d.cidade)+'</b> · '+esc(d.condicao)+' agora</p>'
+    +'<div class="clima-grid">'
+    +'<div><b>'+climaFmt(d.temp)+' °C</b><span>Temperatura do ar agora</span></div>'
+    +'<div><b>'+climaFmt(agua)+' °C</b><span>Água estimada (não é medição)</span></div>'
+    +'<div><b>'+climaFmt(d.min)+'–'+climaFmt(d.max)+' °C</b><span>Mínima e máxima de hoje</span></div>'
+    +'<div><b>'+(d.chuva==null?'—':Math.round(d.chuva)+'%')+'</b><span>Chance de chuva hoje</span></div>'
+    +'<div><b>'+climaFmt(d.vento)+' km/h</b><span>Vento agora</span></div>'
+    +'<div><b>'+esc(d.nascer)+'–'+esc(d.por)+'</b><span>Nascer e pôr do sol</span></div>'
+    +'</div>'
+    +'<div class="verdict '+cls+'" style="margin-top:13px"><b>'+esc(veredito)+'</b>'+esc(detalhe)
+    +'<small>Água estimada pela média do ar dos últimos dias em '+esc(d.cidade)
+    +' — estimativa, não sensor no rio, e não promete peixe.</small></div>'
+    +'<p class="small">Fonte do clima: Open-Meteo. Frente fria derruba vários predadores por 2–3 dias: estabilidade vale mais que um dia isolado.</p>';
+  /* joga a estimativa no slider da nota do dia */
+  var rng=document.querySelector('[data-vale-temp]');
+  var selVale=document.querySelector('[data-vale-peixe]');
+  if(rng){rng.value=Math.max(14,Math.min(34,Math.round(agua)));
+    if(selVale&&[].some.call(selVale.options,function(o){return o.value===f.id}))selVale.value=f.id;
+    var slotVale=rng.closest?rng.closest('.premium-slot'):null;
+    if(slotVale)atualizaValeLocal(slotVale);}
+}
+function climaBuscaForecast(lat,lon,cidade){
+  var out=$('#clima-out');
+  if(out)out.innerHTML='<p>Buscando o clima de '+esc(cidade)+'…</p>';
+  var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)
+    +'&longitude='+encodeURIComponent(lon)
+    +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation'
+    +'&hourly=temperature_2m'
+    +'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset'
+    +'&timezone=auto&past_days=2&forecast_days=3';
+  return fetch(url).then(function(r){
+    if(!r.ok)throw new Error('forecast '+r.status);
+    return r.json();
+  }).then(function(j){
+    var cur=j.current||{},daily=j.daily||{},hourly=j.hourly||{};
+    /* média do ar das últimas ~48h até agora = estimativa da água */
+    var agora=cur.time||'',soma=0,n=0;
+    (hourly.time||[]).forEach(function(t,i){
+      if(t<=agora&&typeof hourly.temperature_2m[i]==='number'){
+        soma+=hourly.temperature_2m[i];n++;}});
+    var media=n?soma/n:(cur.temperature_2m||24);
+    var hojeIdx=(daily.time||[]).indexOf(String(agora).slice(0,10));
+    if(hojeIdx<0)hojeIdx=Math.min(2,(daily.time||[]).length-1);
+    function hora(iso){return iso?String(iso).slice(11,16):'—'}
+    climaAtual={cidade:cidade,temp:cur.temperature_2m,condicao:climaCodigo(cur.weather_code),
+      vento:cur.wind_speed_10m||0,
+      min:(daily.temperature_2m_min||[])[hojeIdx],max:(daily.temperature_2m_max||[])[hojeIdx],
+      chuva:(daily.precipitation_probability_max||[])[hojeIdx],
+      nascer:hora((daily.sunrise||[])[hojeIdx]),por:hora((daily.sunset||[])[hojeIdx]),
+      aguaEst:Math.max(12,Math.min(34,Math.round(media*2)/2))};
+    climaRender();
+  }).catch(function(){
+    if(out)out.innerHTML='<p><b>Não consegui buscar o clima agora.</b> Confere tua internet e tenta de novo — a nota do dia aqui embaixo continua funcionando com a temperatura que tu ajustar.</p>';
+  });
+}
+function climaInit(){
+  var sel=$('#clima-peixe'),form=$('#clima-form');
+  if(!sel||!form)return;
+  sel.innerHTML=CLIMA_PEIXES.map(function(f){
+    return '<option value="'+f.id+'">'+esc(f.nome)+' · água boa '+f.temp[0]+'–'+f.temp[1]+' °C</option>'}).join('');
+  sel.value='tucunare';
+  sel.addEventListener('change',climaRender);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var q=$('#clima-cidade').value.trim(),out=$('#clima-out'),box=$('#clima-cidades');
+    if(q.length<2){if(out)out.innerHTML='<p>Digita o nome da tua cidade pra buscar o clima.</p>';return}
+    if(out)out.innerHTML='<p>Procurando '+esc(q)+'…</p>';
+    if(box)box.innerHTML='';
+    fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)
+      +'&count=5&language=pt&format=json')
+    .then(function(r){if(!r.ok)throw new Error('geo '+r.status);return r.json()})
+    .then(function(j){
+      var res=(j&&j.results)||[];
+      if(!res.length){
+        if(out)out.innerHTML='<p><b>Não achei essa cidade.</b> Confere a escrita ou tenta a cidade maior mais perto do teu rio.</p>';
+        return;}
+      if(res.length===1){
+        climaBuscaForecast(res[0].latitude,res[0].longitude,
+          res[0].name+(res[0].admin1?', '+res[0].admin1:''));
+        return;}
+      if(out)out.innerHTML='<p>Achei mais de uma. Toca na tua:</p>';
+      if(box)box.innerHTML=res.map(function(r,i){
+        return '<button type="button" data-clima-idx="'+i+'">'
+          +esc(r.name+(r.admin1?', '+r.admin1:'')+(r.country?', '+r.country:''))+'</button>'}).join('');
+      if(box)box.querySelectorAll('[data-clima-idx]').forEach(function(b){
+        b.addEventListener('click',function(){
+          var r=res[+b.getAttribute('data-clima-idx')];
+          box.innerHTML='';
+          climaBuscaForecast(r.latitude,r.longitude,r.name+(r.admin1?', '+r.admin1:''));
+        });});
+    }).catch(function(){
+      if(out)out.innerHTML='<p><b>Não consegui buscar a cidade agora.</b> Confere tua internet e tenta de novo.</p>';
+    });
+  });
+  var geo=$('#clima-geo');
+  if(geo)geo.addEventListener('click',function(){
+    var out=$('#clima-out');
+    if(!navigator.geolocation){
+      if(out)out.innerHTML='<p>Teu navegador não libera localização. Busca pelo nome da cidade aqui em cima.</p>';
+      return;}
+    if(out)out.innerHTML='<p>Pegando tua localização…</p>';
+    navigator.geolocation.getCurrentPosition(function(pos){
+      climaBuscaForecast(pos.coords.latitude.toFixed(4),pos.coords.longitude.toFixed(4),
+        'tua localização');
+    },function(){
+      if(out)out.innerHTML='<p><b>Localização não liberada.</b> Sem problema: digita tua cidade aqui em cima que o clima vem igual.</p>';
+    },{timeout:12000,maximumAge:600000});
+  });
+}
+climaInit();
 
 /* ---------- início ---------- */
 aplicaEstado();
