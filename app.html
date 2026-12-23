@@ -956,6 +956,14 @@ html.not-premium .sample-bar{display:flex}
 .conta-linha b{text-align:right;overflow-wrap:anywhere}
 .ta-actions{display:grid;gap:10px;margin-top:16px}
 .ta-actions .btn{width:100%;justify-content:center}
+/* sair da conta: vermelho e impossível de confundir com cancelar assinatura */
+.sheet button.row.row-sair{color:#b42318;border-color:#e5a49e}
+.sheet button.row.row-sair svg{color:#b42318}
+@media(prefers-color-scheme:dark){
+  .sheet button.row.row-sair{color:#ffab9e;border-color:#7a3a32}
+  .sheet button.row.row-sair svg{color:#ffab9e}}
+.sair-confirm-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.sair-confirm-btns .btn{justify-content:center;width:100%}
 .pix-valor{text-align:center;font-family:"Bricolage Grotesque",sans-serif;font-size:1.7rem;font-weight:800}
 .pix-valor small{display:block;font-family:"Public Sans",sans-serif;font-size:.86rem;font-weight:700;color:var(--muted);margin-top:3px}
 .pix-qr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;
@@ -2214,6 +2222,7 @@ body.sheet-open{overflow:hidden}
     <button class="sheet-x" type="button" id="sheet-x" aria-label="Fechar">×</button>
     <h3>Mais</h3>
     <button class="row" type="button" id="sheet-conta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="sheet-conta-txt">Entrar ou criar conta<small>Pra assinar o Premium e salvar teu acesso</small></span></button>
+    <button class="row row-sair" type="button" id="sheet-sair" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span>Sair da conta<small>Sair não cancela tua assinatura</small></span></button>
     <button class="row" type="button" data-goto="receitas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16M5 11a7 7 0 0 1 14 0M12 4v2M3 15h18M6 19h12"/></svg><span>Receitas de rancho<small data-txt-premium="42 receitas liberadas, com foto real">3 grátis · 42 no Premium, com foto real</small></span></button>
     <button class="row" type="button" data-goto="grave"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg><span>Grave sua pescaria<small data-txt-premium="Tutorial de gravação liberado">Tutorial de gravação · Premium</small></span></button>
     <button class="row" type="button" data-goto="diario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/><circle cx="12" cy="9" r="2"/></svg><span>Diário de pescaria<small data-txt-premium="Foto, capturas e recordes">Foto, capturas e recordes · Premium</small></span></button>
@@ -2265,9 +2274,22 @@ body.sheet-open{overflow:hidden}
     <div class="ta-actions">
       <button class="btn btn-sun" type="button" id="conta-planos">Quero assinar</button>
       <button class="btn btn-line" type="button" id="conta-cancelar" hidden>Cancelar assinatura do cartão</button>
-      <button class="btn btn-line" type="button" id="conta-sair">Sair da conta</button>
+      <button class="btn btn-danger" type="button" id="conta-sair">Sair da conta</button>
     </div>
+    <p class="ta-fine"><b>Sair não cancela tua assinatura.</b> Tu só sai da conta neste aparelho e pode entrar de novo quando quiser, com o Premium do mesmo jeito.</p>
     <p class="ta-fine" id="conta-cancelar-info">Cancelando o cartão, a cobrança para e o Premium continua até o fim do período já pago. O Pix anual não renova sozinho.</p>
+  </div>
+</div>
+
+<div class="sheet ta-sheet" id="sair-sheet" role="alertdialog" aria-modal="true" aria-label="Sair da conta">
+  <div class="box">
+    <button class="ta-x" type="button" id="sair-x" aria-label="Fechar">×</button>
+    <h3>Sair da conta?</h3>
+    <p class="ta-sub" style="margin-right:34px">Você pode entrar de novo quando quiser. <b>Sair não cancela tua assinatura</b> — teu Premium continua ativo na conta, é só entrar com o mesmo e-mail.</p>
+    <div class="sair-confirm-btns">
+      <button class="btn btn-danger" type="button" id="sair-confirmar">Sair</button>
+      <button class="btn btn-sun" type="button" id="sair-ficar">Ficar</button>
+    </div>
   </div>
 </div>
 
@@ -3038,6 +3060,9 @@ $('#modules').addEventListener('click',function(e){
 var BASE='https://vypmzznplmtumalmdtik.supabase.co/functions/v1/traiaapp';
 var SESSAO_KEY='traiaapp_sessao',sessaoMemoria='';
 var user=null,pendingBuy=null,authMode='entrar',currentFish='traira';
+/* muda a cada entrar/sair: conferência antiga em andamento não ressuscita
+   a conta depois que a pessoa saiu */
+var authSeq=0;
 var pixOrder=null,pixTimer=null,pixChecks=0,cardTimer=null,lastFocusCheck=0;
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
@@ -3150,11 +3175,14 @@ function aplicaEstado(){
   html.classList.toggle('auth-in',!!user);
   html.classList.toggle('auth-out',!user);
   var btn=$('#conta-btn');
-  if(btn)btn.textContent=!user?'Entrar':(prem?'Premium ativo':'Minha conta');
+  if(btn)btn.textContent=!user?'Entrar':'Minha conta';
   var sheetTxt=$('#sheet-conta-txt');
   if(sheetTxt)sheetTxt.innerHTML=!user
     ?'Entrar ou criar conta<small>Pra assinar o Premium e salvar teu acesso</small>'
-    :esc(user.email)+'<small>'+(prem?'Premium ativo'+(user.premium_ate?' até '+fmtData(user.premium_ate):''):'Conta grátis · assina o Premium pra liberar tudo')+'</small>';
+    :'Minha conta<small>'+esc(user.email)+' · '+(prem?'Premium ativo'+(user.premium_ate?' até '+fmtData(user.premium_ate):''):'conta grátis · assina o Premium pra liberar tudo')+'</small>';
+  /* Sair da conta no menu Mais: só pra quem tá logado, Premium ou não */
+  var sheetSair=$('#sheet-sair');
+  if(sheetSair)sheetSair.hidden=!user;
   $$('[data-ta-lockcta]').forEach(function(b){
     b.hidden=!!user;b.textContent='Entrar ou criar conta';
   });
@@ -3171,6 +3199,8 @@ function aplicaEstado(){
     el.textContent=prem?el.getAttribute('data-txt-premium'):el.dataset.txtSample;
   });
   var banner=$('#plano-premium-banner');
+  /* saiu da conta, o e-mail some do banner também — nada de Premium na tela */
+  if(banner&&!prem)banner.innerHTML='';
   if(banner&&prem){
     banner.innerHTML='<div class="card lure"><div class="pad"><span class="tag sun">Premium ativo</span>'
       +'<h3 style="margin-top:8px">Tu já é assinante, meu pescador</h3>'
@@ -3179,7 +3209,8 @@ function aplicaEstado(){
       +'<button class="btn btn-sun btn-small" type="button" data-goto="hoje">Pescaria de hoje</button>'
       +'<button class="btn btn-line btn-small" type="button" data-goto="achadinhos">Achadinhos</button>'
       +'<button class="btn btn-line btn-small" type="button" data-goto="grave">Grave sua pescaria</button></div>'
-      +'<div style="margin-top:12px"><button class="btn btn-line btn-small" type="button" data-abrir-conta>Minha conta e cancelamento</button></div>'
+      +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-line btn-small" type="button" data-abrir-conta>Minha conta e cancelamento</button>'
+      +'<button class="btn btn-danger btn-small" type="button" data-sair-conta>Sair da conta</button></div>'
       +'</div></div>';
   }
   if(status&&buyPix&&buyCartao){
@@ -4958,8 +4989,9 @@ if(typeof openFish==='function'){
   openFish=function(id,scroll){currentFish=id;openFishOriginal(id,scroll)};
 }
 function atualizaEu(){
-  var tinhaConta=!!user;
+  var tinhaConta=!!user,seq=authSeq;
   return api('/api/eu').then(function(r){
+    if(seq!==authSeq)return user;
     if(r.status===200&&r.data&&r.data.usuario)user=r.data.usuario;
     else if(r.status===401)user=null;
     /* outro erro (servidor/rede) não derruba quem já estava logado:
@@ -5219,7 +5251,11 @@ function abreSheet(id){var el=$(id);if(!el)return;
 function fechaSheets(){$$('.ta-sheet').forEach(function(el){el.classList.remove('on')});
   document.body.classList.remove('sheet-open');paraPollPix()}
 $$('.ta-sheet').forEach(function(el){
-  el.addEventListener('click',function(e){if(e.target===el)fechaSheets()});
+  el.addEventListener('click',function(e){
+    if(e.target!==el)return;
+    /* fora da confirmação de sair = ficar: Minha conta continua aberta */
+    if(el.id==='sair-sheet')fechaConfirmacaoSair();else fechaSheets();
+  });
 });
 document.addEventListener('click',function(e){
   if(e.target.closest('[data-ta-close]')){fechaSheets();return}
@@ -5278,7 +5314,7 @@ $('#auth-form').addEventListener('submit',function(e){
          que faz /api/eu reconhecer a conta (e o Premium) neste aparelho.
          Sem sessao na resposta, limpa a anterior pra não misturar contas. */
       salvaSessao(r.data.sessao||'');
-      user=r.data.usuario;aplicaEstado();fechaSheets();
+      authSeq++;user=r.data.usuario;aplicaEstado();fechaSheets();
       $('#auth-senha').value='';
       if(isPremium())toast('Bem-vindo de volta! Teu Premium tá ativo'+(user.premium_ate?' até '+fmtData(user.premium_ate):'')+'.');
       else toast(authMode==='criar'?'Conta criada! Agora escolhe teu plano Premium.':'Entrou! Agora escolhe teu plano Premium.');
@@ -5354,6 +5390,8 @@ function abreConta(jaConferiu){
                  :'Sem assinatura ativa nesta conta.')
     :'Cancelando o cartão, a cobrança para e o Premium continua até o fim do período já pago.';
   $('#conta-planos').textContent=isPremium()?'Ver meu plano':'Quero assinar';
+  var sairBtn=$('#conta-sair');
+  sairBtn.hidden=false;sairBtn.disabled=false;sairBtn.textContent='Sair da conta';
   $('#conta-erro').hidden=true;
   abreSheet('#conta-sheet');
 }
@@ -5362,16 +5400,51 @@ $('#sheet-conta').addEventListener('click',function(){
   $('#sheet').classList.remove('on');abreConta();
 });
 $('#conta-planos').addEventListener('click',function(){fechaSheets();goto('plano')});
-$('#conta-sair').addEventListener('click',function(){
-  var btn=this;btn.disabled=true;btn.textContent='Saindo…';
+/* ---------- sair da conta (não cancela assinatura) ---------- */
+function abreConfirmacaoSair(){
+  if(!user){abreAuth('entrar');return}
+  var btn=$('#sair-confirmar');
+  btn.disabled=false;btn.textContent='Sair';
+  var ficar=$('#sair-ficar');ficar.disabled=false;
+  /* abre por cima de Minha conta sem fechar ela: "Ficar" volta pra lá.
+     Vindo do menu Mais, fecha o menu pra confirmação ficar sozinha. */
+  var mais=$('#sheet');if(mais)mais.classList.remove('on');
+  $('#sair-sheet').classList.add('on');
+  document.body.classList.add('sheet-open');
+}
+function fechaConfirmacaoSair(){
+  $('#sair-sheet').classList.remove('on');
+  if(!$('.ta-sheet.on'))document.body.classList.remove('sheet-open');
+}
+function saiDaConta(){
+  var btn=$('#sair-confirmar'),ficar=$('#sair-ficar');
+  btn.disabled=true;btn.textContent='Saindo…';ficar.disabled=true;
   /* manda a sessão no logout e depois apaga a cópia salva neste aparelho;
-     mesmo sem rede, sair tem que sair — token salvo não fica pra trás */
+     mesmo sem rede, sair tem que sair — token salvo não fica pra trás.
+     Sair NÃO cancela assinatura: cancelar é o botão separado em Minha conta. */
   var termina=function(){
-    btn.disabled=false;btn.textContent='Sair da conta';
-    limpaSessao();user=null;pendingBuy=null;pixOrder=null;aplicaEstado();fechaSheets();
-    toast('Tu saiu da conta. A amostra grátis continua aberta.');
+    btn.disabled=false;btn.textContent='Sair';ficar.disabled=false;
+    authSeq++;
+    limpaSessao();user=null;pendingBuy=null;pixOrder=null;
+    if(cardTimer){clearInterval(cardTimer);cardTimer=null}
+    var senha=$('#auth-senha');if(senha)senha.value='';
+    $('#conta-email').textContent='—';$('#conta-plano').textContent='—';
+    $('#conta-ate-linha').hidden=true;
+    /* aplicaEstado sem conta: limpa os slots Premium, volta amostra,
+       cadeados e botões de assinar, e o topo volta a mostrar Entrar */
+    aplicaEstado();fechaSheets();
+    goto('inicio',true);
+    toast('Tu saiu da conta. Sair não cancela tua assinatura — entra de novo quando quiser.');
   };
   api('/api/logout','POST',{}).then(termina,termina);
+}
+$('#conta-sair').addEventListener('click',abreConfirmacaoSair);
+$('#sheet-sair').addEventListener('click',abreConfirmacaoSair);
+$('#sair-confirmar').addEventListener('click',saiDaConta);
+$('#sair-ficar').addEventListener('click',fechaConfirmacaoSair);
+$('#sair-x').addEventListener('click',fechaConfirmacaoSair);
+document.addEventListener('click',function(e){
+  if(e.target.closest&&e.target.closest('[data-sair-conta]'))abreConfirmacaoSair();
 });
 $('#conta-cancelar').addEventListener('click',function(){
   var btn=this,erro=$('#conta-erro');
