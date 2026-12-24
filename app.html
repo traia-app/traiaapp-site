@@ -1580,7 +1580,8 @@ body.sheet-open{overflow:hidden}
 .p-hero{background:linear-gradient(135deg,var(--p-azul),var(--p-verde));color:#fff;
   border-radius:20px;padding:18px 16px;margin-top:14px}
 .p-hero .p-who{display:flex;align-items:center;gap:14px}
-.p-avatar{width:66px;height:66px;flex:none;border-radius:50%;background:var(--p-areia);
+.p-avatar-wrap{width:84px;height:84px}
+.p-avatar{width:100%;height:100%;flex:none;border-radius:50%;background:var(--p-areia);
   color:#4A3503;display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;
   font-weight:800;font-size:1.3rem;border:3px solid rgba(255,255,255,.75)}
 .p-hero h3{margin:0;font-size:1.35rem;color:#fff}
@@ -1678,6 +1679,41 @@ body.sheet-open{overflow:hidden}
 .p-cta[disabled]{opacity:.6;cursor:wait}
 .p-rank .thumb{width:46px;height:46px;flex:none;border-radius:12px;object-fit:cover;background:#DCEEEA}
 .p-bar i{transition:width .5s ease}
+/* foto de perfil: círculo com foto por cima da inicial colorida —
+   sem foto (ou foto que não carregou), a inicial aparece, nunca quebra */
+.proto [hidden]{display:none!important}
+.av-wrap{position:relative;flex:none;border-radius:50%}
+.av-wrap img{position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;border-radius:50%}
+.proto .av{width:100%;height:100%;border-radius:50%;color:#fff;
+  display:grid;place-items:center;font-weight:800}
+.p-rank .av-wrap{width:42px;height:42px}
+.p-rank .av{font-size:1rem}
+.p-quem-cidade{color:#E4F3F0;font-weight:700;font-size:.88rem;margin-top:2px}
+.p-rec-peso{color:var(--p-verde)}
+.p-perfil{background:#fff;border:1px solid var(--p-line);border-radius:20px;
+  padding:16px;margin-top:14px}
+.p-perfil h3{margin:0 0 4px}
+.p-perfil-top{display:flex;gap:16px;align-items:center;margin-top:14px}
+.p-perfil-foto{width:96px;height:96px}
+.p-perfil-foto .av{font-size:2.2rem;font-family:"Bricolage Grotesque",sans-serif}
+.p-perfil-acts{display:grid;gap:9px;flex:1;min-width:0}
+.p-foto-btn{position:relative;display:inline-flex;align-items:center;
+  justify-content:center;gap:9px;background:var(--p-azul);color:#fff;
+  border-radius:999px;padding:13px 16px;font-weight:800;font-size:.95rem;
+  min-height:50px;cursor:pointer;text-align:center}
+.p-foto-btn svg{flex:none}
+.p-foto-btn:focus-within{outline:3px solid var(--p-azul);outline-offset:2px}
+/* input cobrindo o botão inteiro: mesmo truque da foto da captura,
+   o toque cai direto nele e abre câmera/galeria no celular */
+.p-foto-btn input{position:absolute;inset:0;width:100%;height:100%;
+  min-height:0;opacity:0;cursor:pointer;border:0;padding:0;
+  background:transparent}
+.p-btn-line{background:#fff;border:1.5px solid var(--p-line);
+  color:var(--p-ink);border-radius:999px;padding:11px 16px;font:inherit;
+  font-weight:800;font-size:.9rem;min-height:46px;cursor:pointer}
+.p-btn-remover{color:#B42318;border-color:#E5A49E}
+.p-perfil .p-form{margin-top:16px}
 @media(prefers-reduced-motion:reduce){.p-bar i{transition:none}}
 </style>
 </head>
@@ -2095,7 +2131,7 @@ body.sheet-open{overflow:hidden}
       <p class="lede">Tua estante de pescador, o ranking entre assinantes e o equipamento de quem pegou o peixão — com link pro igual ou parecido nos Achadinhos. <b>Só pra Premium.</b></p>
       <div class="proto premium-only">
         <span class="p-badge">Ranking de verdade · só Premium</span>
-        <p class="p-sub">Captura registrada aqui salva na tua conta e entra na tua coleção e no ranking dos assinantes. Sem foto não entra, e teu ponto exato nunca aparece — local é só geral, se tu quiser escrever.</p>
+        <p class="p-sub">Captura registrada aqui salva na tua conta e entra na tua coleção e no ranking dos assinantes. Teu perfil — foto, apelido e cidade — aparece no ranking só pros assinantes. Sem foto não entra, e teu ponto exato nunca aparece — local é só geral, se tu quiser escrever.</p>
         <div class="p-status" id="p-status" role="status" hidden></div>
         <nav class="p-tabs" aria-label="Partes da Minha Traia e do Ranking">
           <button type="button" class="on" data-pview="traia">Minha Traia</button>
@@ -2107,8 +2143,9 @@ body.sheet-open{overflow:hidden}
         <div class="p-view on" data-pview-box="traia">
           <div class="p-hero">
             <div class="p-who">
-              <span class="p-avatar" id="p-avatar" aria-hidden="true">VC</span>
+              <span class="av-wrap p-avatar-wrap" aria-hidden="true"><span class="p-avatar" id="p-avatar">V</span><img id="p-avatar-foto" alt="" hidden></span>
               <div><h3 id="p-quem-nome">Você</h3>
+              <div class="p-quem-cidade" id="p-quem-cidade" hidden></div>
               <span class="p-nivel"><span id="p-nivel-txt">Nível Lambari</span> <span class="pts" id="p-pts">0 pts</span></span></div>
             </div>
             <div class="p-bar" role="img" aria-label="Progresso pro próximo nível" id="p-bar"><i id="p-bar-fill" style="width:0%"></i></div>
@@ -2120,6 +2157,25 @@ body.sheet-open{overflow:hidden}
             <div><b id="p-st-loc">0</b><span>Locais</span></div>
             <div><b id="p-st-peso">—</b><span>Maior peso</span></div>
             <div><b id="p-st-tam">—</b><span>Maior tamanho</span></div>
+          </div>
+          <div class="p-perfil" id="p-perfil-card">
+            <h3>Teu perfil de pescador</h3>
+            <p class="p-sub">Foto, apelido e cidade aparecem no ranking pros outros assinantes. Sem foto, aparece a inicial do teu apelido num círculo colorido. Só Premium vê — nunca fica público.</p>
+            <div class="p-perfil-top">
+              <span class="av-wrap p-perfil-foto" aria-hidden="true"><span class="av" id="p-perfil-inicial">V</span><img id="p-perfil-foto-prev" alt="" hidden></span>
+              <div class="p-perfil-acts">
+                <span class="p-foto-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg><span id="p-perfil-foto-btn-txt">Enviar foto de perfil</span><input type="file" id="p-perfil-foto" accept="image/*,.heic,.heif" aria-label="Enviar foto de perfil — câmera ou galeria do celular"></span>
+                <button type="button" class="p-btn-line p-btn-remover" id="p-perfil-remover" hidden>Remover foto</button>
+                <button type="button" class="p-btn-line" id="p-perfil-retry" hidden>Tentar enviar de novo</button>
+              </div>
+            </div>
+            <div class="p-form">
+              <label>Apelido no ranking <small>(sem @ e sem e-mail)</small><input id="p-perfil-apelido" type="text" maxlength="30" placeholder="Ex.: Zé do Rio" autocomplete="nickname"></label>
+              <label>Tua cidade <small>(só a cidade — sem endereço e sem ponto de pesca)</small><input id="p-perfil-cidade" type="text" maxlength="60" placeholder="Ex.: Uberlândia/MG" autocomplete="address-level2"></label>
+              <p class="p-erro" id="p-perfil-erro" role="alert"></p>
+              <p class="p-ok" id="p-perfil-ok" role="status" hidden></p>
+              <button type="button" class="p-cta" id="p-perfil-salvar">Salvar perfil</button>
+            </div>
           </div>
           <div class="p-seg" role="tablist" aria-label="Ambiente da coleção">
             <button type="button" class="on" data-pamb="rio">Rio e represa</button>
@@ -2133,7 +2189,7 @@ body.sheet-open{overflow:hidden}
 
         <div class="p-view" data-pview-box="ranking">
           <h3>Ranking dos assinantes</h3>
-          <p class="p-sub">Só quem é Premium entra e só quem é Premium vê. Tua posição fica destacada em azul.</p>
+          <p class="p-sub">Só quem é Premium entra e só quem é Premium vê: foto de perfil, apelido e cidade de cada pescador. Tua posição fica destacada em azul.</p>
           <div class="p-seg" role="tablist" aria-label="Ambiente do ranking">
             <button type="button" class="on" data-prank-amb="todos">Tudo</button>
             <button type="button" data-prank-amb="rio">Rio e represa</button>
@@ -2283,7 +2339,7 @@ body.sheet-open{overflow:hidden}
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha completa Piranha na prática: cardume, bagunça, empate de aço e mão longe da boca</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Isca certa pra cada peixe e cada tipo de água</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>14 peixes com ficha completa e achadinhos por peixe</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Minha Traia e Ranking dos pescadores: registra captura com foto, coleciona os 14 peixes e disputa o mês e o recorde por espécie</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Minha Traia e Ranking dos pescadores: foto de perfil, apelido e cidade, captura com foto, coleção dos 14 peixes e disputa do mês e do recorde por espécie</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Diário de pescaria: foto, peso, tamanho, isca e teus recordes</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Meus pontos privados no mapa: teus lugares secretos, só pra ti</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>42 receitas de rancho: 2 simples + 1 caprichada pra cada um dos 14 peixes, com aviso de espinha, dente e conservação</li>
@@ -2306,7 +2362,7 @@ body.sheet-open{overflow:hidden}
 
       <h3 class="sec-t">Privacidade, termos e reembolso</h3>
       <div class="faq" id="termos">
-        <details><summary>Privacidade</summary><div class="faq-b">Diário e Meus pontos são teus e privados — ponto teu não aparece pra outro pescador. Registro do Diário e dos Meus pontos fica nesta sessão do app: exporta o arquivo pra guardar e importa quando voltar. Localização e cidade servem só pra mostrar o clima e a temperatura; a cidade fica salva neste aparelho pra já abrir pronta na próxima entrada. Peixes marcados e modo de avisos são do Premium e são apagados deste aparelho quando tu sai da conta. No Ranking e na Minha Traia (só Premium), a foto da captura, teu apelido, o local geral que tu escrever e o equipamento aparecem pros outros assinantes — sem GPS, sem ponto exato e sem teu e-mail.</div></details>
+        <details><summary>Privacidade</summary><div class="faq-b">Diário e Meus pontos são teus e privados — ponto teu não aparece pra outro pescador. Registro do Diário e dos Meus pontos fica nesta sessão do app: exporta o arquivo pra guardar e importa quando voltar. Localização e cidade servem só pra mostrar o clima e a temperatura; a cidade fica salva neste aparelho pra já abrir pronta na próxima entrada. Peixes marcados e modo de avisos são do Premium e são apagados deste aparelho quando tu sai da conta. No Ranking e na Minha Traia (só Premium), a foto da captura, tua foto de perfil, teu apelido, tua cidade, o local geral que tu escrever e o equipamento aparecem pros outros assinantes — sem GPS, sem ponto exato e sem teu e-mail.</div></details>
         <details><summary>Assinatura e cancelamento</summary><div class="faq-b">Premium no cartão por R$ 14,90/mês (renova todo mês, cancela quando quiser, acesso até o fim do período já pago) ou no Pix anual por R$ 119,90 por 365 dias, sem renovação automática. Sem teste grátis e sem amostra. Reembolso integral em até 7 dias da primeira compra.</div></details>
         <details><summary>Produtos e conteúdo</summary><div class="faq-b">A compra é feita no Mercado Livre, com pagamento, frete e garantia da plataforma e do vendedor — o TraiaApp indica o achadinho, quem vende e entrega é o anúncio. Guia, trilhas e receitas são orientação de pesca, não garantia de captura.</div></details>
       </div>
@@ -2348,7 +2404,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="aprenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/></svg><span>Aprenda<small data-txt-premium="Trilha completa liberada">Trilha completa · Premium</small></span></button>
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 24/12 — preços dos Achadinhos reconferidos um por um</p>
+    <p class="versao-app">Versão 24/12 — foto de perfil no Ranking</p>
   </div>
 </div>
 
@@ -2607,8 +2663,10 @@ function taFormatoPorNome(tipo,nome){
   }
   return m?{id:m[0],rotulo:m[1],mime:'image/'+(m[0]==='jpeg'?'jpeg':m[0])}:null;
 }
-function taPreparaFoto(file,maxLado,cb){
-  cb=cb||{};
+function taPreparaFoto(file,maxLado,cb,opts){
+  cb=cb||{};opts=opts||{};
+  var ehPerfil=opts.assunto==='perfil';
+  var maxChars=opts.maxChars||950000;
   var terminou=false;
   var prazos=window.__taFotoTimeouts||{};
   var PRAZO_BITMAP=prazos.bitmap||12000,PRAZO_IMG=prazos.img||15000;
@@ -2625,14 +2683,14 @@ function taPreparaFoto(file,maxLado,cb){
     if(cb.pronta)cb.pronta(dataUrl,previewUrl,info);
   }
   if(!file){
-    falha('Nenhuma foto chegou aqui, meu pescador. Toca em Enviar foto e escolhe a foto do peixe na galeria.');
+    falha('Nenhuma foto chegou aqui, meu pescador. Toca em Enviar foto e escolhe '+(ehPerfil?'tua foto de perfil':'a foto do peixe')+' na galeria.');
     return;
   }
   var nome=file.name||'',tipo=String(file.type||'').toLowerCase();
   if(tipo&&tipo.indexOf('image/')!==0&&tipo!=='application/octet-stream'){
     falha(tipo.indexOf('video/')===0
-      ?'Isso que tu escolheu é um vídeo, não uma foto. Toca em Enviar foto e escolhe a foto do peixe na galeria.'
-      :'Isso que tu escolheu não é uma foto. Toca em Enviar foto e escolhe a foto do peixe na galeria.');
+      ?'Isso que tu escolheu é um vídeo, não uma foto. Toca em Enviar foto e escolhe '+(ehPerfil?'uma foto tua':'a foto do peixe')+' na galeria.'
+      :'Isso que tu escolheu não é uma foto. Toca em Enviar foto e escolhe '+(ehPerfil?'uma foto tua':'a foto do peixe')+' na galeria.');
     return;
   }
   if(!file.size){
@@ -2682,28 +2740,37 @@ function taPreparaFoto(file,maxLado,cb){
       return 'Essa foto está em formato '+formato.rotulo+', que este aparelho não consegue abrir no navegador. A foto tá boa, é só o formato: no iPhone, compartilha/exporta ela como JPEG (ou tira um print da foto) e escolhe a cópia aqui.';
     return 'Não consegui abrir essa foto neste aparelho'
       +(formato?' ('+formato.rotulo+', '+tam+')':' ('+tam+')')
-      +'. Tenta outra foto do peixe, ou tira uma nova na hora pela câmera.';
+      +'. Tenta outra foto'+(ehPerfil?' tua':' do peixe')+', ou tira uma nova na hora pela câmera.';
   }
   function reduz(el,largura,altura){
-    var lados=[maxLado,1024,800,640],qualidades=[0.85,0.8,0.75,0.7];
+    /* perfil: recorte quadrado do centro (avatar redondo) e teto
+       menor — 512 -> 384 -> 256 -> 192 até caber no cap do perfil */
+    var lados=opts.quadrada?[maxLado,384,256,192]:[maxLado,1024,800,640],
+      qualidades=[0.85,0.8,0.75,0.7];
+    var sx=0,sy=0,sw=largura,sh=altura;
+    if(opts.quadrada){
+      var fonte=Math.min(largura,altura);
+      sx=Math.round((largura-fonte)/2);sy=Math.round((altura-fonte)/2);
+      sw=fonte;sh=fonte;
+    }
     var maior=Math.max(largura,altura),visto={},grande=false;
     for(var i=0;i<lados.length;i++){
       var lado=lados[i];
       if(visto[lado])continue;visto[lado]=1;
       try{
-        var escala=Math.min(1,lado/maior);
+        var escala=opts.quadrada?Math.min(1,lado/sw):Math.min(1,lado/maior);
         var cv=document.createElement('canvas');
-        cv.width=Math.max(1,Math.round(largura*escala));
-        cv.height=Math.max(1,Math.round(altura*escala));
+        cv.width=Math.max(1,Math.round(sw*escala));
+        cv.height=Math.max(1,Math.round(sh*escala));
         var ctx=cv.getContext('2d');
         if(!ctx)continue;
         ctx.fillStyle='#fff';ctx.fillRect(0,0,cv.width,cv.height);
         try{ctx.imageSmoothingEnabled=true;
           ctx.imageSmoothingQuality='high'}catch(e){}
-        ctx.drawImage(el,0,0,cv.width,cv.height);
+        ctx.drawImage(el,sx,sy,sw,sh,0,0,cv.width,cv.height);
         var url=cv.toDataURL('image/jpeg',qualidades[i]);
         if(/^data:image\/jpeg;base64,.+/.test(url)){
-          if(url.length<=950000)return {url:url};
+          if(url.length<=maxChars)return {url:url};
           grande=true; /* coube no canvas, só não coube no tamanho */
         }
       }catch(e){/* memória/canvas: tenta o lado menor */}
@@ -2778,9 +2845,9 @@ function taPreparaFoto(file,maxLado,cb){
   }
   function tentaOriginal(blob,formato){
     /* canvas não deu (memória): JPEG original já pequeno serve */
-    if(formato&&formato.id==='jpeg'&&blob.size<=650000){
+    if(formato&&formato.id==='jpeg'&&blob.size<=(ehPerfil?140000:650000)){
       leDataUrl(blob).then(function(u){
-        if(/^data:image\/jpeg;base64,.+/.test(u)&&u.length<=950000)
+        if(/^data:image\/jpeg;base64,.+/.test(u)&&u.length<=maxChars)
           sucesso(u,previewUrl,{formato:'JPEG'});
         else falha(msgFalha(formato));
       }).catch(function(){falha(msgFalha(formato))});
@@ -2803,7 +2870,7 @@ function taPreparaFoto(file,maxLado,cb){
       if(fonte.fechar)fonte.fechar();
       if(r.url){sucesso(r.url,previewUrl,info);return}
       if(r.grande){
-        falha('Essa foto tem detalhe demais e não coube mesmo reduzida. Tenta outra foto do peixe, ou um print dela.');
+        falha('Essa foto tem detalhe demais e não coube mesmo reduzida. Tenta outra foto'+(ehPerfil?' tua':' do peixe')+', ou um print dela.');
         return;
       }
       tentaOriginal(blob,formato);
@@ -3302,7 +3369,7 @@ function limpaSessao(){salvaSessao('')}
    tenha sobrado, nem ao voltar o foco/recarregar). Só entrar manualmente
    de novo limpa a marca. */
 var SAIU_KEY='traiaapp_saiu_da_conta';
-var VERSAO_APP='20261224-vistoria-100';
+var VERSAO_APP='20261224-foto-perfil';
 function saiuDaConta(){
   if(window.__taSaiu)return true;
   try{
@@ -7444,9 +7511,60 @@ if(saiuDaConta()){
     if(!partes.length)return 'VC';
     return (partes[0][0]+(partes[1]?partes[1][0]:'')).toUpperCase();
   }
+  /* sem foto de perfil: inicial do apelido em círculo colorido
+     (a cor é sempre a mesma pra cada pescador) */
+  function inicial(nome){
+    var t=String(nome||'').trim();
+    return t?t[0].toUpperCase():'V';
+  }
+  var CORES_AVATAR=['#0E6E8C','#1E7A4F','#F2762E','#7C4DBD',
+    '#B42318','#0F766E','#B54708','#175CD3'];
+  function corAvatar(chave){
+    var t=String(chave==null?'':chave),h=0;
+    for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
+    return CORES_AVATAR[h%CORES_AVATAR.length];
+  }
+  /* avatar do ranking: foto redonda por cima da inicial colorida;
+     a foto só entra depois de carregar — nunca ícone quebrado */
+  function avatarHtml(l){
+    var img=(l.tem_foto&&l.pescador_id)
+      ?'<img data-perfil-foto-id="'+l.pescador_id+'" data-foto-v="'
+        +esc(l.foto_atualizada_em||'')+'" alt="" hidden>':'';
+    return '<span class="av-wrap" aria-hidden="true"><span class="av" style="background:'
+      +corAvatar(l.pescador_id||l.apelido)+'">'+esc(inicial(l.apelido))
+      +'</span>'+img+'</span>';
+  }
+  /* foto de perfil: busca com a sessão (Bearer), só Premium; lista
+     nenhuma carrega foto embutida, só o avatar que aparece na tela */
+  function carregaFotosPerfil(raiz){
+    if(!window.__taApiFoto||!raiz)return;
+    Array.prototype.forEach.call(
+      raiz.querySelectorAll('img[data-perfil-foto-id]'),function(img){
+      var id=img.getAttribute('data-perfil-foto-id');
+      var v=img.getAttribute('data-foto-v')||'';
+      var chave=id+'@'+v;
+      function mostra(url){
+        img.onload=function(){img.hidden=false};
+        img.onerror=function(){img.hidden=true;img.removeAttribute('src')};
+        if(img.getAttribute('src')!==url)img.src=url;
+        else if(img.complete&&img.naturalWidth)img.hidden=false;
+      }
+      if(perfilFotosCache[chave]){mostra(perfilFotosCache[chave]);return}
+      window.__taApiFoto('/api/premium/perfil/'+id+'/foto'
+        +(v?'?v='+encodeURIComponent(v):'')).then(function(blob){
+        var url=URL.createObjectURL(blob);perfilFotosCache[chave]=url;
+        Array.prototype.forEach.call(
+          root.querySelectorAll('img[data-perfil-foto-id="'+id+'"]'),
+          function(i){if((i.getAttribute('data-foto-v')||'')===v)mostra(url)});
+      }).catch(function(){/* sem foto, fica a inicial colorida */});
+    });
+  }
 
   var premium=false,contaAtual='',carregando=false,ultimaCarga=0;
   var minhas=null,mensal=null,recorde=null;
+  var perfil=null,perfilSujo=false,perfilEnviando=false;
+  var perfilFotoPendente='',perfilPreviewUrl='',perfilFotoToken=0;
+  var perfilFotosCache={}; /* pescador_id@versao -> objectURL (só nesta sessão) */
   var ambTraia='rio',ambRank='todos',tipoRank='mensal';
   var fotosCache={}; /* id da captura -> objectURL da foto (só nesta sessão) */
 
@@ -7478,11 +7596,61 @@ if(saiuDaConta()){
     });
   }
 
+  function apelidoAtual(){
+    return (perfil&&perfil.apelido)||(minhas&&minhas.apelido)||'';
+  }
+  /* hero + card do perfil: foto grande redonda ou inicial colorida,
+     apelido e cidade editáveis (sem apagar o que a pessoa tá digitando) */
+  function renderPerfil(){
+    var apelido=apelidoAtual();
+    var cidade=(perfil&&perfil.cidade)||'';
+    $('p-quem-nome').textContent=apelido||'Você';
+    $('p-avatar').textContent=inicial(apelido);
+    var cidadeEl=$('p-quem-cidade');
+    cidadeEl.textContent=cidade;
+    cidadeEl.hidden=!cidade;
+    var temFoto=Boolean(perfil&&perfil.tem_foto&&perfil.pescador_id);
+    var heroFoto=$('p-avatar-foto');
+    if(temFoto){
+      heroFoto.setAttribute('data-perfil-foto-id',perfil.pescador_id);
+      heroFoto.setAttribute('data-foto-v',perfil.foto_atualizada_em||'');
+    }else{
+      heroFoto.removeAttribute('data-perfil-foto-id');
+      heroFoto.hidden=true;heroFoto.removeAttribute('src');
+    }
+    var inicialEl=$('p-perfil-inicial');
+    inicialEl.textContent=inicial(apelido);
+    inicialEl.style.background=corAvatar(
+      (perfil&&perfil.pescador_id)||apelido);
+    var prev=$('p-perfil-foto-prev');
+    if(perfilPreviewUrl){
+      /* preview imediato da foto escolhida, antes de enviar */
+      prev.removeAttribute('data-perfil-foto-id');
+      prev.onload=function(){prev.hidden=false};
+      prev.onerror=function(){prev.hidden=true};
+      if(prev.getAttribute('src')!==perfilPreviewUrl)
+        prev.src=perfilPreviewUrl;
+      else if(prev.complete&&prev.naturalWidth)prev.hidden=false;
+    }else if(temFoto){
+      prev.setAttribute('data-perfil-foto-id',perfil.pescador_id);
+      prev.setAttribute('data-foto-v',perfil.foto_atualizada_em||'');
+    }else{
+      prev.removeAttribute('data-perfil-foto-id');
+      prev.hidden=true;prev.removeAttribute('src');
+    }
+    $('p-perfil-foto-btn-txt').textContent=
+      (temFoto||perfilPreviewUrl)?'Trocar foto de perfil':'Enviar foto de perfil';
+    $('p-perfil-remover').hidden=!(temFoto||perfilPreviewUrl)||perfilEnviando;
+    if(!perfilSujo){
+      $('p-perfil-apelido').value=apelido;
+      $('p-perfil-cidade').value=cidade;
+    }
+    carregaFotosPerfil(root.querySelector('[data-pview-box="traia"]'));
+  }
+
   function renderTraia(){
     var stats=(minhas&&minhas.stats)||{};
-    var apelido=(minhas&&minhas.apelido)||'';
-    $('p-quem-nome').textContent=apelido||'Você';
-    $('p-avatar').textContent=iniciais(apelido);
+    renderPerfil();
     $('p-nivel-txt').textContent='Nível '+(stats.nivel||'Lambari');
     $('p-pts').textContent=(stats.pontos_total||0)+' pts';
     $('p-bar-fill').style.width=(stats.progresso_pct||0)+'%';
@@ -7551,9 +7719,10 @@ if(saiuDaConta()){
   function linhaMensal(l){
     return '<li class="'+(l.posicao===1?'top1':'')+(l.voce?' voce':'')+'">'
       +'<span class="pos">'+l.posicao+'º</span>'
-      +'<span class="av" aria-hidden="true">'+esc(iniciais(l.apelido))+'</span>'
+      +avatarHtml(l)
       +'<span class="quem"><b>'+esc(l.apelido)+(l.voce?' (você)':'')+'</b>'
-      +'<span>'+l.capturas+(l.capturas===1?' captura':' capturas')
+      +'<span>'+(l.cidade?esc(l.cidade)+' · ':'')
+      +l.capturas+(l.capturas===1?' captura':' capturas')
       +(l.maior_peso_kg!=null?' · maior '+fmtKg(l.maior_peso_kg):'')+'</span></span>'
       +'<span class="pontos">'+l.pontos+' pts</span></li>';
   }
@@ -7565,16 +7734,20 @@ if(saiuDaConta()){
       html+=linhaMensal(mensal.minha_posicao);
     $('p-rank-lista').innerHTML=html;
     $('p-rank-vazio').hidden=lista.length>0;
+    carregaFotosPerfil($('p-rank-lista'));
   }
   function linhaRecorde(l){
     var c=l.captura;
     return '<li class="'+(l.posicao===1?'top1':'')+(l.voce?' voce':'')+'">'
       +'<span class="pos">'+l.posicao+'º</span>'
-      +'<img class="thumb" data-foto-id="'+c.id+'" alt="Foto da captura de '+esc(l.apelido)+'">'
+      +avatarHtml(l)
       +'<span class="quem"><b>'+esc(l.apelido)+(l.voce?' (você)':'')+'</b>'
-      +'<span>'+esc(c.especie_nome)+' · '+(c.ambiente==='rio'?'rio e represa':'pesqueiro')
+      +'<span><strong class="p-rec-peso">'
+      +(c.peso_kg!=null?fmtKg(c.peso_kg):fmtCm(c.tamanho_cm))+'</strong>'
+      +(l.cidade?' · '+esc(l.cidade):'')
+      +' · '+esc(c.especie_nome)+' · '+(c.ambiente==='rio'?'rio e represa':'pesqueiro')
       +(c.local_geral?' · '+esc(c.local_geral):'')+' · '+fmtData(c.criado_em)+'</span></span>'
-      +'<span class="pontos">'+(c.peso_kg!=null?fmtKg(c.peso_kg):fmtCm(c.tamanho_cm))+'</span></li>';
+      +'<img class="thumb" data-foto-id="'+c.id+'" alt="Foto da captura de '+esc(l.apelido)+'"></li>';
   }
   function renderRecorde(){
     var lista=(recorde&&recorde.recorde)||[];
@@ -7584,6 +7757,7 @@ if(saiuDaConta()){
     $('p-rec-lista').innerHTML=html;
     $('p-rec-vazio').hidden=lista.length>0;
     carregaFotos($('p-rec-lista'));
+    carregaFotosPerfil($('p-rec-lista'));
   }
 
   function carregaTudo(forcar){
@@ -7608,9 +7782,11 @@ if(saiuDaConta()){
         return;
       }
       minhas=rs[0].data;mensal=rs[1].data;recorde=rs[2].data;
+      if(minhas.perfil)perfil=minhas.perfil;
       ultimaCarga=Date.now();
       mostraStatus('');
-      if(minhas.apelido&&!$('p-apelido').value)$('p-apelido').value=minhas.apelido;
+      if(apelidoAtual()&&!$('p-apelido').value)
+        $('p-apelido').value=apelidoAtual();
       renderTraia();renderMensal();renderRecorde();
     }).catch(function(){
       carregando=false;
@@ -7623,6 +7799,19 @@ if(saiuDaConta()){
 
   function limpaTudo(){
     minhas=null;mensal=null;recorde=null;ultimaCarga=0;
+    perfil=null;perfilSujo=false;perfilFotoPendente='';
+    perfilFotoToken++;
+    if(perfilPreviewUrl){
+      try{URL.revokeObjectURL(perfilPreviewUrl)}catch(e){}
+      perfilPreviewUrl='';
+    }
+    $('p-perfil-apelido').value='';$('p-perfil-cidade').value='';
+    $('p-perfil-erro').classList.remove('on');
+    $('p-perfil-ok').hidden=true;$('p-perfil-retry').hidden=true;
+    Object.keys(perfilFotosCache).forEach(function(chave){
+      try{URL.revokeObjectURL(perfilFotosCache[chave])}catch(e){}
+      delete perfilFotosCache[chave];
+    });
     Object.keys(fotosCache).forEach(function(id){
       try{URL.revokeObjectURL(fotosCache[id])}catch(e){}
       delete fotosCache[id];
@@ -7887,6 +8076,191 @@ if(saiuDaConta()){
     }).catch(function(){
       envioFalhou('Sem conexão com o servidor. Tua foto e os campos continuam aqui — confere a internet e toca em Tentar de novo, sem duplicar.');
     });
+  });
+
+  /* ---------- perfil do pescador: foto + apelido + cidade ----------
+     Mesmo fluxo robusto da foto da captura: input cobrindo o botão,
+     limpa no clique (nunca no change), preview imediato, barra de
+     carregamento no preparo e no envio, trocar/remover. Foto vai
+     quadrada e reduzida (512px) e só aparece pra assinante logado. */
+  var perfilFotoInput=$('p-perfil-foto');
+  function perfilErro(msg){
+    var e=$('p-perfil-erro');
+    if(msg){e.textContent=msg;e.classList.add('on')}
+    else{e.textContent='';e.classList.remove('on')}
+  }
+  function perfilOk(msg){
+    var o=$('p-perfil-ok');
+    if(msg){o.textContent=msg;o.hidden=false}
+    else o.hidden=true;
+  }
+  function perfilTrava(travado){
+    perfilEnviando=travado;
+    perfilFotoInput.disabled=travado;
+    $('p-perfil-salvar').disabled=travado;
+    $('p-perfil-remover').disabled=travado;
+    $('p-perfil-retry').disabled=travado;
+    renderPerfil();
+  }
+  function limpaPreviewPerfil(){
+    if(perfilPreviewUrl){
+      try{URL.revokeObjectURL(perfilPreviewUrl)}catch(e){}
+      perfilPreviewUrl='';
+    }
+  }
+  function invalidaFotoPerfilCache(){
+    if(!perfil||!perfil.pescador_id)return;
+    Object.keys(perfilFotosCache).forEach(function(chave){
+      if(chave.indexOf(perfil.pescador_id+'@')===0){
+        try{URL.revokeObjectURL(perfilFotosCache[chave])}catch(e){}
+        delete perfilFotosCache[chave];
+      }
+    });
+  }
+  function perfilSalvou(resp,msg){
+    if(resp&&resp.perfil)perfil=resp.perfil;
+    invalidaFotoPerfilCache();
+    perfilOk(msg);
+    renderPerfil();
+    ultimaCarga=0;carregaTudo(true); /* ranking já mostra o perfil novo */
+  }
+  function enviaFotoPerfil(){
+    if(!perfilFotoPendente||perfilEnviando)return;
+    if(!premium){perfilErro('Foto de perfil é do Premium — entra na tua conta assinante.');return}
+    perfilErro('');perfilOk('');
+    $('p-perfil-retry').hidden=true;
+    perfilTrava(true);
+    taBarraProgresso(6,'Enviando tua foto de perfil…');
+    var envio=window.__taApiUpload
+      ?window.__taApiUpload('/api/premium/perfil',
+          {foto_base64:perfilFotoPendente},function(pct){
+            taBarraProgresso(6+Math.round(pct*0.88),
+              pct>=100?'Confirmando no servidor…':'Enviando tua foto de perfil…');
+          },60000)
+      :window.__taApi('/api/premium/perfil','POST',
+          {foto_base64:perfilFotoPendente},60000);
+    envio.then(function(r){
+      perfilTrava(false);
+      if(r.status!==200){
+        perfilErro(erroDoServidor(r.data,'Não consegui salvar tua foto de perfil agora.')
+          +' A foto continua aqui — toca em Tentar enviar de novo.');
+        $('p-perfil-retry').hidden=false;
+        taBarraProgresso(100,'Não deu pra enviar a foto de perfil','erro');
+        renderPerfil();
+        return;
+      }
+      perfilFotoPendente='';
+      limpaPreviewPerfil();
+      taBarraProgresso(100,'✓ Foto de perfil salva!','pronta');
+      perfilSalvou(r.data,
+        'Foto de perfil salva, meu pescador! Já aparece no ranking pros outros assinantes.');
+      if(window.toast)toast('Foto de perfil salva — já tá no ranking.');
+    }).catch(function(){
+      perfilTrava(false);
+      perfilErro('Sem conexão com o servidor. A foto continua aqui — confere a internet e toca em Tentar enviar de novo.');
+      $('p-perfil-retry').hidden=false;
+      taBarraProgresso(100,'Não deu pra enviar a foto de perfil','erro');
+      renderPerfil();
+    });
+  }
+  perfilFotoInput.addEventListener('click',function(){this.value=''});
+  perfilFotoInput.addEventListener('change',function(){
+    var f=perfilFotoInput.files&&perfilFotoInput.files[0];
+    if(!f)return; /* cancelou na galeria: foto atual continua */
+    if(!premium){perfilErro('Foto de perfil é do Premium — entra na tua conta assinante.');return}
+    var token=++perfilFotoToken;
+    perfilErro('');perfilOk('');
+    $('p-perfil-retry').hidden=true;
+    perfilFotoPendente='';
+    taBarraProgresso(4,'Preparando tua foto de perfil…');
+    taPreparaFoto(f,512,{
+      preview:function(url){
+        if(token!==perfilFotoToken)return;
+        limpaPreviewPerfil();perfilPreviewUrl=url;
+        renderPerfil(); /* preview imediato no círculo grande */
+      },
+      progresso:function(pct,rotulo){
+        if(token!==perfilFotoToken)return;
+        taBarraProgresso(Math.min(pct,94),
+          rotulo.replace('a foto','tua foto de perfil'));
+      },
+      pronta:function(dataUrl){
+        if(token!==perfilFotoToken)return;
+        perfilFotoPendente=dataUrl;
+        perfilFotoInput.value=''; /* bytes já estão na memória */
+        enviaFotoPerfil();
+      },
+      erro:function(msg){
+        if(token!==perfilFotoToken)return;
+        limpaPreviewPerfil();
+        perfilFotoInput.value='';
+        perfilErro(msg);
+        taBarraProgresso(100,'Não deu pra preparar a foto de perfil','erro');
+        if(window.toast)toast(msg);
+        renderPerfil();
+      }
+    },{quadrada:true,maxChars:200000,assunto:'perfil'});
+  });
+  $('p-perfil-retry').addEventListener('click',enviaFotoPerfil);
+  $('p-perfil-remover').addEventListener('click',function(){
+    if(perfilEnviando)return;
+    if(!premium){perfilErro('Foto de perfil é do Premium — entra na tua conta assinante.');return}
+    perfilErro('');perfilOk('');
+    perfilFotoToken++;perfilFotoPendente='';
+    $('p-perfil-retry').hidden=true;
+    perfilTrava(true);
+    window.__taApi('/api/premium/perfil','POST',{remover_foto:true},30000)
+      .then(function(r){
+        perfilTrava(false);
+        if(r.status!==200){
+          perfilErro(erroDoServidor(r.data,'Não consegui remover tua foto agora. Tenta de novo.'));
+          renderPerfil();return;
+        }
+        limpaPreviewPerfil();
+        perfilSalvou(r.data,
+          'Foto removida — no ranking aparece a inicial do teu apelido.');
+      }).catch(function(){
+        perfilTrava(false);
+        perfilErro('Sem conexão com o servidor. Confere a internet e tenta remover de novo.');
+        renderPerfil();
+      });
+  });
+  ['p-perfil-apelido','p-perfil-cidade'].forEach(function(id){
+    $(id).addEventListener('input',function(){
+      perfilSujo=true;perfilOk('');
+    });
+  });
+  $('p-perfil-salvar').addEventListener('click',function(){
+    if(perfilEnviando)return;
+    if(!premium){perfilErro('Perfil é do Premium — entra na tua conta assinante.');return}
+    var apelido=$('p-perfil-apelido').value.trim();
+    var cidade=$('p-perfil-cidade').value.trim();
+    if(/@|https?:|www\./i.test(apelido)){
+      perfilErro('Apelido sem @, sem e-mail e sem link.');return}
+    if(/@|https?:|www\./i.test(cidade)){
+      perfilErro('Cidade sem @, sem e-mail e sem link.');return}
+    perfilErro('');perfilOk('');
+    perfilTrava(true);
+    $('p-perfil-salvar').textContent='Salvando teu perfil…';
+    window.__taApi('/api/premium/perfil','POST',
+      {apelido:apelido||null,cidade:cidade||null},30000)
+      .then(function(r){
+        perfilTrava(false);
+        $('p-perfil-salvar').textContent='Salvar perfil';
+        if(r.status!==200){
+          perfilErro(erroDoServidor(r.data,'Não consegui salvar teu perfil agora. Tenta de novo.'));
+          return;
+        }
+        perfilSujo=false;
+        if(apelido)$('p-apelido').value=apelido;
+        perfilSalvou(r.data,
+          'Perfil salvo! Apelido e cidade já aparecem no ranking pros assinantes.');
+        if(window.toast)toast('Perfil salvo — já tá no ranking.');
+      }).catch(function(){
+        perfilTrava(false);
+        $('p-perfil-salvar').textContent='Salvar perfil';
+        perfilErro('Sem conexão com o servidor. Confere a internet e toca em Salvar perfil de novo.');
+      });
   });
 
   renderTraia();renderMensal();renderRecorde();
