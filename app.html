@@ -1511,7 +1511,7 @@ body.sheet-open{overflow:hidden}
 .buy-again{display:grid;gap:10px;margin-top:16px}
 .plan.pro .buy-again .btn-line{background:#fff;color:#075e54;border-color:#fff}
 
-/* ===== protótipo Minha Traia + Ranking (só Premium) — paleta clara nova,
+/* ===== Minha Traia + Ranking de verdade (só Premium) — paleta clara nova,
    aplicada só nestas telas, sem repintar o app inteiro ===== */
 .proto{--p-bg:#F2F8F7;--p-azul:#0E6E8C;--p-verde:#1E7A4F;--p-areia:#F4C95D;
   --p-laranja:#F2762E;--p-ink:#12303A;--p-mut:#5B7680;--p-line:#D7E7E4;
@@ -1617,6 +1617,18 @@ body.sheet-open{overflow:hidden}
 .p-cap img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none}
 .p-cap b{display:block}
 .p-cap span{color:var(--p-mut);font-weight:600;font-size:.85rem}
+.p-status{margin-top:12px;background:#fff;border:1px solid var(--p-line);
+  border-radius:14px;padding:12px 14px;font-weight:700;font-size:.9rem;line-height:1.5}
+.p-status button{margin-top:8px;background:var(--p-azul);color:#fff;border:0;
+  border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px}
+.p-vazio{background:#fff;border:1px dashed var(--p-azul);border-radius:16px;
+  padding:16px 14px;font-weight:600;line-height:1.55;margin-top:14px}
+.p-ok{background:#E2F2E6;color:#14532D;font-weight:700;font-size:.92rem;
+  border-radius:13px;padding:12px 14px;line-height:1.5}
+.p-cta[disabled]{opacity:.6;cursor:wait}
+.p-rank .thumb{width:46px;height:46px;flex:none;border-radius:12px;object-fit:cover;background:#DCEEEA}
+.p-bar i{transition:width .5s ease}
+@media(prefers-reduced-motion:reduce){.p-bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -1753,7 +1765,7 @@ body.sheet-open{overflow:hidden}
         <button class="entry-row" type="button" data-goto="receitas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16M5 11a7 7 0 0 1 14 0M12 4v2M3 15h18M6 19h12"/></svg><span>Receitas de rancho<small data-txt-premium="42 receitas liberadas, com foto real">42 receitas · Premium, com foto real do prato</small></span><span class="seta" aria-hidden="true">→</span></button>
         <button class="entry-row" type="button" data-goto="iscas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8a5 5 0 0 0 10 0v-1"/><path d="M22 10l-2.5-2M22 10l-3 .5"/><circle cx="12" cy="3" r="1.4"/></svg><span>Isca certa<small data-txt-premium="Escolhe o peixe e vê por onde começar">A isca de cada peixe · Premium</small></span><span class="seta" aria-hidden="true">→</span></button>
         <button class="entry-row" type="button" data-goto="diario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/><circle cx="12" cy="9" r="2"/></svg><span>Diário de pescaria<small data-txt-premium="Foto, capturas e teus recordes">Foto, capturas e recordes · Premium</small></span><span class="seta" aria-hidden="true">→</span></button>
-        <button class="entry-row" type="button" data-goto="minhatraia"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.6 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.6 3.5-4 3.5"/></svg><span>Minha Traia e Ranking<small data-txt-premium="Estante, ranking e equipamento · protótipo">Estante, ranking e equipamento · Premium</small></span><span class="seta" aria-hidden="true">→</span></button>
+        <button class="entry-row" type="button" data-goto="minhatraia"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.6 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.6 3.5-4 3.5"/></svg><span>Minha Traia e Ranking<small data-txt-premium="Estante, ranking e equipamento liberados">Estante, ranking e equipamento · Premium</small></span><span class="seta" aria-hidden="true">→</span></button>
         <button class="entry-row" type="button" data-goto="meuspontos"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Meus pontos<small data-txt-premium="Mapa privado, só teu">Marca os lugares que só tu conhece · Premium</small></span><span class="seta" aria-hidden="true">→</span></button>
         <button class="entry-row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Nunca pescou? Começa aqui<small data-txt-premium="Do bambu à carretilha, sem gastar errado">Do bambu à carretilha · Premium</small></span><span class="seta" aria-hidden="true">→</span></button>
       </div>
@@ -2027,14 +2039,15 @@ body.sheet-open{overflow:hidden}
     </section>
 
 
-    <!-- MINHA TRAIA + RANKING (protótipo, só Premium) -->
+    <!-- MINHA TRAIA + RANKING (de verdade, só Premium) -->
     <section class="screen" id="scr-minhatraia">
       <h2>Minha Traia e Ranking</h2>
       <p class="lede">Tua estante de pescador, o ranking entre assinantes e o equipamento de quem pegou o peixão — com link pro igual ou parecido nos Achadinhos. <b>Só pra Premium.</b></p>
       <div class="proto premium-only">
-        <span class="p-badge">Protótipo · dados de exemplo</span>
-        <p class="p-sub">Nomes, pontos e capturas abaixo são só pra mostrar a cara e o fluxo. Nenhum pescador de verdade aqui ainda.</p>
-        <nav class="p-tabs" aria-label="Partes do protótipo">
+        <span class="p-badge">Ranking de verdade · só Premium</span>
+        <p class="p-sub">Captura registrada aqui salva na tua conta e entra na tua coleção e no ranking dos assinantes. Sem foto não entra, e teu ponto exato nunca aparece — local é só geral, se tu quiser escrever.</p>
+        <div class="p-status" id="p-status" role="status" hidden></div>
+        <nav class="p-tabs" aria-label="Partes da Minha Traia e do Ranking">
           <button type="button" class="on" data-pview="traia">Minha Traia</button>
           <button type="button" data-pview="ranking">Ranking</button>
           <button type="button" data-pview="registrar">Registrar</button>
@@ -2044,47 +2057,55 @@ body.sheet-open{overflow:hidden}
         <div class="p-view on" data-pview-box="traia">
           <div class="p-hero">
             <div class="p-who">
-              <span class="p-avatar" aria-hidden="true">VC</span>
-              <div><h3>Você (exemplo)</h3>
-              <span class="p-nivel">Nível Traíra <span class="pts">860 pts</span></span></div>
+              <span class="p-avatar" id="p-avatar" aria-hidden="true">VC</span>
+              <div><h3 id="p-quem-nome">Você</h3>
+              <span class="p-nivel"><span id="p-nivel-txt">Nível Lambari</span> <span class="pts" id="p-pts">0 pts</span></span></div>
             </div>
-            <div class="p-bar" role="img" aria-label="Progresso de exemplo: 62% até o nível Tucunaré"><i></i></div>
-            <p class="p-bar-txt">Faltam 240 pts pro nível Tucunaré (exemplo) · escada: Lambari → Piau → Traíra → Tucunaré → Dourado → Pintado</p>
+            <div class="p-bar" role="img" aria-label="Progresso pro próximo nível" id="p-bar"><i id="p-bar-fill" style="width:0%"></i></div>
+            <p class="p-bar-txt" id="p-bar-txt">Registra tua primeira captura com foto pra começar a pontuar · escada: Lambari → Piau → Traíra → Tucunaré → Dourado → Pintado</p>
           </div>
-          <div class="p-stats" aria-label="Teus números de exemplo">
-            <div><b id="p-st-cap">23</b><span>Capturas</span></div>
-            <div><b>7</b><span>Espécies</span></div>
-            <div><b>4</b><span>Locais</span></div>
-            <div><b>18,5 kg</b><span>Maior peso</span></div>
-            <div><b>72 cm</b><span>Maior tamanho</span></div>
+          <div class="p-stats" aria-label="Teus números">
+            <div><b id="p-st-cap">0</b><span>Capturas</span></div>
+            <div><b id="p-st-esp">0</b><span>Espécies</span></div>
+            <div><b id="p-st-loc">0</b><span>Locais</span></div>
+            <div><b id="p-st-peso">—</b><span>Maior peso</span></div>
+            <div><b id="p-st-tam">—</b><span>Maior tamanho</span></div>
           </div>
-          <div class="p-seg" role="tablist" aria-label="Ambiente">
+          <div class="p-seg" role="tablist" aria-label="Ambiente da coleção">
             <button type="button" class="on" data-pamb="rio">Rio e represa</button>
-            <button type="button" data-pamb="pesq">Pesqueiro</button>
+            <button type="button" data-pamb="pesqueiro">Pesqueiro</button>
           </div>
-          <h3>Espécies capturadas <span style="color:var(--p-mut);font-size:.85rem" id="p-grid-txt">· 5 de 14 no rio e represa (exemplo)</span></h3>
-          <div class="p-grid" id="p-grid-rio"><div class="p-sp"><img data-src="assets/tucunare.jpg" alt="Tucunaré" loading="lazy"><b>Tucunaré</b><span>maior: 2,4 kg (exemplo)</span></div><div class="p-sp"><img data-src="assets/traira.jpg" alt="Traíra" loading="lazy"><b>Traíra</b><span>maior: 1,8 kg (exemplo)</span></div><div class="p-sp"><img data-src="assets/tilapia.jpg" alt="Tilápia" loading="lazy"><b>Tilápia</b><span>maior: 0,9 kg (exemplo)</span></div><div class="p-sp"><img data-src="assets/lambari.jpg" alt="Lambari" loading="lazy"><b>Lambari</b><span>maior: 0,1 kg (exemplo)</span></div><div class="p-sp"><img data-src="assets/piau.jpg" alt="Piau / piapara" loading="lazy"><b>Piau / piapara</b><span>maior: 1,2 kg (exemplo)</span></div><div class="p-sp falta"><img data-src="assets/pacu.jpg" alt="Pacu — ainda não capturado" loading="lazy"><b>Pacu</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/tambaqui.jpg" alt="Tambaqui — ainda não capturado" loading="lazy"><b>Tambaqui</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/pintado.jpg" alt="Pintado — ainda não capturado" loading="lazy"><b>Pintado</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/dourado.jpg" alt="Dourado — ainda não capturado" loading="lazy"><b>Dourado</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/curimba.jpg" alt="Curimba — ainda não capturado" loading="lazy"><b>Curimba</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/jundia.jpg" alt="Jundiá — ainda não capturado" loading="lazy"><b>Jundiá</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/mandi.jpg" alt="Mandi — ainda não capturado" loading="lazy"><b>Mandi</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/matrinxa.jpg" alt="Matrinxã — ainda não capturado" loading="lazy"><b>Matrinxã</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/piranha.jpg" alt="Piranha — ainda não capturado" loading="lazy"><b>Piranha</b><span>ainda não pegou</span></div></div>
-          <div class="p-grid" id="p-grid-pesq" hidden><div class="p-sp falta"><img data-src="assets/tucunare.jpg" alt="Tucunaré — ainda não capturado" loading="lazy"><b>Tucunaré</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/traira.jpg" alt="Traíra — ainda não capturado" loading="lazy"><b>Traíra</b><span>ainda não pegou</span></div><div class="p-sp"><img data-src="assets/tilapia.jpg" alt="Tilápia" loading="lazy"><b>Tilápia</b><span>maior: 2,1 kg (exemplo)</span></div><div class="p-sp falta"><img data-src="assets/lambari.jpg" alt="Lambari — ainda não capturado" loading="lazy"><b>Lambari</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/piau.jpg" alt="Piau / piapara — ainda não capturado" loading="lazy"><b>Piau / piapara</b><span>ainda não pegou</span></div><div class="p-sp"><img data-src="assets/pacu.jpg" alt="Pacu" loading="lazy"><b>Pacu</b><span>maior: 6,2 kg (exemplo)</span></div><div class="p-sp"><img data-src="assets/tambaqui.jpg" alt="Tambaqui" loading="lazy"><b>Tambaqui</b><span>maior: 18,5 kg (exemplo)</span></div><div class="p-sp falta"><img data-src="assets/pintado.jpg" alt="Pintado — ainda não capturado" loading="lazy"><b>Pintado</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/dourado.jpg" alt="Dourado — ainda não capturado" loading="lazy"><b>Dourado</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/curimba.jpg" alt="Curimba — ainda não capturado" loading="lazy"><b>Curimba</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/jundia.jpg" alt="Jundiá — ainda não capturado" loading="lazy"><b>Jundiá</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/mandi.jpg" alt="Mandi — ainda não capturado" loading="lazy"><b>Mandi</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/matrinxa.jpg" alt="Matrinxã — ainda não capturado" loading="lazy"><b>Matrinxã</b><span>ainda não pegou</span></div><div class="p-sp falta"><img data-src="assets/piranha.jpg" alt="Piranha — ainda não capturado" loading="lazy"><b>Piranha</b><span>ainda não pegou</span></div></div>
+          <h3>Espécies capturadas <span style="color:var(--p-mut);font-size:.85rem" id="p-grid-txt">· 0 de 14</span></h3>
+          <div class="p-grid" id="p-grid"></div>
           <p class="p-note">As apagadas são as que tu ainda não pegou — a coleção é dos 14 peixes do guia. Captura registrada com foto acende a espécie aqui.</p>
           <div id="p-recentes"></div>
         </div>
 
         <div class="p-view" data-pview-box="ranking">
           <h3>Ranking dos assinantes</h3>
-          <p class="p-sub">Só quem é Premium entra e só quem é Premium vê. Posição tua destacada em azul.</p>
+          <p class="p-sub">Só quem é Premium entra e só quem é Premium vê. Tua posição fica destacada em azul.</p>
+          <div class="p-seg" role="tablist" aria-label="Ambiente do ranking">
+            <button type="button" class="on" data-prank-amb="todos">Tudo</button>
+            <button type="button" data-prank-amb="rio">Rio e represa</button>
+            <button type="button" data-prank-amb="pesqueiro">Pesqueiro</button>
+          </div>
           <div class="p-seg" role="tablist" aria-label="Tipo de ranking">
             <button type="button" class="on" data-prank="mensal">Do mês</button>
             <button type="button" data-prank="recorde">Recorde por espécie</button>
           </div>
           <div id="p-rank-mensal">
-            <ol class="p-rank"><li class="top1"><span class="pos">1º</span><span class="av" aria-hidden="true">A</span><span class="quem"><b>Pescador de exemplo A</b><span>Nível Pintado · rio e represa</span></span><span class="pontos">1.240 pts</span></li><li class=""><span class="pos">2º</span><span class="av" aria-hidden="true">B</span><span class="quem"><b>Pescadora de exemplo B</b><span>Nível Dourado · rio e represa</span></span><span class="pontos">1.105 pts</span></li><li class=""><span class="pos">3º</span><span class="av" aria-hidden="true">C</span><span class="quem"><b>Pescador de exemplo C</b><span>Nível Tucunaré · pesqueiro</span></span><span class="pontos">980 pts</span></li><li class="voce"><span class="pos">4º</span><span class="av" aria-hidden="true">VC</span><span class="quem"><b>Você (exemplo)</b><span>Nível Traíra · rio e represa</span></span><span class="pontos">860 pts</span></li><li class=""><span class="pos">5º</span><span class="av" aria-hidden="true">D</span><span class="quem"><b>Pescador de exemplo D</b><span>Nível Traíra · rio e represa</span></span><span class="pontos">795 pts</span></li><li class=""><span class="pos">6º</span><span class="av" aria-hidden="true">E</span><span class="quem"><b>Pescadora de exemplo E</b><span>Nível Piau · pesqueiro</span></span><span class="pontos">640 pts</span></li></ol>
-            <p class="p-note">Ranking do mês zera todo mês. Ponto vem de captura aprovada com foto: espécie nova dá bônus, e peso/tamanho contam dentro da espécie e do ambiente — piau não compete com tambaqui.</p>
+            <ol class="p-rank" id="p-rank-lista"></ol>
+            <p class="p-vazio" id="p-rank-vazio" hidden>Ainda ninguém registrou captura esse mês — seja o primeiro, meu pescador. Toca em <b>Registrar</b> aqui em cima e manda a foto do peixão.</p>
+            <p class="p-note"><b>Como pontua:</b> 10 pts por captura com foto, até 50 pelo peso e até 30 pelo tamanho — comparados com a referência da espécie, então piau não compete com tambaqui — e +20 quando é espécie nova na tua coleção. O ranking do mês zera todo mês.</p>
           </div>
           <div id="p-rank-recorde" hidden>
             <label style="font-weight:800;font-size:.9rem;display:grid;gap:6px;margin-top:14px">Espécie
-              <select id="p-rec-esp" style="font:inherit;font-weight:600;background:#fff;border:1.5px solid var(--p-line);border-radius:13px;padding:12px;min-height:48px"><option>Tucunaré</option><option>Traíra</option><option>Tilápia</option><option>Lambari</option><option>Piau / piapara</option><option>Pacu</option><option>Tambaqui</option><option>Pintado</option><option>Dourado</option><option>Curimba</option><option>Jundiá</option><option>Mandi</option><option>Matrinxã</option><option>Piranha</option></select></label>
-            <ol class="p-rank"><li class="top1"><span class="pos">1º</span><span class="av" aria-hidden="true">A</span><span class="quem"><b>Pescador de exemplo A</b><span>Tucunaré · rio e represa · foto conferida</span></span><span class="pontos">4,8 kg</span></li><li class=""><span class="pos">2º</span><span class="av" aria-hidden="true">B</span><span class="quem"><b>Pescadora de exemplo B</b><span>Tucunaré · rio e represa · foto conferida</span></span><span class="pontos">4,1 kg</span></li><li class="voce"><span class="pos">3º</span><span class="av" aria-hidden="true">VC</span><span class="quem"><b>Você (exemplo)</b><span>Tucunaré · rio e represa · declarado</span></span><span class="pontos">2,4 kg</span></li><li class=""><span class="pos">4º</span><span class="av" aria-hidden="true">C</span><span class="quem"><b>Pescador de exemplo C</b><span>Tucunaré · pesqueiro · declarado</span></span><span class="pontos">1,9 kg</span></li></ol>
-            <p class="p-note">Recorde por espécie fica no histórico. Dois selos: <b>declarado</b> (peso que o pescador escreveu) e <b>foto conferida</b> (balança ou régua legível na foto). Topo do ranking só com foto conferida.</p>
+              <select id="p-rec-esp" style="font:inherit;font-weight:600;background:#fff;border:1.5px solid var(--p-line);border-radius:13px;padding:12px;min-height:48px">
+                <option value="tucunare">Tucunaré</option><option value="traira">Traíra</option><option value="tilapia">Tilápia</option><option value="lambari">Lambari</option><option value="piau">Piau / piapara</option><option value="pacu">Pacu</option><option value="tambaqui">Tambaqui</option><option value="pintado">Pintado (surubim)</option><option value="dourado">Dourado</option><option value="curimba">Curimba (curimbatá)</option><option value="jundia">Jundiá (bagre)</option><option value="mandi">Mandi (mandim)</option><option value="matrinxa">Matrinxã</option><option value="piranha">Piranha</option>
+              </select></label>
+            <ol class="p-rank" id="p-rec-lista"></ol>
+            <p class="p-vazio" id="p-rec-vazio" hidden>Ainda ninguém registrou essa espécie — o recorde tá esperando o primeiro peixão com foto.</p>
+            <p class="p-note">Recorde por espécie fica no histórico: é a maior captura de cada pescador naquela espécie (peso manda, tamanho desempata). Peso e tamanho são os que o pescador declarou — foto obrigatória pra valer.</p>
           </div>
         </div>
 
@@ -2098,36 +2119,41 @@ body.sheet-open{overflow:hidden}
               <input type="file" id="p-foto" accept="image/*" aria-label="Tirar ou escolher a foto do peixe">
               <button type="button" class="p-foto-remover" id="p-foto-remover" hidden>Remover foto</button>
             </div>
-            <label>Espécie<select id="p-esp" required><option>Tucunaré</option><option>Traíra</option><option>Tilápia</option><option>Lambari</option><option>Piau / piapara</option><option>Pacu</option><option>Tambaqui</option><option>Pintado</option><option>Dourado</option><option>Curimba</option><option>Jundiá</option><option>Mandi</option><option>Matrinxã</option><option>Piranha</option></select></label>
+            <label>Espécie<select id="p-esp" required>
+              <option value="tucunare">Tucunaré</option><option value="traira">Traíra</option><option value="tilapia">Tilápia</option><option value="lambari">Lambari</option><option value="piau">Piau / piapara</option><option value="pacu">Pacu</option><option value="tambaqui">Tambaqui</option><option value="pintado">Pintado (surubim)</option><option value="dourado">Dourado</option><option value="curimba">Curimba (curimbatá)</option><option value="jundia">Jundiá (bagre)</option><option value="mandi">Mandi (mandim)</option><option value="matrinxa">Matrinxã</option><option value="piranha">Piranha</option>
+            </select></label>
             <div class="row2">
-              <label>Peso (kg)<input id="p-peso" type="number" inputmode="decimal" min="0" step="0.1" placeholder="Ex.: 2,4" required></label>
-              <label>Tamanho (cm)<input id="p-tam" type="number" inputmode="numeric" min="0" step="1" placeholder="Ex.: 48"></label>
+              <label>Peso (kg)<input id="p-peso" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 2,4"></label>
+              <label>Tamanho (cm)<input id="p-tam" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 48"></label>
             </div>
-            <label>Ambiente<select id="p-amb"><option>Rio e represa</option><option>Pesqueiro</option></select></label>
-            <label>Local geral <small>(opcional — sem GPS, sem ponto exato)</small><input id="p-local" type="text" placeholder="Ex.: represa perto de Uberlândia/MG"></label>
-            <label>Equipamento usado <small>(vara, carretilha/molinete, linha e isca)</small><input id="p-equip" type="text" placeholder="Ex.: vara 2,10 m, carretilha, multifilamento 0,30, isca de superfície"></label>
+            <label>Ambiente<select id="p-amb"><option value="rio">Rio e represa</option><option value="pesqueiro">Pesqueiro</option></select></label>
+            <label>Local geral <small>(opcional — sem GPS, sem ponto exato)</small><input id="p-local" type="text" maxlength="80" placeholder="Ex.: represa perto de Uberlândia/MG"></label>
+            <label>Equipamento usado <small>(vara, carretilha/molinete, linha e isca)</small><input id="p-equip" type="text" maxlength="160" placeholder="Ex.: vara 2,10 m, carretilha, multifilamento 0,30, isca de superfície"></label>
+            <label>Teu apelido no ranking <small>(opcional — sem @ e sem e-mail)</small><input id="p-apelido" type="text" maxlength="30" placeholder="Ex.: Zé do Rio"></label>
             <p class="p-erro" id="p-erro" role="alert"></p>
-            <button class="p-cta" type="submit">Registrar captura</button>
-            <p class="p-note">Protótipo: registrar aqui só mostra como fica na tela, não salva nem manda pra servidor nenhum ainda.</p>
+            <p class="p-ok" id="p-ok" role="status" hidden></p>
+            <button class="p-cta" type="submit" id="p-submit">Registrar captura</button>
+            <p class="p-note">Salva de verdade na tua conta Premium e entra na Minha Traia e no ranking na hora. Pontos: 10 pela captura com foto, até 50 pelo peso e até 30 pelo tamanho da espécie, +20 se for espécie nova pra ti. A foto é reduzida no teu celular antes de enviar.</p>
           </form>
         </div>
 
         <div class="p-view" data-pview-box="equip">
           <h3>Equipamento do pescador</h3>
-          <p class="p-sub">O conjunto de exemplo de quem registrou a captura. Cada item leva pro igual ou parecido nos Achadinhos, com link de afiliado. <b>#publi</b></p>
+          <p class="p-sub">O equipamento que tu escreve nas tuas capturas fica aqui. E um conjunto que resolve pra maioria das pescarias, com link pro igual ou parecido nos Achadinhos. <b>#publi</b></p>
+          <div id="p-equip-meus"></div>
           <div class="p-gear">
             <div class="p-item"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg></span>
-              <div><h4>Vara</h4><p>Vara telescópica Bamboo Marine Sports 2,10 m (exemplo dos Achadinhos).</p>
-              <div class="acts"><a class="p-buy" href="https://meli.la/1miAmtE" target="_blank" rel="sponsored noopener">Ver igual/parecido · Mercado Livre</a></div></div></div>
+            <div><h4>Vara</h4><p>Vara telescópica Bamboo Marine Sports 2,10 m, dos Achadinhos.</p>
+            <div class="acts"><a class="p-buy" href="https://meli.la/1miAmtE" target="_blank" rel="sponsored noopener">Ver igual/parecido · Mercado Livre</a></div></div></div>
             <div class="p-item"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="14" r="6"/><circle cx="10" cy="14" r="2"/><path d="M14 9l6-5M20 4v4h-4"/></svg></span>
-              <div><h4>Carretilha / molinete</h4><p>Carretilha Maruri Black Tamba BT11 (exemplo dos Achadinhos).</p>
-              <div class="acts"><a class="p-buy" href="https://meli.la/2pNuNAo" target="_blank" rel="sponsored noopener">Ver igual/parecido · Mercado Livre</a></div></div></div>
+            <div><h4>Carretilha / molinete</h4><p>Carretilha Maruri Black Tamba BT11, dos Achadinhos.</p>
+            <div class="acts"><a class="p-buy" href="https://meli.la/2pNuNAo" target="_blank" rel="sponsored noopener">Ver igual/parecido · Mercado Livre</a></div></div></div>
             <div class="p-item"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span>
-              <div><h4>Linha</h4><p>Linha multifilamento Maruri Max Force 8x 100 m 0,30 mm (exemplo dos Achadinhos).</p>
-              <div class="acts"><a class="p-buy" href="https://meli.la/2VXD5Nv" target="_blank" rel="sponsored noopener">Ver igual/parecido · Mercado Livre</a></div></div></div>
+            <div><h4>Linha</h4><p>Linha multifilamento Maruri Max Force 8x 100 m 0,30 mm, dos Achadinhos.</p>
+            <div class="acts"><a class="p-buy" href="https://meli.la/2VXD5Nv" target="_blank" rel="sponsored noopener">Ver igual/parecido · Mercado Livre</a></div></div></div>
             <div class="p-item"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8a5 5 0 0 0 10 0v-1"/><path d="M22 10l-2.5-2M22 10l-3 .5"/><circle cx="12" cy="3" r="1.4"/></svg></span>
-              <div><h4>Isca</h4><p>Isca Marine Sports Brava 77 7,7 cm (exemplo dos Achadinhos).</p>
-              <div class="acts"><a class="p-buy" href="https://meli.la/27Yhixe" target="_blank" rel="sponsored noopener">Ver igual/parecido · Mercado Livre</a></div></div></div>
+            <div><h4>Isca</h4><p>Isca Marine Sports Brava 77 7,7 cm, dos Achadinhos.</p>
+            <div class="acts"><a class="p-buy" href="https://meli.la/27Yhixe" target="_blank" rel="sponsored noopener">Ver igual/parecido · Mercado Livre</a></div></div></div>
           </div>
           <p class="p-note">Preço, frete e estoque tu confirma no anúncio. Comprando pelos links de afiliado, tu ajuda o TraiaApp sem pagar nada a mais. #publi</p>
           <button class="p-cta" type="button" data-goto="achadinhos" style="margin-top:6px">Abrir os Achadinhos</button>
@@ -2207,6 +2233,7 @@ body.sheet-open{overflow:hidden}
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha completa Piranha na prática: cardume, bagunça, empate de aço e mão longe da boca</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Isca certa pra cada peixe e cada tipo de água</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>14 peixes com ficha completa e achadinhos por peixe</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Minha Traia e Ranking dos pescadores: registra captura com foto, coleciona os 14 peixes e disputa o mês e o recorde por espécie</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Diário de pescaria: foto, peso, tamanho, isca e teus recordes</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Meus pontos privados no mapa: teus lugares secretos, só pra ti</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>42 receitas de rancho: 2 simples + 1 caprichada pra cada um dos 14 peixes, com aviso de espinha, dente e conservação</li>
@@ -2229,7 +2256,7 @@ body.sheet-open{overflow:hidden}
 
       <h3 class="sec-t">Privacidade, termos e reembolso</h3>
       <div class="faq" id="termos">
-        <details><summary>Privacidade</summary><div class="faq-b">Diário e Meus pontos são teus e privados — ponto teu não aparece pra outro pescador. Registro do Diário e dos Meus pontos fica nesta sessão do app: exporta o arquivo pra guardar e importa quando voltar. Localização e cidade servem só pra mostrar o clima e a temperatura; a cidade fica salva neste aparelho pra já abrir pronta na próxima entrada. Peixes marcados e modo de avisos são do Premium e são apagados deste aparelho quando tu sai da conta.</div></details>
+        <details><summary>Privacidade</summary><div class="faq-b">Diário e Meus pontos são teus e privados — ponto teu não aparece pra outro pescador. Registro do Diário e dos Meus pontos fica nesta sessão do app: exporta o arquivo pra guardar e importa quando voltar. Localização e cidade servem só pra mostrar o clima e a temperatura; a cidade fica salva neste aparelho pra já abrir pronta na próxima entrada. Peixes marcados e modo de avisos são do Premium e são apagados deste aparelho quando tu sai da conta. No Ranking e na Minha Traia (só Premium), a foto da captura, teu apelido, o local geral que tu escrever e o equipamento aparecem pros outros assinantes — sem GPS, sem ponto exato e sem teu e-mail.</div></details>
         <details><summary>Assinatura e cancelamento</summary><div class="faq-b">Premium no cartão por R$ 14,90/mês (renova todo mês, cancela quando quiser, acesso até o fim do período já pago) ou no Pix anual por R$ 119,90 por 365 dias, sem renovação automática. Sem teste grátis e sem amostra. Reembolso integral em até 7 dias da primeira compra.</div></details>
         <details><summary>Produtos e conteúdo</summary><div class="faq-b">A compra é feita no Mercado Livre, com pagamento, frete e garantia da plataforma e do vendedor — o TraiaApp indica o achadinho, quem vende e entrega é o anúncio. Guia, trilhas e receitas são orientação de pesca, não garantia de captura.</div></details>
       </div>
@@ -2262,7 +2289,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" id="sheet-conta"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="sheet-conta-txt">Entrar ou criar conta<small>Pra assinar o Premium e salvar teu acesso</small></span></button>
     <button class="row row-sair" type="button" id="sheet-sair" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3"/><path d="M16 17l5-5-5-5M21 12H9"/></svg><span>Sair da conta<small>Sair não cancela tua assinatura</small></span></button>
     <button class="row" type="button" id="sheet-instalar" data-instalar><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span id="sheet-instalar-txt">Baixar o app<small>Instalar o TraiaApp na tela inicial do celular</small></span></button>
-    <button class="row row-rank" type="button" data-goto="minhatraia"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.6 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.6 3.5-4 3.5"/></svg><span>Ranking dos pescadores<small data-txt-premium="Minha Traia, ranking e equipamento · protótipo">Minha Traia e Ranking · Premium</small></span></button>
+    <button class="row row-rank" type="button" data-goto="minhatraia"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 6H4a1 1 0 0 0-1 1c0 2 1.6 3.5 4 3.5M17 6h3a1 1 0 0 1 1 1c0 2-1.6 3.5-4 3.5"/></svg><span>Ranking dos pescadores<small data-txt-premium="Minha Traia, ranking e equipamento liberados">Minha Traia e Ranking · Premium</small></span></button>
     <button class="row" type="button" data-goto="receitas"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16M5 11a7 7 0 0 1 14 0M12 4v2M3 15h18M6 19h12"/></svg><span>Receitas de rancho<small data-txt-premium="42 receitas liberadas, com foto real">42 receitas · Premium, com foto real</small></span></button>
     <button class="row" type="button" data-goto="grave"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></svg><span>Grave sua pescaria<small data-txt-premium="Tutorial de gravação liberado">Tutorial de gravação · Premium</small></span></button>
     <button class="row" type="button" data-goto="diario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/><circle cx="12" cy="9" r="2"/></svg><span>Diário de pescaria<small data-txt-premium="Foto, capturas e recordes">Foto, capturas e recordes · Premium</small></span></button>
@@ -2271,7 +2298,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="aprenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/></svg><span>Aprenda<small data-txt-premium="Trilha completa liberada">Trilha completa · Premium</small></span></button>
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 23/12 — foto do celular no Registrar captura e no Diário</p>
+    <p class="versao-app">Versão 23/12 — Ranking e Minha Traia de verdade, captura salva no Premium</p>
   </div>
 </div>
 
@@ -2382,7 +2409,7 @@ body.sheet-open{overflow:hidden}
    NÃO o export de arquivo único (esse embute tudo em base64 e passa de
    20 MB). Publicação leve: app.html + sw.js + pasta assets/ ao lado. */
 /* ---------- fotos sob demanda ----------
-   Toda foto de tela (Achadinhos, Receitas, Peixes, Grave, protótipo)
+   Toda foto de tela (Achadinhos, Receitas, Peixes, Grave, Minha Traia)
    nasce com data-src e só vira src quando chega perto da tela do
    usuário: abrir o app no 4G não baixa o catálogo inteiro. */
 var TA_LAZY_OBS=null;
@@ -2966,7 +2993,7 @@ function limpaSessao(){salvaSessao('')}
    tenha sobrado, nem ao voltar o foco/recarregar). Só entrar manualmente
    de novo limpa a marca. */
 var SAIU_KEY='traiaapp_saiu_da_conta';
-var VERSAO_APP='20261223-app-leve-checkout';
+var VERSAO_APP='20261223-ranking-real';
 function saiuDaConta(){
   if(window.__taSaiu)return true;
   try{
@@ -3069,6 +3096,18 @@ function api(path,method,body,timeoutMs,tokenOverride){
   },function(e){if(timer)clearTimeout(timer);throw e});
 }
 var SEM_CONEXAO='Sem conexão com o servidor. Confere tua internet e tenta de novo.';
+/* ponte pro Ranking/Minha Traia: mesma API e mesma sessão da conta,
+   sem duplicar regra de Bearer/cookie/sair-da-conta em outro script */
+window.__taApi=api;
+window.__taApiFoto=function(path){
+  var sessao=saiuDaConta()?'':sessaoSalva();
+  var opts={method:'GET',credentials:sessao?'omit':'include',headers:{}};
+  if(sessao)opts.headers.Authorization='Bearer '+sessao;
+  return fetch(BASE+path,opts).then(function(r){
+    if(!r.ok)throw new Error('foto '+r.status);
+    return r.blob();
+  });
+};
 
 /* ---------- trava das telas Premium ---------- */
 var LOCK_SVG='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -3195,6 +3234,7 @@ function aplicaEstado(){
   carregaConteudoPremium();
   vigiaPremium();
   montaFerramentas();
+  if(window.__taRankingEstado)window.__taRankingEstado(prem,user?user.email:'');
   if(!mudou)return;
 }
 /* ---------- conteúdo Premium: só vem do servidor ----------
@@ -6906,38 +6946,270 @@ if(saiuDaConta()){
   }
 })();
 
-/* Minha Traia + Ranking: abas internas, ambiente, ranking e registro
-   só na tela (sem backend nesta etapa — aviso de protótipo/dados de
-   exemplo continua na tela, registrar não salva de verdade). */
+/* Minha Traia + Ranking de verdade (só Premium): captura salva no
+   servidor, coleção dos 14 peixes, ranking do mês e recorde por
+   espécie. Nada de dado de exemplo: sem captura, estado vazio honesto.
+   Só busca com Premium confirmado; ao sair/trancar, apaga tudo da tela. */
 (function(){
   var root=document.querySelector('#scr-minhatraia .proto');if(!root)return;
+  var ESPECIES=[
+    ['tucunare','Tucunaré','assets/tucunare.jpg'],
+    ['traira','Traíra','assets/traira.jpg'],
+    ['tilapia','Tilápia','assets/tilapia.jpg'],
+    ['lambari','Lambari','assets/lambari.jpg'],
+    ['piau','Piau / piapara','assets/piau.jpg'],
+    ['pacu','Pacu','assets/pacu.jpg'],
+    ['tambaqui','Tambaqui','assets/tambaqui.jpg'],
+    ['pintado','Pintado (surubim)','assets/pintado.jpg'],
+    ['dourado','Dourado','assets/dourado.jpg'],
+    ['curimba','Curimba (curimbatá)','assets/curimba.jpg'],
+    ['jundia','Jundiá (bagre)','assets/jundia.jpg'],
+    ['mandi','Mandi (mandim)','assets/mandi.jpg'],
+    ['matrinxa','Matrinxã','assets/matrinxa.jpg'],
+    ['piranha','Piranha','assets/piranha.jpg']
+  ];
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fmtKg(v){return v==null?'—':String(Math.round(v*100)/100).replace('.',',')+' kg'}
+  function fmtCm(v){return v==null?'—':String(Math.round(v*10)/10).replace('.',',')+' cm'}
+  function fmtData(iso){
+    var d=new Date(iso);if(isNaN(d.getTime()))return '';
+    return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
+  }
+  function iniciais(nome){
+    var partes=String(nome||'').trim().split(/\s+/).filter(Boolean);
+    if(!partes.length)return 'VC';
+    return (partes[0][0]+(partes[1]?partes[1][0]:'')).toUpperCase();
+  }
+
+  var premium=false,contaAtual='',carregando=false,ultimaCarga=0;
+  var minhas=null,mensal=null,recorde=null;
+  var ambTraia='rio',ambRank='todos',tipoRank='mensal';
+  var fotosCache={}; /* id da captura -> objectURL da foto (só nesta sessão) */
+
+  var statusEl=$('p-status');
+  function mostraStatus(html){
+    if(!html){statusEl.hidden=true;statusEl.innerHTML='';return}
+    statusEl.innerHTML=html;statusEl.hidden=false;
+  }
+  function erroDoServidor(data,fallback){
+    var e=data&&typeof data.erro==='string'?data.erro.trim():'';
+    if(e&&e.length<=160&&!/https?:|supabase|sql|stack|token|exception/i.test(e))
+      return e.charAt(0).toUpperCase()+e.slice(1).replace(/\.$/,'')+'.';
+    return fallback;
+  }
+
+  /* foto da captura: busca com a sessão (Bearer) e vira objectURL;
+     lista nenhuma carrega foto embutida, só a miniatura que aparece */
+  function carregaFotos(raiz){
+    if(!window.__taApiFoto)return;
+    Array.prototype.forEach.call(raiz.querySelectorAll('img[data-foto-id]'),function(img){
+      var id=img.getAttribute('data-foto-id');
+      if(fotosCache[id]){img.src=fotosCache[id];return}
+      window.__taApiFoto('/api/premium/capturas/'+id+'/foto').then(function(blob){
+        var url=URL.createObjectURL(blob);fotosCache[id]=url;
+        Array.prototype.forEach.call(
+          root.querySelectorAll('img[data-foto-id="'+id+'"]'),
+          function(i){i.src=url});
+      }).catch(function(){/* sem foto na miniatura, o resto continua */});
+    });
+  }
+
+  function renderTraia(){
+    var stats=(minhas&&minhas.stats)||{};
+    var apelido=(minhas&&minhas.apelido)||'';
+    $('p-quem-nome').textContent=apelido||'Você';
+    $('p-avatar').textContent=iniciais(apelido);
+    $('p-nivel-txt').textContent='Nível '+(stats.nivel||'Lambari');
+    $('p-pts').textContent=(stats.pontos_total||0)+' pts';
+    $('p-bar-fill').style.width=(stats.progresso_pct||0)+'%';
+    $('p-bar').setAttribute('aria-label',
+      'Progresso: '+(stats.progresso_pct||0)+'%'+(stats.proximo_nivel?' até o nível '+stats.proximo_nivel:''));
+    $('p-bar-txt').textContent=stats.capturas
+      ?(stats.proximo_nivel
+        ?'Faltam '+stats.faltam_pontos+' pts pro nível '+stats.proximo_nivel
+          +' · '+(stats.pontos_mes||0)+' pts esse mês'
+          +' · escada: '+((stats.escada||[]).join(' → '))
+        :'Nível máximo, meu pescador · '+(stats.pontos_mes||0)+' pts esse mês')
+      :'Registra tua primeira captura com foto pra começar a pontuar · escada: Lambari → Piau → Traíra → Tucunaré → Dourado → Pintado';
+    $('p-st-cap').textContent=stats.capturas||0;
+    $('p-st-esp').textContent=stats.especies||0;
+    $('p-st-loc').textContent=stats.locais||0;
+    $('p-st-peso').textContent=fmtKg(stats.maior_peso_kg);
+    $('p-st-tam').textContent=fmtCm(stats.maior_tamanho_cm);
+    var colecao=(minhas&&minhas.colecao&&minhas.colecao[ambTraia])||{};
+    var pegas=0;
+    $('p-grid').innerHTML=ESPECIES.map(function(e){
+      var item=colecao[e[0]];
+      if(item)pegas++;
+      var detalhe=item
+        ?(item.maior_peso_kg!=null?'maior: '+fmtKg(item.maior_peso_kg)
+          :'maior: '+fmtCm(item.maior_tamanho_cm))
+          +' · '+item.capturas+(item.capturas===1?' captura':' capturas')
+        :'ainda não pegou';
+      return '<div class="p-sp'+(item?'':' falta')+'">'
+        +'<img data-src="'+e[2]+'" alt="'+esc(e[1])+(item?'':' — ainda não capturado')+'" loading="lazy">'
+        +'<b>'+esc(e[1])+'</b><span>'+esc(detalhe)+'</span></div>';
+    }).join('');
+    $('p-grid-txt').textContent='· '+pegas+' de 14 no '+(ambTraia==='rio'?'rio e represa':'pesqueiro');
+    if(window.__taObservaFotos)window.__taObservaFotos($('p-grid'));
+    var recentes=(minhas&&minhas.recentes)||[];
+    $('p-recentes').innerHTML=recentes.length
+      ?'<h3>Tuas capturas recentes</h3>'+recentes.map(function(c){
+          return '<div class="p-cap"><img data-foto-id="'+c.id+'" alt="Foto da tua captura de '+esc(c.especie_nome)+'">'
+            +'<div><b>'+esc(c.especie_nome)
+            +(c.peso_kg!=null?' · '+fmtKg(c.peso_kg):'')
+            +(c.tamanho_cm!=null?' · '+fmtCm(c.tamanho_cm):'')
+            +' · +'+c.pontos+' pts</b>'
+            +'<span>'+(c.ambiente==='rio'?'Rio e represa':'Pesqueiro')
+            +(c.local_geral?' · '+esc(c.local_geral):'')
+            +' · '+fmtData(c.criado_em)
+            +(c.especie_nova?' · espécie nova na coleção':'')+'</span></div></div>';
+        }).join('')
+      :'<p class="p-vazio">Nenhuma captura registrada ainda. Toca em <b>Registrar</b> aqui em cima, manda a foto do peixe e tua coleção começa.</p>';
+    carregaFotos($('p-recentes'));
+    renderEquipMeus();
+  }
+
+  function renderEquipMeus(){
+    var recentes=(minhas&&minhas.recentes)||[];
+    var comEquip=recentes.filter(function(c){return c.equipamento});
+    $('p-equip-meus').innerHTML=comEquip.length
+      ?'<h3 style="margin-top:14px">Teu equipamento nas capturas</h3>'
+        +comEquip.slice(0,5).map(function(c){
+          return '<div class="p-cap"><img data-foto-id="'+c.id+'" alt="Foto da captura de '+esc(c.especie_nome)+'">'
+            +'<div><b>'+esc(c.especie_nome)+'</b><span>'+esc(c.equipamento)+'</span></div></div>';
+        }).join('')
+        +'<p class="p-note">Quer igual ou parecido? Procura nos Achadinhos aqui embaixo. #publi</p>'
+      :'<p class="p-vazio">Quando tu registrar uma captura escrevendo o equipamento usado, ele aparece aqui.</p>';
+    carregaFotos($('p-equip-meus'));
+  }
+
+  function linhaMensal(l){
+    return '<li class="'+(l.posicao===1?'top1':'')+(l.voce?' voce':'')+'">'
+      +'<span class="pos">'+l.posicao+'º</span>'
+      +'<span class="av" aria-hidden="true">'+esc(iniciais(l.apelido))+'</span>'
+      +'<span class="quem"><b>'+esc(l.apelido)+(l.voce?' (você)':'')+'</b>'
+      +'<span>'+l.capturas+(l.capturas===1?' captura':' capturas')
+      +(l.maior_peso_kg!=null?' · maior '+fmtKg(l.maior_peso_kg):'')+'</span></span>'
+      +'<span class="pontos">'+l.pontos+' pts</span></li>';
+  }
+  function renderMensal(){
+    var lista=(mensal&&mensal.ranking)||[];
+    var html=lista.map(linhaMensal).join('');
+    /* fora do top 50, tua posição entra no fim, destacada */
+    if(mensal&&mensal.minha_posicao&&mensal.minha_posicao.posicao>lista.length)
+      html+=linhaMensal(mensal.minha_posicao);
+    $('p-rank-lista').innerHTML=html;
+    $('p-rank-vazio').hidden=lista.length>0;
+  }
+  function linhaRecorde(l){
+    var c=l.captura;
+    return '<li class="'+(l.posicao===1?'top1':'')+(l.voce?' voce':'')+'">'
+      +'<span class="pos">'+l.posicao+'º</span>'
+      +'<img class="thumb" data-foto-id="'+c.id+'" alt="Foto da captura de '+esc(l.apelido)+'">'
+      +'<span class="quem"><b>'+esc(l.apelido)+(l.voce?' (você)':'')+'</b>'
+      +'<span>'+esc(c.especie_nome)+' · '+(c.ambiente==='rio'?'rio e represa':'pesqueiro')
+      +(c.local_geral?' · '+esc(c.local_geral):'')+' · '+fmtData(c.criado_em)+'</span></span>'
+      +'<span class="pontos">'+(c.peso_kg!=null?fmtKg(c.peso_kg):fmtCm(c.tamanho_cm))+'</span></li>';
+  }
+  function renderRecorde(){
+    var lista=(recorde&&recorde.recorde)||[];
+    var html=lista.map(linhaRecorde).join('');
+    if(recorde&&recorde.minha_posicao&&recorde.minha_posicao.posicao>lista.length)
+      html+=linhaRecorde(recorde.minha_posicao);
+    $('p-rec-lista').innerHTML=html;
+    $('p-rec-vazio').hidden=lista.length>0;
+    carregaFotos($('p-rec-lista'));
+  }
+
+  function carregaTudo(forcar){
+    if(!premium||!window.__taApi||carregando)return;
+    if(!forcar&&Date.now()-ultimaCarga<60000&&minhas)return;
+    carregando=true;
+    if(!minhas)mostraStatus('Carregando tua Minha Traia e o ranking…');
+    var esp=$('p-rec-esp').value;
+    Promise.all([
+      window.__taApi('/api/premium/capturas/minhas'),
+      window.__taApi('/api/premium/ranking/mensal?ambiente='+ambRank),
+      window.__taApi('/api/premium/ranking/recorde?especie='+encodeURIComponent(esp)+'&ambiente='+ambRank)
+    ]).then(function(rs){
+      carregando=false;
+      if(!premium)return;
+      var falha=rs.filter(function(r){return r.status!==200})[0];
+      if(falha){
+        mostraStatus(esc(erroDoServidor(falha.data,
+          'Não consegui carregar o ranking agora. Confere tua internet e tenta de novo.'))
+          +'<br><button type="button" id="p-retry">Tentar de novo</button>');
+        var b=$('p-retry');if(b)b.addEventListener('click',function(){carregaTudo(true)});
+        return;
+      }
+      minhas=rs[0].data;mensal=rs[1].data;recorde=rs[2].data;
+      ultimaCarga=Date.now();
+      mostraStatus('');
+      if(minhas.apelido&&!$('p-apelido').value)$('p-apelido').value=minhas.apelido;
+      renderTraia();renderMensal();renderRecorde();
+    }).catch(function(){
+      carregando=false;
+      if(!premium)return;
+      mostraStatus('Sem conexão com o servidor. Confere tua internet e tenta de novo.'
+        +'<br><button type="button" id="p-retry">Tentar de novo</button>');
+      var b=$('p-retry');if(b)b.addEventListener('click',function(){carregaTudo(true)});
+    });
+  }
+
+  function limpaTudo(){
+    minhas=null;mensal=null;recorde=null;ultimaCarga=0;
+    Object.keys(fotosCache).forEach(function(id){
+      try{URL.revokeObjectURL(fotosCache[id])}catch(e){}
+      delete fotosCache[id];
+    });
+    mostraStatus('');
+    renderTraia();renderMensal();renderRecorde();
+  }
+
+  /* a conta manda: Premium confirmado carrega; saiu/trancou, apaga */
+  window.__taRankingEstado=function(prem,email){
+    var mudouConta=email!==contaAtual;
+    premium=!!prem;contaAtual=email||'';
+    if(premium){
+      if(mudouConta)limpaTudo();
+      carregaTudo(mudouConta);
+    }else limpaTudo();
+  };
+
   /* botão "Ver ranking" da Home cai direto na aba Ranking */
   document.addEventListener('click',function(e){
-    if(e.target.closest('[data-rank-open]')){
+    if(e.target.closest&&e.target.closest('[data-rank-open]')){
       var aba=root.querySelector('[data-pview="ranking"]');
       if(aba)aba.click();
+      carregaTudo(false);
     }
+    if(e.target.closest&&e.target.closest('[data-goto="minhatraia"]'))carregaTudo(false);
   });
   root.addEventListener('click',function(e){
     var t=e.target.closest('[data-pview]');
     if(t){root.querySelectorAll('[data-pview]').forEach(function(b){b.classList.toggle('on',b===t)});
-      root.querySelectorAll('[data-pview-box]').forEach(function(v){v.classList.toggle('on',v.dataset.pviewBox===t.dataset.pview)});return}
+      root.querySelectorAll('[data-pview-box]').forEach(function(v){v.classList.toggle('on',v.dataset.pviewBox===t.dataset.pview)});
+      carregaTudo(false);return}
     var a=e.target.closest('[data-pamb]');
     if(a){root.querySelectorAll('[data-pamb]').forEach(function(b){b.classList.toggle('on',b===a)});
-      var rio=a.dataset.pamb==='rio';
-      document.getElementById('p-grid-rio').hidden=!rio;
-      document.getElementById('p-grid-pesq').hidden=rio;
-      document.getElementById('p-grid-txt').textContent=rio?'· 5 de 14 no rio e represa (exemplo)':'· 3 de 14 no pesqueiro (exemplo)';return}
+      ambTraia=a.dataset.pamb;renderTraia();return}
+    var ra=e.target.closest('[data-prank-amb]');
+    if(ra){root.querySelectorAll('[data-prank-amb]').forEach(function(b){b.classList.toggle('on',b===ra)});
+      ambRank=ra.dataset.prankAmb;ultimaCarga=0;carregaTudo(true);return}
     var r=e.target.closest('[data-prank]');
     if(r){root.querySelectorAll('[data-prank]').forEach(function(b){b.classList.toggle('on',b===r)});
-      document.getElementById('p-rank-mensal').hidden=r.dataset.prank!=='mensal';
-      document.getElementById('p-rank-recorde').hidden=r.dataset.prank!=='recorde';}
+      tipoRank=r.dataset.prank;
+      $('p-rank-mensal').hidden=tipoRank!=='mensal';
+      $('p-rank-recorde').hidden=tipoRank!=='recorde';}
   });
-  var foto=document.getElementById('p-foto'),fotoUrl='',fotoToken=0,
-      fotoPronta=false,fotoPreviewFalhou=false;
-  var fotoPrev=document.getElementById('p-foto-prev'),
-      fotoTxt=document.getElementById('p-foto-txt'),
-      fotoRemover=document.getElementById('p-foto-remover');
+  $('p-rec-esp').addEventListener('change',function(){ultimaCarga=0;carregaTudo(true)});
+
+  /* ---------- foto do celular (reduzida no aparelho) ---------- */
+  var foto=$('p-foto'),fotoUrl='',fotoToken=0,fotoPronta=false,fotoPreviewFalhou=false;
+  var fotoPrev=$('p-foto-prev'),fotoTxt=$('p-foto-txt'),fotoRemover=$('p-foto-remover');
   var FOTO_TXT_ORIGINAL=fotoTxt.innerHTML;
   fotoPrev.addEventListener('error',function(){fotoPreviewFalhou=true});
   function limpaFotoRanking(){
@@ -6952,11 +7224,11 @@ if(saiuDaConta()){
     var f=foto.files&&foto.files[0];
     foto.value=''; /* escolher a mesma foto de novo também dispara */
     if(!f)return;
-    var token=++fotoToken,erro=document.getElementById('p-erro');
+    var token=++fotoToken,erro=$('p-erro');
     fotoUrl='';fotoPronta=false;fotoPreviewFalhou=false;
-    erro.classList.remove('on');
+    erro.classList.remove('on');$('p-ok').hidden=true;
     fotoTxt.innerHTML='Carregando a foto…<small>Foto grande de celular é reduzida aqui no aparelho, sem travar</small>';
-    taPreparaFoto(f,1600,{
+    taPreparaFoto(f,1280,{
       preview:function(url){
         if(token!==fotoToken)return;
         fotoUrl=url;fotoPrev.src=url;fotoPrev.hidden=false;fotoRemover.hidden=false;
@@ -6980,31 +7252,72 @@ if(saiuDaConta()){
       }
     });
   });
-  document.getElementById('p-form').addEventListener('submit',function(e){
+
+  /* ---------- registrar de verdade (uma captura por vez) ---------- */
+  var enviando=false,clientIdAtual='';
+  function novoClientId(){
+    if(window.crypto&&crypto.randomUUID)return crypto.randomUUID();
+    return 'cap-'+Date.now()+'-'+Math.random().toString(36).slice(2,10);
+  }
+  $('p-form').addEventListener('submit',function(e){
     e.preventDefault();
-    var erro=document.getElementById('p-erro');
-    var esp=document.getElementById('p-esp').value;
-    var peso=document.getElementById('p-peso').value;
-    if(fotoUrl&&!fotoPronta&&fotoPreviewFalhou){erro.textContent='Espera a foto terminar de carregar pra registrar.';erro.classList.add('on');return}
-    if(!fotoUrl){erro.textContent='Falta a foto do peixe — ela é obrigatória pra captura entrar no ranking.';erro.classList.add('on');return}
-    if(!peso||+peso<=0){erro.textContent='Escreve o peso do peixe em kg pra registrar.';erro.classList.add('on');return}
+    if(enviando)return; /* clique duplo não registra duas vezes */
+    var erro=$('p-erro'),ok=$('p-ok'),btn=$('p-submit');
+    ok.hidden=true;
+    function falha(msg){erro.textContent=msg;erro.classList.add('on')}
+    if(!premium){falha('O Ranking é do Premium — entra na tua conta assinante pra registrar.');return}
+    if(fotoUrl&&!fotoPronta&&fotoPreviewFalhou){falha('Espera a foto terminar de carregar pra registrar.');return}
+    if(!fotoUrl){falha('Falta a foto do peixe — ela é obrigatória pra captura entrar no ranking.');return}
+    if(fotoUrl.indexOf('data:image/jpeg;base64,')!==0){
+      falha('Não consegui reduzir essa foto neste aparelho. Tenta outra foto do peixe.');return}
+    if(fotoUrl.length>950000){falha('Foto grande demais mesmo reduzida. Tenta outra foto do peixe.');return}
+    var pesoTxt=$('p-peso').value.trim().replace(',','.');
+    var tamTxt=$('p-tam').value.trim().replace(',','.');
+    var peso=pesoTxt?Number(pesoTxt):null;
+    var tam=tamTxt?Number(tamTxt):null;
+    if((pesoTxt&&!(peso>0))||(tamTxt&&!(tam>0))){
+      falha('Peso e tamanho precisam ser números maiores que zero.');return}
+    if(peso===null&&tam===null){falha('Escreve o peso ou o tamanho do peixe pra registrar.');return}
     erro.classList.remove('on');
-    var tam=document.getElementById('p-tam').value;
-    var amb=document.getElementById('p-amb').value;
-    var local=document.getElementById('p-local').value.trim();
-    var d=document.createElement('div');d.className='p-cap';
-    var img=document.createElement('img');img.src=fotoUrl;img.alt='Foto da captura registrada no protótipo';
-    var tx=document.createElement('div');
-    var b=document.createElement('b');b.textContent=esp+' · '+String(peso).replace('.',',')+' kg'+(tam?' · '+tam+' cm':'');
-    var sp=document.createElement('span');sp.textContent=amb+(local?' · '+local:'')+' · registrado no protótipo (não salvou)';
-    tx.appendChild(b);tx.appendChild(sp);d.appendChild(img);d.appendChild(tx);
-    var rec=document.getElementById('p-recentes');
-    if(!rec.querySelector('h3')){var h=document.createElement('h3');h.textContent='Capturas recentes';rec.appendChild(h)}
-    rec.appendChild(d);
-    var st=document.getElementById('p-st-cap');st.textContent=(+st.textContent||0)+1;
-    root.querySelector('[data-pview="traia"]').click();
-    if(window.toast)toast('Captura registrada no protótipo. Na versão de verdade ela entra na Minha Traia e no ranking.');
+    if(!clientIdAtual)clientIdAtual=novoClientId();
+    enviando=true;btn.disabled=true;btn.textContent='Salvando tua captura…';
+    window.__taApi('/api/premium/capturas','POST',{
+      client_id:clientIdAtual,
+      especie:$('p-esp').value,
+      peso_kg:peso,
+      tamanho_cm:tam,
+      ambiente:$('p-amb').value,
+      local_geral:$('p-local').value.trim()||null,
+      equipamento:$('p-equip').value.trim()||null,
+      apelido:$('p-apelido').value.trim()||null,
+      foto_base64:fotoUrl
+    },60000).then(function(r){
+      enviando=false;btn.disabled=false;btn.textContent='Registrar captura';
+      if(r.status!==200&&r.status!==201){
+        falha(erroDoServidor(r.data,'Não consegui salvar a captura agora. Tenta de novo.'));
+        return;
+      }
+      var c=r.data.captura||{};
+      clientIdAtual=''; /* próxima captura é outra tentativa */
+      limpaFotoRanking();
+      $('p-peso').value='';$('p-tam').value='';$('p-local').value='';
+      ok.textContent='Captura salva, meu pescador! +'+(c.pontos||0)+' pts'
+        +(c.especie_nova?' — espécie nova na tua coleção!':'')
+        +' Ela já tá na Minha Traia e no ranking.';
+      ok.hidden=false;
+      if(window.toast)toast('Captura registrada de verdade: +'+(c.pontos||0)+' pts no ranking.');
+      ultimaCarga=0;carregaTudo(true);
+      root.querySelector('[data-pview="traia"]').click();
+    }).catch(function(){
+      enviando=false;btn.disabled=false;btn.textContent='Registrar captura';
+      falha('Sem conexão com o servidor. Tua foto continua aqui — confere a internet e toca em Registrar de novo, sem duplicar.');
+    });
   });
+
+  renderTraia();renderMensal();renderRecorde();
+  if(window.__taPremium&&window.__taApi){
+    premium=true;carregaTudo(true);
+  }
 })();
 </script>
 </body>
