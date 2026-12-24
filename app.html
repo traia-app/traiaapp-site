@@ -33,7 +33,12 @@ try{saiu=localStorage.getItem('traiaapp_saiu_da_conta')==='1'
   ||/(?:^|;\s*)traiaapp_saiu_da_conta=1(?:;|$)/.test(document.cookie||'')
   ||/[?&]ta_saiu=1(?:&|$)/.test(location.search||'')}catch(e){}
 window.__taSaiu=!!saiu;window.__taPremium=false;
-document.documentElement.classList.add('not-premium','auth-out');
+var temSessao=false;
+try{temSessao=!saiu&&!!(localStorage.getItem('traiaapp_sessao')
+  ||sessionStorage.getItem('traiaapp_sessao'))}catch(e){}
+window.__taConferindoSessao=temSessao;
+document.documentElement.classList.add('not-premium');
+document.documentElement.classList.add(temSessao?'auth-checking':'auth-out');
 /* Minha Traia + Ranking à mostra (decisão do Elivon em 23/12): card
    grande na Home e entrada destacada no Mais. Premium abre direto;
    deslogado/grátis vê o card com cadeado e cai nos planos. */
@@ -973,6 +978,9 @@ footer{color:var(--muted);font-size:.88rem;padding:26px 0 8px;text-align:center;
 
 /* ---------- conta, planos e trava do Premium ---------- */
 .toast{z-index:95}
+/* conferindo sessao salva: neutro, sem piscar deslogado/cadeado/venda */
+html.auth-checking #conta-btn,html.auth-checking .top-cta{visibility:hidden}
+html.auth-checking .lock-gate{display:none!important}
 .conta-pill{cursor:pointer;min-height:40px;font-family:inherit}
 .conta-pill:active{transform:scale(.97)}
 .ta-hidden{display:none!important}
@@ -1333,6 +1341,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .prem-card h4{font-size:.97rem;line-height:1.3}
 .prem-card p{color:var(--muted);font-size:.84rem;line-height:1.45}
 .prem-card .pc-price{font-size:1.18rem;font-weight:800;color:var(--ink)}
+.pc-cupom{display:inline-flex;align-self:flex-start;background:var(--lockbg);color:var(--lock);
+  font-weight:800;font-size:.74rem;line-height:1.2;padding:4px 9px;border-radius:999px}
 .prem-card .buy{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:48px;
   padding:10px 8px;border-radius:12px;background:#ffe600;color:#1c2b1a;font-weight:800;font-size:.87rem;
   text-decoration:none;text-align:center;border:1px solid rgba(0,0,0,.14)}
@@ -1372,7 +1382,7 @@ body.sheet-open{overflow:hidden}
   margin:0;box-shadow:0 4px 14px rgba(4,33,30,.14)}
 #sheet{padding:0}
 #sheet .box{max-height:calc(100dvh - 24px);border-radius:26px 26px 0 0}
-.toast{bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+.toast{bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   max-height:38dvh;overflow-y:auto;overflow-wrap:anywhere;line-height:1.45;z-index:95}
 /* amostra só some quando o conteúdo Premium da tela carregou (premium-loaded-*) */
 .home-video{height:clamp(262px,58vw,420px);max-width:100%}
@@ -1680,7 +1690,7 @@ body.sheet-open{overflow:hidden}
     <div class="app-top">
       <div class="who">
         <div class="avatar" aria-hidden="true">TA</div>
-        <div><b>TraiaApp</b><small>Rios e represas</small></div>
+        <div><b>TraiaApp</b><small id="top-sub">Pescaria de hoje</small></div>
       </div>
       <span style="display:flex;gap:8px;align-items:center"><button class="top-cta" type="button" data-goto="plano">Quero assinar</button><button class="pill conta-pill" type="button" id="conta-btn">Entrar</button></span>
     </div>
@@ -2338,7 +2348,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="aprenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/></svg><span>Aprenda<small data-txt-premium="Trilha completa liberada">Trilha completa · Premium</small></span></button>
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 23/12 — foto da galeria entra na hora, com barra de carregamento no Registrar e no Diário</p>
+    <p class="versao-app">Versão 24/12 — preços dos Achadinhos reconferidos um por um</p>
   </div>
 </div>
 
@@ -2989,6 +2999,17 @@ function goto(id,topo,semHash){
      só título, resumo e cadeado, como as outras telas Premium */
   if(TELAS.indexOf(id)===-1)id='naoencontrado';
   $$('.screen').forEach(function(s){s.classList.toggle('on',s.id==='scr-'+id)});
+  var SUB_TOPO={inicio:'Pescaria de hoje',hoje:'Pescaria de hoje',
+    pontos:'Rios e represas',peixes:'Peixes do Premium',iscas:'Isca certa',
+    achadinhos:'Achadinhos do Premium',aprenda:'Aprenda a pescar',
+    iniciante:'Iniciante do zero',grave:'Grave sua pescaria',
+    tucunare:'Tucunaré na prática',traira:'Traíra na prática',
+    piranha:'Piranha na prática',receitas:'Receitas de rancho',
+    diario:'Diário de pescaria',meuspontos:'Meus pontos',
+    minhatraia:'Minha Traia + Ranking',plano:'Planos Premium',
+    obrigado:'Obrigado',naoencontrado:'TraiaApp'};
+  var subTopo=$('#top-sub');
+  if(subTopo)subTopo.textContent=SUB_TOPO[id]||'TraiaApp';
   var naBarra=false;
   $$('.bottomnav button[data-goto]').forEach(function(b){
     var on=b.dataset.goto===id;if(on)naBarra=true;b.classList.toggle('on',on);
@@ -3281,7 +3302,7 @@ function limpaSessao(){salvaSessao('')}
    tenha sobrado, nem ao voltar o foco/recarregar). Só entrar manualmente
    de novo limpa a marca. */
 var SAIU_KEY='traiaapp_saiu_da_conta';
-var VERSAO_APP='20261223-foto-galeria-barra';
+var VERSAO_APP='20261224-vistoria-100';
 function saiuDaConta(){
   if(window.__taSaiu)return true;
   try{
@@ -3483,6 +3504,8 @@ function aplicaEstado(){
   html.classList.toggle('is-premium',prem);
   html.classList.toggle('auth-in',!!user);
   html.classList.toggle('auth-out',!user);
+  html.classList.remove('auth-checking');
+  window.__taConferindoSessao=false;
   /* pescaria de hoje é Premium: saiu/conta grátis apaga marcação e
      ativação do aparelho e para os avisos; Premium confirmado volta
      a poder ativar. Enquanto confere, fica trancada sem apagar. */
@@ -3741,7 +3764,12 @@ function mdFormat(s){ /* s já escapado */
      .replace(/(^|[\s(])_([^_\n]+)_(?=$|[\s).,;:!?])/g,'$1<em>$2</em>');
   return s.replace(/\u0001(\d+)\u0002/g,function(m,n){return guard[+n]||''});
 }
-function mdInline(s){return mdFormat(esc(s))}
+function corrigeEspacosPremium(t){
+  return String(t||'')
+    .replace(/([a-záéíóúâêôãõç]),(\d)/gi,'$1, $2')
+    .replace(/([a-záéíóúâêôãõç])(\d+\s+(?:minutos|meses|segundos|horas|dias|metros|cm|kg)\b)/gi,'$1 $2');
+}
+function mdInline(s){return mdFormat(esc(corrigeEspacosPremium(s)))}
 function mdCelulas(linha){
   return linha.trim().replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim()});
 }
@@ -4174,10 +4202,12 @@ function precoFmt(v){
   }
   return limpaTextoInterno(t);
 }
-/* Preços reconferidos dos Achadinhos: o mapa código do link ->
-   [preço antigo, preço atual] vem do servidor no Premium
-   (achadinhos_precos). Só troca quando o preço do catálogo ainda é
-   o antigo; se o catálogo já trouxer outro valor, vale o dele. */
+/* Preços reconferidos dos Achadinhos (24/12, um por um): o mapa
+   código do link -> [preço exibido antes, preço conferido] vem do
+   servidor no Premium (achadinhos_precos), com "cupom" como terceiro
+   item quando o preço final é com cupom no anúncio. O catálogo já
+   traz o preço conferido; o mapa confirma e marca o cupom. Se o
+   catálogo trouxer um terceiro valor, vale o dele. */
 function precoNumero(v){
   if(v&&typeof v==='object')v=v.valor!=null?v.valor:(v.preco!=null?v.preco:v.price);
   if(typeof v==='number'&&isFinite(v))return v;
@@ -4187,15 +4217,21 @@ function precoNumero(v){
   var n=parseFloat(t);
   return isFinite(n)?n:null;
 }
-function precoAtualizado(url,bruto){
+function precoInfo(url,bruto,item){
   var m=/meli\.la\/([A-Za-z0-9]+)/.exec(url||'');
   var par=m?ACH_PRECOS_SERVIDOR[m[1]]:null;
+  var cupom=!!((item&&item.cupom===true)||(par&&par[2]==='cupom')
+    ||(item&&/cupom/i.test(textoPremium(item.beneficio||item.descricao||''))));
   if(par){
     var n=precoNumero(bruto);
-    if(n!=null&&Math.round(n*100)===Math.round(par[0]*100))
-      return precoFmt(par[1]);
+    if(n!=null&&(Math.round(n*100)===Math.round(par[0]*100)
+      ||Math.round(n*100)===Math.round(par[1]*100)))
+      return {texto:precoFmt(par[1]),cupom:cupom};
   }
-  return precoFmt(bruto);
+  return {texto:precoFmt(bruto),cupom:cupom};
+}
+function precoAtualizado(url,bruto,item){
+  return precoInfo(url,bruto,item).texto;
 }
 function itemPremium(item){
   if(typeof item==='string'||typeof item==='number'){
@@ -4206,7 +4242,8 @@ function itemPremium(item){
   var titulo=campoTexto(item,['titulo','title','nome','name']);
   var texto=campoTexto(item,['texto','descricao','description','aviso','resumo','beneficio','desc']);
   var url=urlML(campoBruto(item,['url','link','href','link_afiliado','url_afiliado','link_ml','url_ml']));
-  var preco=precoAtualizado(url,campoBruto(item,['preco','price','preco_texto','valor']));
+  var infoPreco=precoInfo(url,campoBruto(item,['preco','price','preco_texto','valor']),item);
+  var preco=infoPreco.texto;
   var img=fotoPremium(campoBruto(item,['img','imagem','foto','fotos','imagens','imagem_url','foto_url','thumb','thumbnail']));
   var html='<div class="premium-item">';
   if(img)html+='<img class="premium-img" data-src="'+esc(img)+'" alt="'+esc(titulo)+'" loading="lazy" decoding="async" onerror="this.remove()">';
@@ -4214,7 +4251,8 @@ function itemPremium(item){
   if(texto)html+='<p>'+esc(texto)+'</p>';
   var mdItem=textoPremium(item.conteudo_md||item.guia_md);
   if(mdItem)html+='<div class="md">'+mdHtml(limpaMdInterno(mdItem)).html+'</div>';
-  if(preco)html+='<p><b>'+esc(preco)+'</b></p>';
+  if(preco)html+='<p><b>'+esc(preco)+'</b></p>'
+    +(infoPreco.cupom?'<span class="pc-cupom">com cupom no anúncio</span>':'');
   if(url)html+='<p><a class="btn btn-sun btn-small" href="'+esc(url)+'" target="_blank" rel="sponsored noopener">Ver no Mercado Livre</a></p>';
   html+='</div>';
   return (titulo||texto||mdItem||preco||url)?html:'';
@@ -4390,8 +4428,6 @@ var FOTOS_PRODUTOS_POR_ARQUIVO={
   'fogareiro-portatil-gas-kala-camping-pesca':'assets/produtos/fogareiro-portatil-gas-kala-camping-pesca.webp','fogareiro-portatil-gas-kala-camping-pesca-2':'assets/produtos/fogareiro-portatil-gas-kala-camping-pesca-2.webp',
   'fogareiro-portatil-gas-kala-camping-pesca-3':'assets/produtos/fogareiro-portatil-gas-kala-camping-pesca-3.webp','mini-fogao-portatil-acendimento-automatico':'assets/produtos/mini-fogao-portatil-acendimento-automatico.webp',
   'mini-fogao-portatil-acendimento-automatico-2':'assets/produtos/mini-fogao-portatil-acendimento-automatico-2.webp','mini-fogao-portatil-acendimento-automatico-3':'assets/produtos/mini-fogao-portatil-acendimento-automatico-3.webp',
-  'suporte-celular-mesa-dobravel-360':'assets/produtos/suporte-celular-mesa-dobravel-360.webp','suporte-celular-mesa-dobravel-360-2':'assets/produtos/suporte-celular-mesa-dobravel-360-2.webp',
-  'suporte-celular-mesa-dobravel-360-3':'assets/produtos/suporte-celular-mesa-dobravel-360-3.webp'
 };
 var PREM_FOTOS_ACH={},PREM_FOTOS_SEQ=0;
 function fotosDoBoxPremium(box){
@@ -4401,18 +4437,29 @@ function fotosDoBoxPremium(box){
 }
 function fotoPremiumFalhou(img){
   var box=img.closest?img.closest('[data-prem-carousel]'):null;
-  var fotos=box?fotosDoBoxPremium(box):[];
-  var idx=+(box&&box.getAttribute('data-foto-idx'))||0;
-  for(var k=1;k<=fotos.length;k++){
-    var alvo=(idx+k)%fotos.length;
-    if(fotos[alvo]&&fotos[alvo]!==img.getAttribute('src')){
-      box.setAttribute('data-foto-idx',alvo);
-      var cnt=box.querySelector('.prem-photo-count');
-      if(cnt)cnt.textContent=(alvo+1)+'/'+fotos.length;
-      img.removeAttribute('data-src');img.src=fotos[alvo];return;
-    }
-  }
-  img.removeAttribute('data-src');img.removeAttribute('src');img.alt='';
+  if(!box){img.remove();return}
+  var fotos=fotosDoBoxPremium(box).slice();
+  var idx=+(box.getAttribute('data-foto-idx'))||0;
+  var falhou=img.getAttribute('src')||img.getAttribute('data-src');
+  fotos=fotos.filter(function(f){return f&&f!==falhou});
+  var id=box.getAttribute('data-fotos-id');
+  if(id)PREM_FOTOS_ACH[id]=fotos;
+  box.setAttribute('data-fotos',fotos.join('|'));
+  if(!fotos.length){box.remove();return} /* nunca card/caixa branca */
+  idx=Math.min(idx,fotos.length-1);
+  box.setAttribute('data-foto-idx',idx);
+  var cnt=box.querySelector('.prem-photo-count');
+  if(cnt){if(fotos.length>1)cnt.textContent=(idx+1)+'/'+fotos.length;else cnt.remove()}
+  var nav=box.querySelector('.prem-photo-nav');
+  if(nav){if(fotos.length<2)nav.remove();
+    else nav.querySelectorAll('[data-prem-foto]').forEach(function(d,di){
+      if(di>=fotos.length)d.remove();
+      d.classList.toggle('on',di===idx);
+      if(di===idx)d.setAttribute('aria-current','true');
+      else d.removeAttribute('aria-current');
+      d.setAttribute('aria-label','Foto '+(di+1)+' de '+fotos.length);
+    })}
+  img.removeAttribute('data-src');img.src=fotos[idx];
 }
 /* Total exibido dos Achadinhos: 66 enquanto o suporte de celular
    (67º, cabeado no backend/Grave) não tem foto real e não entra na
@@ -4482,7 +4529,7 @@ function renderProdutos(lista){
     +[['todos','Todos os preços'],['ate-50','Até R$ 50'],['ate-100','Até R$ 100'],['premium','Acima de R$ 300']]
       .map(function(f,i){return '<button type="button" data-prem-price="'+f[0]+'" aria-pressed="'
         +(i===0?'true':'false')+'">'+f[1]+'</button>'}).join('')+'</div>'
-    +'<p class="prem-count" data-prem-count>'+itens.length+' produtos · só Mercado Livre</p>'
+    +'<p class="prem-count" data-prem-count>'+itens.length+' produtos · só Mercado Livre · preços conferidos em 24/12</p>'
     +'<div class="empty prem-empty" data-prem-empty hidden><b>Nenhum achadinho nesse filtro</b>Limpa a busca ou volta pra todas as seções.</div></div>';
   ordem.forEach(function(g){
     html+='<div class="prem-sec" data-prem-sec data-grupo="'+esc(g)+'"><h3>'+esc(g)
@@ -4492,13 +4539,16 @@ function renderProdutos(lista){
         var fotos=fotosPremium(campoBruto(it,['fotos','imagens','img','imagem','foto','imagem_url','foto_url','thumb','thumbnail']));
         var url=urlML(campoBruto(it,['url','link','href','link_afiliado','url_afiliado','link_ml','url_ml']));
         var precoBruto=campoBruto(it,['preco','price','preco_texto','valor']);
-        var preco=precoAtualizado(url,precoBruto);
+        var infoPreco=precoInfo(url,precoBruto,it);
+        var preco=infoPreco.texto;
         var precoNum=precoNumero(preco)||precoNumero(precoBruto)||0;
         var desc=campoTexto(it,['beneficio','descricao','texto','spec','resumo','descricao_curta','desc']);
+        /* o selo já diz do cupom; a frase igual na descrição sai */
+        if(infoPreco.cupom)desc=desc.replace(/\s*Preço com cupom[^.]*\./i,'').trim();
         var midia='';
         if(fotos.length&&/\.(mp4|webm|mov)(\?|$)/i.test(fotos[0]))
           midia='<video src="'+esc(fotos[0])+'" controls playsinline preload="metadata"></video>';
-        else if(fotos.length)
+        else if(fotos.length){
           var fotosId='ach-'+(++PREM_FOTOS_SEQ);PREM_FOTOS_ACH[fotosId]=fotos;
           midia='<div class="prem-photo" data-prem-carousel data-fotos-id="'+fotosId+'" data-foto-idx="0">'
             +'<img data-src="'+esc(fotos[0])+'" alt="'+esc(titulo)+'" loading="lazy" decoding="async" onerror="fotoPremiumFalhou(this)">'
@@ -4508,12 +4558,15 @@ function renderProdutos(lista){
                 +'" data-prem-foto="'+fi+'" aria-label="Foto '+(fi+1)+' de '+fotos.length+'"'
                 +(fi===0?' aria-current="true"':'')+'></button>'}).join('')+'</span>':'')
             +'</div>';
+        }
         return '<article class="prem-card" data-prem-card data-grupo="'+esc(g)+'" data-preco="'+precoNum
           +'" data-ordem="'+it.__ordem+'" data-busca="'+esc((titulo+' '+g+' '+desc).toLowerCase())+'">'
           +midia
           +'<div class="pc-in"><h4>'+esc(titulo)+'</h4>'
           +(desc?'<p>'+esc(desc)+'</p>':'')
-          +(preco?'<p class="pc-price">'+esc(preco)+'</p><p>Preço conferido na leva · confira no anúncio.</p>':'')
+          +(preco?'<p class="pc-price">'+esc(preco)+'</p>'
+            +(infoPreco.cupom?'<span class="pc-cupom">com cupom no anúncio</span>':'')
+            +'<p>Preço conferido na leva · confira no anúncio.</p>':'')
           +(url?'<a class="buy" href="'+esc(url)+'" target="_blank" rel="sponsored noopener">Ver no Mercado Livre</a>':'')
           +'</div></article>';
       }).join('')+'</div></div>';
@@ -4941,6 +4994,10 @@ function htmlTelaServidor(key){
   if(typeof h!=='string'||!h.trim())return '';
   /* foto do servidor (ex.: suporte no Grave) só baixa quando a tela
      abre e a foto chega perto: data-src + observador preguiçoso */
+  h=h.replace(/<\/(span|b|strong|em|i)><(span|b|strong|em|i)([\s>])/gi,'</$1> <$2$3');
+  h=h.split(/(<[^>]+>)/).map(function(parte){
+    return parte.charAt(0)==='<'?parte:corrigeEspacosPremium(parte);
+  }).join('');
   return h.replace(/<img\b([^>]*?)\ssrc="([^"]+)"([^>]*)>/gi,
     function(m,antes,src,depois){
       var attrs=(antes+' '+depois)
