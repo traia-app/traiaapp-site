@@ -626,18 +626,28 @@ html.is-premium .top-cta{display:none}
    câmera/galeria no Android e no iPhone, inclusive no app instalado);
    botão Remover fica por cima do input */
 .field .field-lbl{display:block;font-weight:800;font-size:.86rem;margin-bottom:6px}
-.foto-box{position:relative;border:2px dashed var(--river2);border-radius:14px;
-  background:var(--surface);padding:16px 14px;text-align:center;color:var(--river);
-  font-weight:800;cursor:pointer}
-.foto-box:focus-within{outline:2px solid var(--river2);outline-offset:2px}
-.foto-box .photo-prev{margin-bottom:10px}
+.foto-box{position:relative;border:3px dashed var(--river2);border-radius:18px;
+  background:var(--surface);padding:22px 16px;text-align:center;color:var(--river);
+  font-weight:800;cursor:pointer;min-height:170px;display:grid;place-items:center;
+  scroll-margin-top:92px}
+.foto-box:focus-within{outline:3px solid var(--river2);outline-offset:2px}
+.foto-box .photo-prev{margin-bottom:14px}
 .foto-box-txt{display:block}
-.foto-box-txt small{display:block;color:var(--muted);font-weight:600;margin-top:4px}
+.foto-box-txt small{display:block;color:var(--muted);font-weight:700;font-size:.92rem;margin-top:12px;line-height:1.45}
+/* botão grande de enviar foto (Registrar + Diário): impossível de não ver
+   no celular; o input invisível cobre a caixa, então tocar no botão abre
+   câmera/galeria direto */
+.foto-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:#0B5E78;color:#fff;font-size:1.15rem;font-weight:800;line-height:1.2;
+  padding:17px 26px;border-radius:999px;max-width:100%;min-height:60px;
+  box-shadow:0 10px 24px rgba(11,94,120,.35)}
+.foto-btn svg{flex:none}
+.foto-ok{display:block;font-size:1.08rem;font-weight:800;margin-bottom:12px}
 .foto-box input{position:absolute;inset:0;width:100%;height:100%;min-height:0;
   opacity:0;cursor:pointer;border:0;padding:0;background:transparent;z-index:2}
-.foto-remover{position:absolute;top:8px;right:8px;z-index:3;border:1.5px solid #e5a49e;
-  background:var(--surface);color:#b42318;border-radius:999px;padding:8px 13px;
-  font:inherit;font-weight:800;font-size:.82rem;min-height:38px;cursor:pointer}
+.foto-remover{position:absolute;top:10px;right:10px;z-index:3;border:2px solid #e5a49e;
+  background:var(--surface);color:#b42318;border-radius:999px;padding:10px 16px;
+  font:inherit;font-weight:800;font-size:.9rem;min-height:44px;cursor:pointer}
 .foto-remover[hidden]{display:none}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stats div{background:linear-gradient(135deg,var(--river),var(--deep));color:#fff;border-radius:16px;padding:14px}
@@ -1581,20 +1591,21 @@ body.sheet-open{overflow:hidden}
   border:1.5px solid var(--p-line);border-radius:13px;padding:12px 13px;width:100%;min-height:48px}
 .p-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
 @media(max-width:420px){.p-form .row2{grid-template-columns:1fr}.p-stats b{font-size:1rem}}
-.p-foto{position:relative;border:2px dashed var(--p-azul);border-radius:16px;background:#fff;
-  padding:18px 14px;text-align:center;color:var(--p-azul);font-weight:800;cursor:pointer;display:block}
-.p-foto:focus-within{outline:2px solid var(--p-azul);outline-offset:2px}
-.p-foto small{display:block;color:var(--p-mut);font-weight:600;margin-top:4px}
-.p-foto img{display:block;width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-bottom:10px}
+.p-foto{position:relative;border:3px dashed var(--p-azul);border-radius:20px;background:#EAF4F6;
+  padding:24px 16px;text-align:center;color:var(--p-ink);font-weight:800;cursor:pointer;
+  display:grid;place-items:center;min-height:190px;scroll-margin-top:92px}
+.p-foto:focus-within{outline:3px solid var(--p-azul);outline-offset:2px}
+.p-foto small{display:block;color:#33555F;font-weight:700;font-size:.92rem;margin-top:12px;line-height:1.45}
+.p-foto img{display:block;width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin-bottom:14px}
 .p-foto img[hidden]{display:none}
 /* input cobrindo a caixa inteira: o toque cai direto nele e abre
    câmera/galeria no Android e no iPhone (o antigo input de 1px dentro
    do label nem sempre abria o seletor no celular) */
 .p-foto input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;
   cursor:pointer;border:0;padding:0;background:transparent;z-index:2}
-.p-foto-remover{position:absolute;top:8px;right:8px;z-index:3;border:1.5px solid #E5A49E;
-  background:#fff;color:#B42318;border-radius:999px;padding:8px 13px;font:inherit;
-  font-weight:800;font-size:.82rem;min-height:38px;cursor:pointer}
+.p-foto-remover{position:absolute;top:10px;right:10px;z-index:3;border:2px solid #E5A49E;
+  background:#fff;color:#B42318;border-radius:999px;padding:10px 16px;font:inherit;
+  font-weight:800;font-size:.9rem;min-height:44px;cursor:pointer}
 .p-foto-remover[hidden]{display:none}
 .p-erro{display:none;background:#FDECEC;color:#8A1F1F;font-weight:700;font-size:.9rem;
   border-radius:13px;padding:12px 14px}
@@ -2111,13 +2122,13 @@ body.sheet-open{overflow:hidden}
 
         <div class="p-view" data-pview-box="registrar">
           <h3>Registrar captura</h3>
-          <p class="p-sub">Foto obrigatória: sem foto, a captura não entra no ranking. Local é geral (rio/represa/pesqueiro e cidade, se quiser) — teu ponto exato nunca aparece pra ninguém.</p>
+          <p class="p-sub">Começa pela foto: sem ela, a captura não entra no ranking. Local é só geral — teu ponto exato nunca aparece pra ninguém.</p>
           <form class="p-form" id="p-form" novalidate>
             <div class="p-foto" id="p-foto-box">
               <img id="p-foto-prev" alt="Foto da tua captura" hidden>
-              <span id="p-foto-txt">Tocar pra tirar ou escolher a foto do peixe<small>Câmera ou galeria do celular · obrigatória pro ranking</small></span>
-              <input type="file" id="p-foto" accept="image/*" aria-label="Tirar ou escolher a foto do peixe">
-              <button type="button" class="p-foto-remover" id="p-foto-remover" hidden>Remover foto</button>
+              <span id="p-foto-txt"><span class="foto-btn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>Enviar foto da captura</span><small>Toca no botão: abre a câmera ou a galeria do celular · foto obrigatória pro ranking</small></span>
+              <input type="file" id="p-foto" accept="image/*" aria-label="Enviar foto da captura — câmera ou galeria do celular">
+              <button type="button" class="p-foto-remover" id="p-foto-remover" hidden aria-label="Remover foto">Remover</button>
             </div>
             <label>Espécie<select id="p-esp" required>
               <option value="tucunare">Tucunaré</option><option value="traira">Traíra</option><option value="tilapia">Tilápia</option><option value="lambari">Lambari</option><option value="piau">Piau / piapara</option><option value="pacu">Pacu</option><option value="tambaqui">Tambaqui</option><option value="pintado">Pintado (surubim)</option><option value="dourado">Dourado</option><option value="curimba">Curimba (curimbatá)</option><option value="jundia">Jundiá (bagre)</option><option value="mandi">Mandi (mandim)</option><option value="matrinxa">Matrinxã</option><option value="piranha">Piranha</option>
@@ -2298,7 +2309,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="aprenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/></svg><span>Aprenda<small data-txt-premium="Trilha completa liberada">Trilha completa · Premium</small></span></button>
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 23/12 — Ranking e Minha Traia de verdade, captura salva no Premium</p>
+    <p class="versao-app">Versão 23/12 — botão Enviar foto bem visível no Registrar e no Diário</p>
   </div>
 </div>
 
@@ -5093,6 +5104,11 @@ function montaFerramentas(){
   if(dBox){
     dBox.innerHTML='<div class="stats" id="diario-stats" style="grid-template-columns:repeat(2,1fr)"></div>'
       +'<form class="form" id="diario-form" style="margin-top:14px">'
+      +'<div class="field"><span class="field-lbl">Foto da captura</span>'
+      +'<div class="foto-box" id="d-foto-box"><img class="photo-prev" id="d-foto-prev" alt="Foto escolhida da captura">'
+      +'<span class="foto-box-txt" id="d-foto-txt"><span class="foto-btn"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="14" r="3.5"/></svg>Enviar foto da captura</span><small>Toca no botão: abre a câmera ou a galeria do celular</small></span>'
+      +'<input id="d-foto" type="file" accept="image/*" aria-label="Enviar foto da captura — câmera ou galeria do celular">'
+      +'<button type="button" class="foto-remover" id="d-foto-remover" hidden aria-label="Remover foto">Remover</button></div></div>'
       +'<div class="row2"><div class="field"><label for="d-peixe">Peixe</label>'
       +'<input id="d-peixe" required list="d-peixes" placeholder="Ex.: tucunaré"><datalist id="d-peixes">'
       +['Traíra','Piranha','Tucunaré','Tilápia','Lambari','Piau','Pacu','Tambaqui','Pintado','Dourado','Curimba','Jundiá','Mandi','Matrinxã']
@@ -5102,11 +5118,6 @@ function montaFerramentas(){
       +'<div class="field"><label for="d-tamanho">Tamanho (cm)</label><input id="d-tamanho" type="number" step="1" min="0" inputmode="numeric" placeholder="42"></div></div>'
       +'<div class="row2"><div class="field"><label for="d-isca">Isca</label><input id="d-isca" placeholder="Ex.: zara, lambari vivo"></div>'
       +'<div class="field"><label for="d-lugar">Lugar</label><input id="d-lugar" placeholder="Ex.: ponta de capim da represa"></div></div>'
-      +'<div class="field"><span class="field-lbl">Foto da captura</span>'
-      +'<div class="foto-box" id="d-foto-box"><img class="photo-prev" id="d-foto-prev" alt="Foto escolhida da captura">'
-      +'<span class="foto-box-txt" id="d-foto-txt">Tocar pra tirar ou escolher a foto<small>Câmera ou galeria do celular</small></span>'
-      +'<input id="d-foto" type="file" accept="image/*" aria-label="Tirar ou escolher a foto da captura">'
-      +'<button type="button" class="foto-remover" id="d-foto-remover" hidden>Remover foto</button></div></div>'
       +'<div class="field"><label for="d-obs">Observação</label><textarea id="d-obs" placeholder="Horário, água, como bateu…"></textarea></div>'
       +'<button class="btn btn-sun" type="submit" style="justify-content:center">Registrar captura</button></form>'
       +'<div class="io-row"><button class="btn btn-line" type="button" id="diario-export">Exportar diário</button>'
@@ -5135,7 +5146,7 @@ function montaFerramentas(){
       if(!f)return;
       var token=++fotoTokenD;
       fotoData='';fotoProcessando=true;fotoPreviewFalhouD=false;
-      dTxt.innerHTML='Carregando a foto…<small>Foto grande de celular é reduzida aqui no aparelho, sem travar</small>';
+      dTxt.innerHTML='<span class="foto-ok">Carregando a foto…</span><small>Foto grande de celular é reduzida aqui no aparelho, sem travar</small>';
       taPreparaFoto(f,1280,{
         preview:function(url){
           if(token!==fotoTokenD)return;
@@ -5152,7 +5163,7 @@ function montaFerramentas(){
             toast('Não consegui abrir essa foto neste aparelho. Tenta outra foto, ou tira uma nova na hora.');
             return;
           }
-          dTxt.innerHTML='Foto pronta — tocar pra trocar<small>Câmera ou galeria do celular</small>';
+          dTxt.innerHTML='<span class="foto-ok">✓ Foto pronta!</span><span class="foto-btn">Trocar foto</span><small>Ou toca em Remover, no canto da foto, pra tirar</small>';
         },
         erro:function(msg){
           if(token!==fotoTokenD)return;
@@ -7192,7 +7203,17 @@ if(saiuDaConta()){
     var t=e.target.closest('[data-pview]');
     if(t){root.querySelectorAll('[data-pview]').forEach(function(b){b.classList.toggle('on',b===t)});
       root.querySelectorAll('[data-pview-box]').forEach(function(v){v.classList.toggle('on',v.dataset.pviewBox===t.dataset.pview)});
-      carregaTudo(false);return}
+      carregaTudo(false);
+      /* Registrar abre já com o botão Enviar foto na primeira tela do
+         celular, sem rolar e sem ficar atrás da barra de cima/Gravar */
+      if(t.dataset.pview==='registrar'){
+        var caixaFoto=$('p-foto-box');
+        if(caixaFoto)requestAnimationFrame(function(){
+          caixaFoto.scrollIntoView({block:'start',
+            behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+        });
+      }
+      return}
     var a=e.target.closest('[data-pamb]');
     if(a){root.querySelectorAll('[data-pamb]').forEach(function(b){b.classList.toggle('on',b===a)});
       ambTraia=a.dataset.pamb;renderTraia();return}
@@ -7227,7 +7248,7 @@ if(saiuDaConta()){
     var token=++fotoToken,erro=$('p-erro');
     fotoUrl='';fotoPronta=false;fotoPreviewFalhou=false;
     erro.classList.remove('on');$('p-ok').hidden=true;
-    fotoTxt.innerHTML='Carregando a foto…<small>Foto grande de celular é reduzida aqui no aparelho, sem travar</small>';
+    fotoTxt.innerHTML='<span class="foto-ok">Carregando a foto…</span><small>Foto grande de celular é reduzida aqui no aparelho, sem travar</small>';
     taPreparaFoto(f,1280,{
       preview:function(url){
         if(token!==fotoToken)return;
@@ -7244,7 +7265,7 @@ if(saiuDaConta()){
           erro.classList.add('on');return;
         }
         fotoPronta=true;
-        fotoTxt.innerHTML='Foto pronta — tocar pra trocar<small>Sem foto a captura não entra no ranking</small>';
+        fotoTxt.innerHTML='<span class="foto-ok">✓ Foto pronta!</span><span class="foto-btn">Trocar foto</span><small>Ou toca em Remover, no canto da foto, pra tirar</small>';
       },
       erro:function(msg){
         if(token!==fotoToken)return;
@@ -7267,7 +7288,8 @@ if(saiuDaConta()){
     function falha(msg){erro.textContent=msg;erro.classList.add('on')}
     if(!premium){falha('O Ranking é do Premium — entra na tua conta assinante pra registrar.');return}
     if(fotoUrl&&!fotoPronta&&fotoPreviewFalhou){falha('Espera a foto terminar de carregar pra registrar.');return}
-    if(!fotoUrl){falha('Falta a foto do peixe — ela é obrigatória pra captura entrar no ranking.');return}
+    if(!fotoUrl){falha('Falta a foto do peixe — toca em Enviar foto da captura, aqui em cima.');
+      var caixa=$('p-foto-box');if(caixa)caixa.scrollIntoView({block:'start',behavior:'smooth'});return}
     if(fotoUrl.indexOf('data:image/jpeg;base64,')!==0){
       falha('Não consegui reduzir essa foto neste aparelho. Tenta outra foto do peixe.');return}
     if(fotoUrl.length>950000){falha('Foto grande demais mesmo reduzida. Tenta outra foto do peixe.');return}
