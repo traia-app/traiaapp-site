@@ -1978,9 +1978,9 @@ body.sheet-open{overflow:hidden}
       <h2>Achadinhos TraiaApp</h2>
       <p class="lede" data-ach-lede data-txt-premium="A leva completa liberada: 65 produtos só do Mercado Livre, cada um na sua seção, com busca e filtros. Preço e frete tu confirma no anúncio.">A vitrine completa, com os <b><span data-ach-total>65</span> produtos</b> só do Mercado Livre — camisa com camisa, molinete com molinete — é do Premium e fica fechada no grátis, sem amostra.</p>
 
-      <!-- cadeado dos Achadinhos: deslogado/grátis vê só os 9 da amostra
-           aqui embaixo; os outros 56 (preço, foto e link) só chegam do
-           servidor pro assinante Premium logado -->
+      <!-- cadeado dos Achadinhos: deslogado/grátis vê só este cadeado,
+           sem amostra; preço, foto e link só chegam do servidor pro
+           assinante Premium logado -->
       <div class="lock-gate" id="achadinhos-lock">
         <div class="lg-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
         <h3>Os Achadinhos são do Premium</h3>
@@ -1999,7 +1999,7 @@ body.sheet-open{overflow:hidden}
       </ul>
       <div class="card lure sales-only"><div class="pad"><span class="tag sun">Premium</span>
         <h3 style="margin-top:8px">Lista completa pra assinante</h3>
-        <p>Na amostra grátis aparecem só 9 achadinhos, 1 de cada seção. A leva completa, com os <span data-ach-total>65</span> produtos e todas as categorias, é do Premium de R$ 14,90/mês — e um achadinho bom já pode economizar mais que a mensalidade.</p>
+        <p>Sem amostra grátis: os <span data-ach-total>65</span> achadinhos, com todas as categorias, só abrem no Premium de R$ 14,90/mês — e um achadinho bom já pode economizar mais que a mensalidade. Deslogado/grátis só vê apresentação, planos, login e baixar.</p>
         <button class="btn btn-sun" type="button" data-goto="plano" style="margin-top:12px">Quero assinar</button></div></div>
     </section>
 
@@ -2141,7 +2141,7 @@ body.sheet-open{overflow:hidden}
     <!-- DIÁRIO -->
     <section class="screen" id="scr-diario">
       <h2>Diário de pescaria</h2>
-      <p class="lede">Cada captura com foto, peixe, peso, tamanho, isca e lugar — e teus recordes calculados na hora.</p>
+      <p class="lede">Cada captura com foto, peixe, peso, tamanho, isca e lugar — e teus recordes calculados na hora. <b>O Diário fica só neste aparelho/sessão</b> (não vai pra tua conta): exporta o arquivo pra guardar. Captura do Ranking é outra coisa — essa salva na conta.</p>
       <div class="tool-box" id="diario-tool"></div>
       <div class="premium-slot" data-premium-slot="diario"></div>
     </section>
@@ -2149,7 +2149,7 @@ body.sheet-open{overflow:hidden}
     <!-- MEUS PONTOS -->
     <section class="screen" id="scr-meuspontos">
       <h2>Meus pontos</h2>
-      <p class="lede">Os lugares que só tu conhece, marcados por ti no mapa. Privado de verdade: ponto teu não aparece pra outro pescador.</p>
+      <p class="lede">Os lugares que só tu conhece, marcados por ti no mapa. Privado de verdade: ponto teu não aparece pra outro pescador. <b>Meus pontos ficam só neste aparelho/sessão</b> (não vão pra tua conta): exporta o arquivo pra guardar.</p>
       <div class="tool-box" id="pontos-tool"></div>
       <div class="premium-slot" data-premium-slot="meuspontos"></div>
     </section>
@@ -2161,7 +2161,7 @@ body.sheet-open{overflow:hidden}
       <p class="lede">Tua estante de pescador, o ranking entre assinantes e o equipamento de quem pegou o peixão — com link pro igual ou parecido nos Achadinhos. <b>Só pra Premium.</b></p>
       <div class="proto premium-only">
         <span class="p-badge">Ranking de verdade · só Premium</span>
-        <p class="p-sub">Captura registrada aqui salva na tua conta e entra na tua coleção e no ranking dos assinantes. Teu perfil — foto, apelido e cidade — aparece no ranking só pros assinantes. Sem foto não entra, e teu ponto exato nunca aparece — local é só geral, se tu quiser escrever.</p>
+        <p class="p-sub">Captura registrada aqui <b>salva na tua conta</b> (sincronizada, aparece ao entrar de novo) e entra na tua coleção e no ranking dos assinantes. É diferente do Diário e dos Meus pontos, que ficam só no aparelho/sessão. Teu perfil — foto, apelido e cidade — aparece no ranking só pros assinantes. Sem foto não entra, e teu ponto exato nunca aparece — local é só geral, se tu quiser escrever.</p>
         <div class="p-status" id="p-status" role="status" hidden></div>
         <nav class="p-tabs" aria-label="Partes da Minha Traia e do Ranking">
           <button type="button" class="on" data-pview="traia">Minha Traia</button>
@@ -2370,8 +2370,8 @@ body.sheet-open{overflow:hidden}
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Isca certa pra cada peixe e cada tipo de água</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>14 peixes com ficha completa e achadinhos por peixe</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Minha Traia e Ranking dos pescadores: foto de perfil, apelido e cidade, captura com foto, coleção dos 14 peixes e disputa do mês e do recorde por espécie</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Diário de pescaria: foto, peso, tamanho, isca e teus recordes</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Meus pontos privados no mapa: teus lugares secretos, só pra ti</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Diário de pescaria: foto, peso, tamanho, isca e teus recordes (fica no aparelho/sessão; exporta pra guardar)</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Meus pontos privados no mapa: teus lugares secretos, só pra ti (ficam no aparelho/sessão; exporta pra guardar)</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>42 receitas de rancho: 2 simples + 1 caprichada pra cada um dos 14 peixes, com aviso de espinha, dente e conservação</li>
           </ul>
           <div class="buy-again sales-only">
@@ -2392,7 +2392,7 @@ body.sheet-open{overflow:hidden}
 
       <h3 class="sec-t">Privacidade, termos e reembolso</h3>
       <div class="faq" id="termos">
-        <details><summary>Privacidade</summary><div class="faq-b">Diário e Meus pontos são teus e privados — ponto teu não aparece pra outro pescador. Registro do Diário e dos Meus pontos fica nesta sessão do app: exporta o arquivo pra guardar e importa quando voltar. Localização e cidade servem só pra mostrar o clima e a temperatura; a cidade fica salva neste aparelho pra já abrir pronta na próxima entrada. Peixes marcados e modo de avisos são do Premium e são apagados deste aparelho quando tu sai da conta. No Ranking e na Minha Traia (só Premium), a foto da captura, tua foto de perfil, teu apelido, tua cidade, o local geral que tu escrever e o equipamento aparecem pros outros assinantes — sem GPS, sem ponto exato e sem teu e-mail.</div></details>
+        <details><summary>Privacidade</summary><div class="faq-b">Diário e Meus pontos são teus e privados — ponto teu não aparece pra outro pescador. Registro do Diário e dos Meus pontos fica só neste aparelho/sessão, não na tua conta: ao sair, trocar de celular ou limpar o navegador, pode perder — exporta o arquivo pra guardar e importa quando voltar. Já a captura do Ranking/Minha Traia salva na tua conta e volta ao entrar de novo. Localização e cidade servem só pra mostrar o clima e a temperatura; a cidade fica salva neste aparelho pra já abrir pronta na próxima entrada. Peixes marcados e modo de avisos são do Premium e são apagados deste aparelho quando tu sai da conta. No Ranking e na Minha Traia (só Premium), a foto da captura, tua foto de perfil, teu apelido, tua cidade, o local geral que tu escrever e o equipamento aparecem pros outros assinantes — sem GPS, sem ponto exato e sem teu e-mail.</div></details>
         <details><summary>Assinatura e cancelamento</summary><div class="faq-b">Premium no cartão por R$ 14,90/mês (renova todo mês, cancela quando quiser, acesso até o fim do período já pago) ou no Pix anual por R$ 119,90 por 365 dias, sem renovação automática. Sem teste grátis e sem amostra. Reembolso integral em até 7 dias da primeira compra.</div></details>
         <details><summary>Produtos e conteúdo</summary><div class="faq-b">A compra é feita no Mercado Livre, com pagamento, frete e garantia da plataforma e do vendedor — o TraiaApp indica o achadinho, quem vende e entrega é o anúncio. Guia, trilhas e receitas são orientação de pesca, não garantia de captura.</div></details>
       </div>
@@ -3354,7 +3354,7 @@ var authSeq=0;
    "não Premium" é certeza e a pescaria de hoje pode ser apagada do
    aparelho sem risco de apagar a de um Premium ainda sendo conferido */
 var authConferido=false;
-var pixOrder=null,pixTimer=null,pixChecks=0,cardTimer=null,lastFocusCheck=0;
+var pixOrder=null,pixTimer=null,pixChecks=0,pixFalhas=0,pixExpirado=false,cardTimer=null,lastFocusCheck=0,cartaoRecuperacao=false;
 function $(s,r){return (r||document).querySelector(s)}
 function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
@@ -3672,7 +3672,9 @@ function aplicaEstado(){
       buyPix.disabled=false;buyCartao.disabled=false;
       var buyBox2=$('#buy-box');if(buyBox2)buyBox2.hidden=false;
       buyPix.hidden=false;buyCartao.hidden=false;
-      status.textContent=user
+      status.textContent=cartaoRecuperacao
+        ?'Ainda não vi teu Premium liberado por aqui. Se tu já pagou no Mercado Pago, toca em “Já assinei — conferir meu Premium” aqui embaixo — ou sai e entra de novo com a mesma conta que eu confiro na hora.'
+        :user
         ?'Tu tá na conta '+user.email+'. Escolhe como quer assinar:'
         :'Pra assinar, entra ou cria tua conta — leva menos de um minuto.';
     }
@@ -5606,7 +5608,7 @@ function montaFerramentas(){
       +'<button class="btn btn-sun" type="submit" id="d-submit" style="justify-content:center">Registrar captura</button></form>'
       +'<div class="io-row"><button class="btn btn-line" type="button" id="diario-export">Exportar diário</button>'
       +'<label class="btn btn-line file-btn">Importar diário<input type="file" accept="application/json" id="diario-import"></label></div>'
-      +'<p class="lede" style="margin-top:10px">O registro do Diário fica nesta sessão do app — exporta o arquivo pra guardar e importa quando voltar. <b>Captura do Ranking é outra coisa:</b> ela salva na tua conta, na Minha Traia, e não aparece aqui no Diário.</p>'
+      +'<p class="lede" style="margin-top:10px"><b>Onde fica:</b> o Diário fica só neste aparelho, nesta sessão do app — não salva na tua conta. Ao sair da conta, trocar de celular ou limpar o navegador, pode perder: exporta o arquivo pra guardar e importa quando voltar. <b>Captura do Ranking é outra coisa:</b> ela salva na tua conta, na Minha Traia, e não aparece aqui no Diário.</p>'
       +'<button class="btn btn-line btn-small" type="button" data-goto="minhatraia" style="margin-top:8px">Ver minhas capturas do Ranking</button>'
       +'<div id="diario-lista"></div>';
     var fotoData='',fotoTokenD=0,fotoProcessando=false,salvandoD=false;
@@ -5780,7 +5782,7 @@ function montaFerramentas(){
       +'<button class="btn btn-sun" type="submit" style="justify-content:center">Salvar meu ponto</button></form>'
       +'<div class="io-row"><button class="btn btn-line" type="button" id="pontos-export">Exportar pontos</button>'
       +'<label class="btn btn-line file-btn">Importar pontos<input type="file" accept="application/json" id="pontos-import"></label></div>'
-      +'<p class="lede" style="margin-top:10px">Os pontos ficam nesta sessão do app. Exporta o arquivo pra guardar e importa quando voltar.</p>'
+      +'<p class="lede" style="margin-top:10px"><b>Onde fica:</b> Meus pontos ficam só neste aparelho, nesta sessão do app — não salvam na tua conta e nunca aparecem no Ranking. Ao sair da conta, trocar de celular ou limpar o navegador, pode perder: exporta o arquivo pra guardar e importa quando voltar.</p>'
       +'<div id="pontos-lista"></div>';
     var mapa=$('#pontos-mapa');
     mapa.addEventListener('keydown',function(e){
@@ -6017,7 +6019,7 @@ function saiDaConta(){
   /* 3) apaga sessão/token e qualquer Premium guardado no aparelho */
   apagaCopiasSessao();
   /* 4) limpa todo o estado Premium em memória e da tela velha */
-  user=null;pendingBuy=null;pixOrder=null;pixChecks=0;
+  user=null;pendingBuy=null;pixOrder=null;pixChecks=0;pixFalhas=0;pixExpirado=false;cartaoRecuperacao=false;
   window.__taPremium=false;
   var senha=$('#auth-senha');if(senha)senha.value='';
   var pixCode=$('#pix-code');if(pixCode)pixCode.value='';
@@ -6101,9 +6103,14 @@ function pixStatus(msg,erro){
 }
 function paraPollPix(){if(pixTimer){clearInterval(pixTimer);pixTimer=null}}
 function premiumLiberado(){
+  cartaoRecuperacao=false;
   paraPollPix();fechaSheets();aplicaEstado();
   toast('Premium liberado! App inteiro aberto pra ti, meu pescador.');
   goto('inicio');
+}
+function pixMorto(status,detalhe,pagStatus){
+  var t=String(status||'')+' '+String(detalhe||'')+' '+String(pagStatus||'');
+  return /expir|cancel|fail|reject|invalid|vencid/i.test(t);
 }
 function conferePix(manual){
   if(saiuDaConta()){paraPollPix();return}
@@ -6112,20 +6119,36 @@ function conferePix(manual){
   api('/api/checkout/pix/'+encodeURIComponent(pixOrder)).then(function(r){
     if(saiuDaConta()){paraPollPix();return}
     if(r.status===200&&r.data&&r.data.usuario){
+      pixFalhas=0;
       user=r.data.usuario;
       if(isPremium()){premiumLiberado();return}
       aplicaEstado();
+      /* Pix expirado/cancelado/invalido: nao reutiliza o codigo velho;
+         descarta o pedido e o proximo toque gera um Pix novo */
+      if(pixMorto(r.data.status,r.data.detalhe,r.data.payment_status)){
+        paraPollPix();pixExpirado=true;pixOrder=null;pixChecks=0;
+        $('#pix-code').value='';$('#pix-qr-box').hidden=true;$('#pix-ticket').hidden=true;
+        pixStatus('Esse Pix expirou ou ficou inválido — não usa mais esse código. Fecha aqui e toca em Pix anual de novo que eu gero um código novo pra ti.',true);
+        return;
+      }
       if(manual)pixStatus('Ainda não caiu por aqui. Se tu já pagou, espera uns segundos que eu sigo conferindo sozinho.');
     }else if(r.status===401){
       paraPollPix();user=null;aplicaEstado();fechaSheets();
       pendingBuy='pix';abreAuth('entrar');
       toast('Tua sessão caiu. Entra de novo pra terminar o Pix.');
-    }else if(manual){
-      pixStatus(erroClaro(r.data,'Não consegui conferir o pagamento agora. Tenta de novo em instantes.'),true);
+      return;
+    }else{
+      pixFalhas++;
+      if(manual)pixStatus(erroClaro(r.data,'Não consegui conferir o pagamento agora. Tenta de novo em instantes.'),true);
     }
+    if(pixFalhas>=6){paraPollPix();
+      pixStatus('Não consegui conferir o pagamento várias vezes seguidas, então parei por aqui. Se tu já pagou, toca em “Já paguei” pra conferir de novo — ou fecha e entra de novo com a mesma conta que o Premium aparece.',true);return}
     if(pixChecks>=60){paraPollPix();
       pixStatus('Parei de conferir sozinho. Se tu já pagou, toca em “Já paguei” ou entra de novo com a mesma conta.',true);}
   }).catch(function(){
+    pixFalhas++;
+    if(pixFalhas>=6){paraPollPix();
+      pixStatus('Sem conexão pra conferir o pagamento várias vezes seguidas, então parei por aqui. Se tu já pagou, toca em “Já paguei” pra conferir de novo — ou fecha e entra de novo com a mesma conta que o Premium aparece.',true);return}
     if(manual)pixStatus(SEM_CONEXAO,true);
   });
 }
@@ -6158,7 +6181,7 @@ function iniciaPix(){
   if(!user){pendingBuy='pix';abreAuth('criar');return}
   if(isPremium()){toast('Teu Premium já tá ativo'+(user.premium_ate?' até '+fmtData(user.premium_ate):'')+'. Nada pra comprar de novo.');goto('plano');return}
   if(comprandoPix)return;
-  if(pixOrder&&$('#pix-code').value){abreSheet('#pix-sheet');
+  if(pixOrder&&!pixExpirado&&$('#pix-code').value){abreSheet('#pix-sheet');
     paraPollPix();pixTimer=setInterval(function(){conferePix(false)},5000);return}
   limpaErroCompra();
   comprandoPix=true;
@@ -6175,7 +6198,7 @@ function iniciaPix(){
       erroCompra('pix',erroClaro(r.data,'Não consegui gerar o Pix agora. Tenta de novo em instantes.'));
       return;
     }
-    pixOrder=r.data.order_id;pixChecks=0;
+    pixOrder=r.data.order_id;pixChecks=0;pixFalhas=0;pixExpirado=false;
     var qr=r.data.qr_code_base64||'';
     var img=$('#pix-qr');
     if(qr){img.src=qr.indexOf('data:')===0?qr:'data:image/png;base64,'+qr;$('#pix-qr-box').hidden=false}
@@ -6198,6 +6221,8 @@ function iniciaPix(){
   });
 }
 $('#pix-ja-paguei').addEventListener('click',function(){
+  if(!pixOrder){fechaSheets();iniciaPix();return}
+  pixFalhas=0;
   pixStatus('Conferindo teu pagamento…');
   conferePix(true);
   if(!pixTimer)pixTimer=setInterval(function(){conferePix(false)},5000);
@@ -6226,7 +6251,14 @@ function pollCartao(){
       if(isPremium()){
         clearInterval(cardTimer);cardTimer=null;
         toast('Premium liberado! App inteiro aberto pra ti, meu pescador.');
-      }else if(tentativas>=40){clearInterval(cardTimer);cardTimer=null}
+      }else if(tentativas>=40){clearInterval(cardTimer);cardTimer=null;
+        /* passou do limite sem liberar: nao para em silencio */
+        cartaoRecuperacao=true;
+        var st=$('#buy-status');
+        if(st){st.textContent='Ainda não vi teu Premium liberado por aqui. Se tu já pagou no Mercado Pago, toca em “Já assinei — conferir meu Premium” aqui embaixo — ou sai e entra de novo com a mesma conta que eu confiro na hora.';st.hidden=false}
+        var cf=$('#buy-conferir');if(cf)cf.hidden=false;
+        goto('plano',true);
+        toast('Se tu já pagou, toca em “Já assinei — conferir meu Premium”.')}
     });
   },8000);
 }
