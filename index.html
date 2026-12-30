@@ -376,6 +376,7 @@ footer nav a{color:#cfe3d4;font-weight:600}
 .sticky-cta{transform:translateY(120%);transition:transform .3s ease}
 .sticky-cta.show{transform:none}
 @media(prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+.pause-ico{display:inline-flex;gap:3px;vertical-align:-2px;margin-right:2px}.pause-ico i{display:block;width:4px;height:13px;background:currentColor;border-radius:2px}
 </style>
 </head>
 <body>
@@ -409,8 +410,8 @@ footer nav a{color:#cfe3d4;font-weight:600}
           <div class="home-row">
             <div class="home-tile"><b>27°C</b>Clima de hoje<br>vale a pena ir</div>
             <div class="home-tile rec"><b>● Gravar</b>Grave sua<br>pescaria</div>
-            <div class="home-tile"><b>60+</b>Achadinhos<br>conferidos</div>
-            <div class="home-tile"><b>10+</b>Peixes com<br>ficha completa</div>
+            <div class="home-tile"><b>65</b>Achadinhos<br>conferidos</div>
+            <div class="home-tile"><b>14</b>Peixes com<br>ficha completa</div>
           </div>
         </div>
 
@@ -471,7 +472,7 @@ footer nav a{color:#cfe3d4;font-weight:600}
             <div class="prod-row"><img src="assets/isca-marine-brava-77-7-7cm.webp" alt=""><div><b>Isca Marine Brava 77</b><span>Mercado Livre</span></div><span class="tag">Conferido</span></div>
             <div class="prod-row"><img src="assets/camisa-tucunare-uv50.webp" alt=""><div><b>Camisa de pesca UV50</b><span>Mercado Livre</span></div><span class="tag">Conferido</span></div>
             <div class="prod-row"><img src="assets/vara-telescopica-bamboo-marine-2-10m-barranco.webp" alt=""><div><b>Vara telescópica de barranco</b><span>Mercado Livre</span></div><span class="tag">Conferido</span></div>
-            <div class="prod-row"><img src="assets/molinete-marine-arena-2000-fd.webp" alt=""><div><b>60+ achadinhos no total</b><span>E sempre se atualizando</span></div><span class="tag">Premium</span></div>
+            <div class="prod-row"><img src="assets/molinete-marine-arena-2000-fd.webp" alt=""><div><b>65 achadinhos no total</b><span>E sempre se atualizando</span></div><span class="tag">Premium</span></div>
           </div></div>
         </div>
 
@@ -482,13 +483,13 @@ footer nav a{color:#cfe3d4;font-weight:600}
           <div class="ficha-row"><b>Temperatura ideal</b><span class="lock">No Premium</span></div>
           <div class="ficha-row"><b>Melhor horário</b><span class="lock">No Premium</span></div>
           <div class="ficha-row"><b>Onde ele fica</b><span class="lock">No Premium</span></div>
-          <p class="scene-sub" style="margin-top:6px">Ficha completa de 10+ peixes, sempre se atualizando.</p>
+          <p class="scene-sub" style="margin-top:6px">Ficha completa de 14 peixes, sempre se atualizando.</p>
         </div>
 
         <div class="scene" data-tab="4">
           <div class="app-head"><span class="app-logo">Traia<span>App</span></span><span class="premium-pill">Premium</span></div>
           <p class="scene-title">Receitas de rancho</p>
-          <p class="scene-sub">40+ receitas com foto, sempre se atualizando</p>
+          <p class="scene-sub">42 receitas com foto, sempre se atualizando</p>
           <div class="recipe-hero"><img src="assets/capa-receitas.webp" alt=""></div>
           <p class="scene-title" style="font-size:1.15rem">Peixe frito crocante de rancho</p>
           <div class="blur-lines"><i></i><i></i><i></i></div>
@@ -575,7 +576,7 @@ footer nav a{color:#cfe3d4;font-weight:600}
       <p id="captionText">A tela inicial pergunta direto: voc&ecirc; vai sair hoje?</p>
     </div>
     <div class="trailer-controls">
-      <button class="btn-ghost" id="trailerToggle" type="button" aria-label="Pausar o trailer">&#10074;&#10074; Pausar trailer</button>
+      <button class="btn-ghost" id="trailerToggle" type="button" aria-label="Pausar o trailer"><span class="pause-ico" aria-hidden="true"><i></i><i></i></span> Pausar trailer</button>
       <a class="btn" href="https://traia-app.github.io/traiaapp-site/app.html#plano">Quero assinar</a>
     </div>
   </div>
@@ -594,10 +595,10 @@ footer nav a{color:#cfe3d4;font-weight:600}
 
 <section style="padding-top:34px"><div class="wrap">
   <div class="stats">
-    <div class="stat"><b>60+</b><span>achadinhos conferidos e sempre se atualizando</span></div>
+    <div class="stat"><b>65</b><span>achadinhos conferidos e sempre se atualizando</span></div>
     <div class="stat"><b>5 em 5</b><span>dias: preços revisados</span></div>
-    <div class="stat"><b>10+</b><span>tipos de peixes com ficha completa e sempre se atualizando</span></div>
-    <div class="stat"><b>40+</b><span>receitas de rancho e sempre se atualizando</span></div>
+    <div class="stat"><b>14</b><span>tipos de peixes com ficha completa e sempre se atualizando</span></div>
+    <div class="stat"><b>42</b><span>receitas de rancho e sempre se atualizando</span></div>
   </div>
   <p class="lead" style="margin-top:22px">Menos que o preço de uma isca artificial por mês. Se um achadinho só te fizer economizar numa compra, o mês já se pagou — o resto é lucro.</p>
   <div class="update"><span class="dot"></span><span><strong>O TraiaApp não para:</strong> a gente atualiza direto — entram mais peixes, mais achadinhos e mais receitas, e quem já assina recebe tudo sem pagar nada a mais.</span></div>
@@ -823,9 +824,9 @@ footer nav a{color:#cfe3d4;font-weight:600}
     ["Marca o peixe que você quer","Tucunaré, traíra... você escolhe quem vai caçar e o app fica de olho."],
     ["Clima e nota do dia","Temperatura do ar e da água (estimativa) pra decidir antes de sair de casa."],
     ["Notificação na hora certa","Chega no seu celular só quando você ativa — nada de spam."],
-    ["Achadinhos rolando","60+ produtos só do Mercado Livre, preços revisados de 5 em 5 dias."],
-    ["Ficha completa do peixe","Isca, temperatura e horário de cada um dos 10+ peixes."],
-    ["Receita pra fechar o dia","40+ receitas de rancho com foto e passo a passo simples."],
+    ["Achadinhos rolando","65 produtos só do Mercado Livre, preços revisados de 5 em 5 dias."],
+    ["Ficha completa do peixe","Isca, temperatura e horário de cada um dos 14 peixes."],
+    ["Receita pra fechar o dia","42 receitas de rancho com foto e passo a passo simples."],
     ["Grave sua pescaria","O tutorial de quem já fez 6,3 milhões de views pescando de verdade."],
     ["Ranking dos pescadores","Tua foto de perfil, apelido e cidade no ranking: registra a captura e disputa o mês com os outros assinantes."],
     ["Tudo isso no Premium","R$14,90/mês no cartão ou R$119,90 no Pix anual, com 7 dias de garantia."]
@@ -847,7 +848,7 @@ footer nav a{color:#cfe3d4;font-weight:600}
   }
   function syncControls(){
     if(playing){
-      toggle.innerHTML="❚❚ Pausar trailer";
+      toggle.innerHTML='<span class="pause-ico" aria-hidden="true"><i></i><i></i></span> Pausar trailer';
       toggle.setAttribute("aria-label","Pausar o trailer");
       overlay.hidden=true;
     }else{

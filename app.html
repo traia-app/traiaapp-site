@@ -364,8 +364,8 @@ html.is-premium .top-cta{display:none}
 .teaser .go{font-weight:800;display:block;margin-top:10px}
 
 
-/* ---------- vitrine dentro dos Achadinhos (66 exibidos + suporte
-   cabeado sem foto real = 67 quando as fotos chegarem; só ML) ---------- */
+/* ---------- vitrine dentro dos Achadinhos (65 exibidos, suporte
+   incluído sem foto real; só ML) ---------- */
 .vit{margin-top:14px}
 .vit .notice{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);
   border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.88rem;line-height:1.45}
@@ -974,6 +974,36 @@ footer{color:var(--muted);font-size:.88rem;padding:26px 0 8px;text-align:center;
   background:var(--ink);color:var(--bg);font-weight:700;font-size:.92rem;padding:13px 20px;border-radius:18px;
   width:min(420px,calc(100% - 32px));text-align:center;transition:opacity .25s ease,transform .25s ease;box-shadow:var(--shadow)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- vento no mapa, lua e alertas (Premium) ---------- */
+.vento-lua-alertas{margin-top:16px;display:grid;gap:14px}
+.vla-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;color:var(--ink)}
+.vla-card h3{font-size:1.08rem;margin:6px 0 8px}
+.vla-card p{color:var(--muted);font-size:.93rem}
+.vla-vento{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.vla-bussola{flex:none;width:132px;height:132px}
+.vla-vento-dados{flex:1;min-width:180px}
+.vla-vento-dados b{font-size:1.35rem}
+.vla-alerta{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border-radius:14px;margin-top:10px;font-size:.93rem;line-height:1.45}
+.vla-alerta.forte{background:#fde8e0;border:1px solid #f2b49b;color:#7a2d12}
+.vla-alerta.atenção{background:var(--lockbg);border:1px solid #ecd3a3;color:var(--lock)}
+.vla-alerta.ok{background:var(--chip);border:1px solid var(--line);color:var(--ink)}
+.vla-lua-hoje{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.vla-lua-icone{font-size:3rem;line-height:1}
+.vla-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.vla-cal span{text-align:center;font-size:.78rem;color:var(--muted);padding:6px 2px;border-radius:10px;background:var(--surface2)}
+.vla-cal span b{display:block;font-size:1.05rem;color:var(--ink)}
+.vla-cal span.hoje{outline:2px solid var(--sun);color:var(--ink);font-weight:800}
+.vla-cal .vla-dow{background:none;font-weight:800;text-transform:uppercase;font-size:.68rem}
+/* flash deslogado: enquanto confere a sessao salva, nada de texto
+   de venda/amostra pisca na tela de quem ja e Premium */
+html.auth-checking [data-sample-only],html.auth-checking .sales-only,
+html.auth-checking .sample-bar,html.auth-checking .lock-gate{display:none!important}
+/* Gravar continua no canto direito; rolando, fica discreto pra nao
+   cobrir o conteudo, e volta ao parar */
+.gravar-fab{transition:opacity .25s ease,transform .25s ease}
+html.rolando .gravar-fab{opacity:.45;transform:scale(.92)}
+
 /* desktop e celular: mesma coluna do app, centrada — nada vazando do lado */
 
 /* ---------- conta, planos e trava do Premium ---------- */
@@ -1748,7 +1778,7 @@ body.sheet-open{overflow:hidden}
         <div class="lock-gate" id="sair-hoje-lock">
           <div class="lg-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
           <h3>O TraiaApp é do Premium</h3>
-          <p>Clima da tua cidade com gráfico por hora, “Vou pescar hoje”, peixe marcado, nota do dia, notificações, peixes, receitas, rios, iscas e achadinhos — tudo só pra quem assina. Deslogado/grátis tu só vê esta apresentação, os planos e o baixar o app.</p>
+          <p>Clima da tua cidade com gráfico por hora, vento no mapa, calendário lunar, alertas de vento e chuva, “Vou pescar hoje”, peixe marcado, nota do dia, notificações, peixes, receitas, rios, iscas e achadinhos — tudo só pra quem assina. Deslogado/grátis tu só vê esta apresentação, os planos e o baixar o app.</p>
           <div class="lg-btns"><button class="btn btn-sun" type="button" data-goto="plano">Quero assinar</button><button class="btn btn-line" type="button" data-ta-lockcta>Entrar ou criar conta</button></div>
           <p class="lg-price">Cartão R$ 14,90/mês · Pix anual R$ 119,90 por 365 dias · sem teste grátis</p>
         </div>
@@ -1946,15 +1976,15 @@ body.sheet-open{overflow:hidden}
     <!-- ACHADINHOS · vitrine inteira dentro do app -->
     <section class="screen" id="scr-achadinhos">
       <h2>Achadinhos TraiaApp</h2>
-      <p class="lede" data-ach-lede data-txt-premium="A leva completa liberada: 66 produtos só do Mercado Livre, cada um na sua seção, com busca e filtros. Preço e frete tu confirma no anúncio.">A vitrine completa, com os <b><span data-ach-total>66</span> produtos</b> só do Mercado Livre — camisa com camisa, molinete com molinete — é do Premium e fica fechada no grátis, sem amostra.</p>
+      <p class="lede" data-ach-lede data-txt-premium="A leva completa liberada: 65 produtos só do Mercado Livre, cada um na sua seção, com busca e filtros. Preço e frete tu confirma no anúncio.">A vitrine completa, com os <b><span data-ach-total>65</span> produtos</b> só do Mercado Livre — camisa com camisa, molinete com molinete — é do Premium e fica fechada no grátis, sem amostra.</p>
 
       <!-- cadeado dos Achadinhos: deslogado/grátis vê só os 9 da amostra
-           aqui embaixo; os outros 57 (preço, foto e link) só chegam do
+           aqui embaixo; os outros 56 (preço, foto e link) só chegam do
            servidor pro assinante Premium logado -->
       <div class="lock-gate" id="achadinhos-lock">
         <div class="lg-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
         <h3>Os Achadinhos são do Premium</h3>
-        <p>A leva completa de <span data-ach-total>66</span> produtos só do Mercado Livre, reconferida a cada 5 dias, com foto real, busca e filtros — fechada pra quem não assina, sem amostra.</p>
+        <p>A leva completa de <span data-ach-total>65</span> produtos só do Mercado Livre, reconferida a cada 5 dias, com foto real, busca e filtros — fechada pra quem não assina, sem amostra.</p>
         <div class="lg-btns"><button class="btn btn-sun" type="button" data-goto="plano">Quero assinar</button><button class="btn btn-line" type="button" data-ta-lockcta>Entrar ou criar conta</button></div>
         <p class="lg-price">Cartão R$ 14,90/mês · Pix anual R$ 119,90 por 365 dias · sem teste grátis</p>
       </div>
@@ -1969,7 +1999,7 @@ body.sheet-open{overflow:hidden}
       </ul>
       <div class="card lure sales-only"><div class="pad"><span class="tag sun">Premium</span>
         <h3 style="margin-top:8px">Lista completa pra assinante</h3>
-        <p>Na amostra grátis aparecem só 9 achadinhos, 1 de cada seção. A leva completa, com os <span data-ach-total>66</span> produtos e todas as categorias, é do Premium de R$ 14,90/mês — e um achadinho bom já pode economizar mais que a mensalidade.</p>
+        <p>Na amostra grátis aparecem só 9 achadinhos, 1 de cada seção. A leva completa, com os <span data-ach-total>65</span> produtos e todas as categorias, é do Premium de R$ 14,90/mês — e um achadinho bom já pode economizar mais que a mensalidade.</p>
         <button class="btn btn-sun" type="button" data-goto="plano" style="margin-top:12px">Quero assinar</button></div></div>
     </section>
 
@@ -2317,7 +2347,7 @@ body.sheet-open{overflow:hidden}
             <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Clima da tua cidade (temperatura, gráfico por hora, busca de cidade) e pescaria de hoje completa: “Vou pescar hoje”, peixes marcados, nota do dia por peixe e notificações</li>
             <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Guia de rios e represas, 14 peixes e 42 receitas completos</li>
             <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Trilhas: iniciante, Aprenda, tucunaré, traíra e piranha</li>
-            <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Achadinhos completos a cada 5 dias + vitrine de <span data-ach-total>66</span> produtos</li>
+            <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Achadinhos completos a cada 5 dias + vitrine de <span data-ach-total>65</span> produtos</li>
             <li class="no"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Grave sua pescaria, Diário e Meus pontos</li>
           </ul>
           <button class="btn btn-line sales-only" type="button" data-goto="inicio" style="margin-top:14px">Ver a apresentação</button>
@@ -2333,7 +2363,7 @@ body.sheet-open{overflow:hidden}
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Condições completas e melhor horário</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha iniciante completa: do bambu à carretilha, com conjuntos por bolso</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha Aprenda completa</li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Achadinhos completos, refeitos a cada 5 dias, + vitrine inteira de <span data-ach-total>66</span> produtos só do Mercado Livre</li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Achadinhos completos, refeitos a cada 5 dias, + vitrine inteira de <span data-ach-total>65</span> produtos só do Mercado Livre</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha completa Tucunaré na prática + protocolo do peixe manhoso</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha completa Traíra na prática: toca, frog, bambu com boia e fisgada sem susto</li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>Trilha completa Piranha na prática: cardume, bagunça, empate de aço e mão longe da boca</li>
@@ -2404,7 +2434,7 @@ body.sheet-open{overflow:hidden}
     <button class="row" type="button" data-goto="aprenda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1V4z"/><path d="M5 16a2 2 0 0 1 2-2h12"/></svg><span>Aprenda<small data-txt-premium="Trilha completa liberada">Trilha completa · Premium</small></span></button>
     <button class="row" type="button" data-goto="iniciante"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20L20 4"/><path d="M20 4c-3 1-5 3-6 6"/><circle cx="15" cy="15" r="2.4"/></svg><span>Iniciante do zero<small data-txt-premium="Do bambu à carretilha">Do bambu à carretilha · Premium</small></span></button>
     <button class="row" type="button" data-goto="plano"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l-1-9 5.5 4L12 5l3.5 8L21 9l-1 9H4z"/></svg><span>Meu plano<small data-txt-premium="Teu plano e os termos">Cartão R$ 14,90/mês · Pix anual R$ 119,90</small></span></button>
-    <p class="versao-app">Versão 24/12 — foto de perfil no Ranking</p>
+    <p class="versao-app">Versão 29/12 — vento no mapa, lua e alertas</p>
   </div>
 </div>
 
@@ -3096,6 +3126,11 @@ function goto(id,topo,semHash){
     window.scrollTo({top:0,behavior:suave?'smooth':'auto'});
   }
 }
+(function(){var t=null;window.addEventListener('scroll',function(){
+  document.documentElement.classList.add('rolando');
+  clearTimeout(t);t=setTimeout(function(){
+    document.documentElement.classList.remove('rolando')},450);
+},{passive:true})})();
 window.addEventListener('hashchange',function(){
   var h=(location.hash||'').replace('#','');
   if(h&&h!=='app'&&h!=='termos')goto(TELAS.indexOf(h)>-1?h:'naoencontrado',true,true);
@@ -3369,7 +3404,7 @@ function limpaSessao(){salvaSessao('')}
    tenha sobrado, nem ao voltar o foco/recarregar). Só entrar manualmente
    de novo limpa a marca. */
 var SAIU_KEY='traiaapp_saiu_da_conta';
-var VERSAO_APP='20261224-foto-perfil';
+var VERSAO_APP='20261229-vento-lua-alertas';
 function saiuDaConta(){
   if(window.__taSaiu)return true;
   try{
@@ -3834,7 +3869,11 @@ function mdFormat(s){ /* s já escapado */
 function corrigeEspacosPremium(t){
   return String(t||'')
     .replace(/([a-záéíóúâêôãõç]),(\d)/gi,'$1, $2')
-    .replace(/([a-záéíóúâêôãõç])(\d+\s+(?:minutos|meses|segundos|horas|dias|metros|cm|kg)\b)/gi,'$1 $2');
+    .replace(/([a-záéíóúâêôãõç])(\d+\s+(?:minutos|meses|segundos|horas|dias|metros|cm|kg)\b)/gi,'$1 $2')
+    .replace(/([a-záéíóúâêôãõç]):([a-záéíóúâêôãõç])/gi,'$1: $2')
+    .replace(/estimativapela/gi,'estimativa pela')
+    .replace(/(@[a-z0-9_.]+)só\b/gi,'$1 só')
+    .replace(/\bConfira aregra\b/g,'Confira a regra');
 }
 function mdInline(s){return mdFormat(esc(corrigeEspacosPremium(s)))}
 function mdCelulas(linha){
@@ -4269,7 +4308,7 @@ function precoFmt(v){
   }
   return limpaTextoInterno(t);
 }
-/* Preços reconferidos dos Achadinhos (24/12, um por um): o mapa
+/* Preços reconferidos dos Achadinhos (27/12, um por um): o mapa
    código do link -> [preço exibido antes, preço conferido] vem do
    servidor no Premium (achadinhos_precos), com "cupom" como terceiro
    item quando o preço final é com cupom no anúncio. O catálogo já
@@ -4326,7 +4365,7 @@ function itemPremium(item){
 }
 /* ---------- catálogo/fichas/receitas estruturados ----------
    Aceita lista, objeto agrupado por seção e campo resumo ao lado
-   (achadinhos: {resumo:…, produtos:[66]} renderiza a leva inteira). */
+   (achadinhos: {resumo:…, produtos:[65]} renderiza a leva inteira). */
 function rotuloGrupo(k){
   var t=String(k||'').replace(/[_-]+/g,' ').trim();
   return t?t.charAt(0).toUpperCase()+t.slice(1):'Achadinhos';
@@ -4465,8 +4504,7 @@ var FOTOS_PRODUTOS_POR_ARQUIVO={
   'carretilha-maruri-black-tamba-bt11':'assets/produtos/carretilha-maruri-black-tamba-bt11.webp','carretilha-maruri-black-tamba-bt11-2':'assets/produtos/carretilha-maruri-black-tamba-bt11-2.webp',
   'carretilha-maruri-black-tamba-bt11-3':'assets/produtos/carretilha-maruri-black-tamba-bt11-3.webp','carretilha-marine-new-ventura-vt10':'assets/produtos/carretilha-marine-new-ventura-vt10.webp',
   'carretilha-marine-new-ventura-vt10-2':'assets/produtos/carretilha-marine-new-ventura-vt10-2.webp','carretilha-marine-new-ventura-vt10-3':'assets/produtos/carretilha-marine-new-ventura-vt10-3.webp',
-  'carretilha-marine-versus-12000-gts':'assets/produtos/carretilha-marine-versus-12000-gts.webp','carretilha-marine-versus-12000-gts-2':'assets/produtos/carretilha-marine-versus-12000-gts-2.webp',
-  'carretilha-marine-versus-12000-gts-3':'assets/produtos/carretilha-marine-versus-12000-gts-3.webp','carretilha-shimano-slx-a-150xg':'assets/produtos/carretilha-shimano-slx-a-150xg.webp',
+  'carretilha-shimano-slx-a-150xg':'assets/produtos/carretilha-shimano-slx-a-150xg.webp',
   'carretilha-shimano-slx-a-150xg-2':'assets/produtos/carretilha-shimano-slx-a-150xg-2.webp','carretilha-shimano-slx-a-150xg-3':'assets/produtos/carretilha-shimano-slx-a-150xg-3.webp',
   'carretilha-marine-avenger-11000-ds':'assets/produtos/carretilha-marine-avenger-11000-ds.webp','carretilha-marine-avenger-11000-ds-2':'assets/produtos/carretilha-marine-avenger-11000-ds-2.webp',
   'carretilha-marine-avenger-11000-ds-3':'assets/produtos/carretilha-marine-avenger-11000-ds-3.webp','carretilha-marine-venza-11000':'assets/produtos/carretilha-marine-venza-11000.webp',
@@ -4481,8 +4519,7 @@ var FOTOS_PRODUTOS_POR_ARQUIVO={
   'vara-telescopica-molinete-1-70m-3':'assets/produtos/vara-telescopica-molinete-1-70m-3.webp','vara-telescopica-island-2-40m':'assets/produtos/vara-telescopica-island-2-40m.webp',
   'vara-telescopica-island-2-40m-2':'assets/produtos/vara-telescopica-island-2-40m-2.webp','vara-telescopica-island-2-40m-3':'assets/produtos/vara-telescopica-island-2-40m-3.webp',
   'vara-saint-hard-line-1-65m':'assets/produtos/vara-saint-hard-line-1-65m.webp','vara-saint-hard-line-1-65m-2':'assets/produtos/vara-saint-hard-line-1-65m-2.webp',
-  'vara-saint-hard-line-1-65m-3':'assets/produtos/vara-saint-hard-line-1-65m-3.webp','vara-marine-solara-6-0':'assets/produtos/vara-marine-solara-6-0.webp',
-  'vara-marine-solara-6-0-2':'assets/produtos/vara-marine-solara-6-0-2.webp','vara-marine-solara-6-0-3':'assets/produtos/vara-marine-solara-6-0-3.webp',
+  'vara-saint-hard-line-1-65m-3':'assets/produtos/vara-saint-hard-line-1-65m-3.webp',
   'vara-marine-laguna-ii-1-52m':'assets/produtos/vara-marine-laguna-ii-1-52m.webp','vara-marine-laguna-ii-1-52m-2':'assets/produtos/vara-marine-laguna-ii-1-52m-2.webp',
   'vara-marine-laguna-ii-1-52m-3':'assets/produtos/vara-marine-laguna-ii-1-52m-3.webp','vara-shimano-solara-2-13m':'assets/produtos/vara-shimano-solara-2-13m.webp',
   'vara-shimano-solara-2-13m-2':'assets/produtos/vara-shimano-solara-2-13m-2.webp','vara-shimano-solara-2-13m-3':'assets/produtos/vara-shimano-solara-2-13m-3.webp',
@@ -4528,9 +4565,10 @@ function fotoPremiumFalhou(img){
     })}
   img.removeAttribute('data-src');img.src=fotos[idx];
 }
-/* Total exibido dos Achadinhos: 66 enquanto o suporte de celular
-   (67º, cabeado no backend/Grave) não tem foto real e não entra na
-   lista; quando as fotos chegarem e ele entrar, volta a 67 sozinho. */
+/* Total exibido dos Achadinhos: 65 (a leva do servidor menos a
+   Vara Marine Solara pausada, deletada em 27/12, e a Carretilha
+   Versus 12000 de link quebrado, deletada em 28/12; o suporte de
+   celular entra na lista mesmo sem foto real). */
 function achTemSuporte(lista){
   return (lista||[]).some(function(it){
     if(!it||typeof it!=='object')return false;
@@ -4541,10 +4579,10 @@ function achTemSuporte(lista){
   });
 }
 function atualizaTotalAchadinhos(n){
-  if(!(n>=66))return; /* carga parcial não rebaixa o total da leva */
+  if(!(n>=65))return; /* carga parcial não rebaixa o total da leva */
   $$('[data-ach-total]').forEach(function(el){el.textContent=n});
   $$('[data-ach-lede]').forEach(function(el){
-    var troca=function(t){return String(t||'').replace(/\b6[67] produtos\b/,n+' produtos')};
+    var troca=function(t){return String(t||'').replace(/\b6[567] produtos\b/,n+' produtos')};
     el.setAttribute('data-txt-premium',troca(el.getAttribute('data-txt-premium')));
     if(el.dataset.txtSample)el.dataset.txtSample=troca(el.dataset.txtSample);
     /* texto Premium é puro; o da amostra tem o <span> já atualizado */
@@ -4557,6 +4595,12 @@ function renderProdutos(lista){
     if(!it||typeof it!=='object')return false;
     var titulo=campoTexto(it,['nome','titulo','title','name']);
     var urlRaw=textoPremium(campoBruto(it,['url','link','href','link_afiliado','url_afiliado','link_ml','url_ml']));
+    /* Vara Marine Solara azul: anúncio pausado, deletada da vitrine
+       (27/12) — a Shimano Solara continua. */
+    if(/meli\.la\/1RFaRZU\b/.test(urlRaw)||/marine[^a-z]*solara/i.test(titulo))return false;
+    /* Carretilha Versus 12000 GTS: link quebrado, deletada da
+       vitrine (28/12) — a vara Versus 6 m continua. */
+    if(/versus/i.test(titulo)&&/12000/.test(titulo))return false;
     if(urlRaw&&/^https?:\/\//.test(urlRaw)&&!urlML(urlRaw))return false; /* só ML */
     if(!(titulo||precoFmt(campoBruto(it,['preco','price','preco_texto','valor']))||urlML(urlRaw)))return false;
     var chave=(urlML(urlRaw)||titulo).toLowerCase();
@@ -4596,7 +4640,7 @@ function renderProdutos(lista){
     +[['todos','Todos os preços'],['ate-50','Até R$ 50'],['ate-100','Até R$ 100'],['premium','Acima de R$ 300']]
       .map(function(f,i){return '<button type="button" data-prem-price="'+f[0]+'" aria-pressed="'
         +(i===0?'true':'false')+'">'+f[1]+'</button>'}).join('')+'</div>'
-    +'<p class="prem-count" data-prem-count>'+itens.length+' produtos · só Mercado Livre · preços conferidos em 24/12</p>'
+    +'<p class="prem-count" data-prem-count>'+itens.length+' produtos · só Mercado Livre · preços conferidos em 27/12</p>'
     +'<div class="empty prem-empty" data-prem-empty hidden><b>Nenhum achadinho nesse filtro</b>Limpa a busca ou volta pra todas as seções.</div></div>';
   ordem.forEach(function(g){
     html+='<div class="prem-sec" data-prem-sec data-grupo="'+esc(g)+'"><h3>'+esc(g)
@@ -5059,6 +5103,11 @@ var CHAVES_TELA_SERVIDOR={vale:1,today:1,cond:1,pontos:1,iscas:1,aprenda:1,inici
 function htmlTelaServidor(key){
   var h=TELAS_HTML[key];
   if(typeof h!=='string'||!h.trim())return '';
+  /* quem ve isto JA e Premium: selo "Premium liberado" nao entra,
+     e o Grave nao repete o titulo que a tela ja mostra */
+  h=h.replace(/<span[^>]*>\s*(?:REC\s*·\s*)?Premium liberado\s*<\/span>/gi,'')
+     .replace(/<span[^>]*>\s*REC\s*·\s*PREMIUM LIBERADO\s*<\/span>/gi,'');
+  if(key==='grave')h=h.replace(/<h[23][^>]*>\s*Grave sua pescaria\s*<\/h[23]>/i,'');
   /* foto do servidor (ex.: suporte no Grave) só baixa quando a tela
      abre e a foto chega perto: data-src + observador preguiçoso */
   h=h.replace(/<\/(span|b|strong|em|i)><(span|b|strong|em|i)([\s>])/gi,'</$1> <$2$3');
@@ -5173,7 +5222,7 @@ function renderizaConteudoPremium(data){
       var lista=listaDaTela(data,key,valor);
       var listaProfunda=buscaListaProfunda(data,key);
       if(listaProfunda&&(!lista||listaProfunda.length>lista.length))lista=listaProfunda;
-      var minimo={peixes:14,receitas:42,achadinhos:(lista&&achTemSuporte(lista)?67:66)}[key]||0;
+      var minimo={peixes:14,receitas:42,achadinhos:65}[key]||0;
       /* receitas: quem manda é o conteudo_md do servidor confirmado
          Premium; lista estruturada (de qualquer outra parte da carga)
          não passa na frente dele. Sem markdown, a lista estruturada
@@ -5557,7 +5606,8 @@ function montaFerramentas(){
       +'<button class="btn btn-sun" type="submit" id="d-submit" style="justify-content:center">Registrar captura</button></form>'
       +'<div class="io-row"><button class="btn btn-line" type="button" id="diario-export">Exportar diário</button>'
       +'<label class="btn btn-line file-btn">Importar diário<input type="file" accept="application/json" id="diario-import"></label></div>'
-      +'<p class="lede" style="margin-top:10px">O registro fica nesta sessão do app. Exporta o arquivo pra guardar tuas capturas e importa quando voltar.</p>'
+      +'<p class="lede" style="margin-top:10px">O registro do Diário fica nesta sessão do app — exporta o arquivo pra guardar e importa quando voltar. <b>Captura do Ranking é outra coisa:</b> ela salva na tua conta, na Minha Traia, e não aparece aqui no Diário.</p>'
+      +'<button class="btn btn-line btn-small" type="button" data-goto="minhatraia" style="margin-top:8px">Ver minhas capturas do Ranking</button>'
       +'<div id="diario-lista"></div>';
     var fotoData='',fotoTokenD=0,fotoProcessando=false,salvandoD=false;
     var fotoArquivoD=null,fotoPreviewUrlD='';
@@ -6445,6 +6495,7 @@ function climaRender(){
     +'<div><b>'+climaFmt(d.vento)+' km/h</b><span>Vento agora</span></div>'
     +'<div><b>'+esc(d.nascer)+'–'+esc(d.por)+'</b><span>Nascer e pôr do sol</span></div>'
     +'</div>'
+    +ventoLuaAlertasHtml(d)
     +'<div class="verdict '+cls+'" style="margin-top:13px"><b>'+esc(veredito)+'</b>'+esc(detalhe)
     +'<small>Água estimada pela média do ar dos últimos dias em '+esc(d.cidade)
     +' — estimativa, não sensor no rio, e não promete peixe.</small></div>'
@@ -6465,9 +6516,9 @@ function climaBuscaForecast(lat,lon,cidade){
   if(out)out.innerHTML='<p>Buscando o clima de '+esc(cidade)+'…</p>';
   var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)
     +'&longitude='+encodeURIComponent(lon)
-    +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation'
-    +'&hourly=temperature_2m,precipitation_probability,weather_code'
-    +'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,weather_code'
+    +'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation'
+    +'&hourly=temperature_2m,precipitation_probability,precipitation,weather_code,wind_speed_10m,wind_gusts_10m'
+    +'&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset,weather_code'
     +'&timezone=auto&past_days=2&forecast_days=8';
   return climaFetchJson(url).then(function(j){
     if(!isPremium())return; /* caiu pra grátis no meio: clima não entra */
@@ -6488,7 +6539,11 @@ function climaBuscaForecast(lat,lon,cidade){
     for(var hi2=idxAgora;hi2>=0&&hi2<idxAgora+24&&hi2<(hourly.time||[]).length;hi2++){
       if(typeof hourly.temperature_2m[hi2]!=='number')break;
       horas.push({hora:hora(hourly.time[hi2]),temp:hourly.temperature_2m[hi2],
-        chuva:(hourly.precipitation_probability||[])[hi2]});
+        chuva:(hourly.precipitation_probability||[])[hi2],
+        chuvaMm:(hourly.precipitation||[])[hi2],
+        code:(hourly.weather_code||[])[hi2],
+        vento:(hourly.wind_speed_10m||[])[hi2],
+        rajada:(hourly.wind_gusts_10m||[])[hi2]});
     }
     /* faixa dos próximos dias: hoje + 7, com ícone e máxima/mínima */
     var dias=[];
@@ -6504,7 +6559,11 @@ function climaBuscaForecast(lat,lon,cidade){
       }
       dias.push({rotulo:rotulo,hoje:di===hojeIdx,
         code:(daily.weather_code||[])[di],
-        max:daily.temperature_2m_max[di],min:daily.temperature_2m_min[di]});
+        max:daily.temperature_2m_max[di],min:daily.temperature_2m_min[di],
+        chuvaProb:(daily.precipitation_probability_max||[])[di],
+        chuvaMm:(daily.precipitation_sum||[])[di],
+        ventoMax:(daily.wind_speed_10m_max||[])[di],
+        rajadaMax:(daily.wind_gusts_10m_max||[])[di]});
     }
     if(typeof cur.temperature_2m!=='number'
       ||typeof (daily.temperature_2m_min||[])[hojeIdx]!=='number'
@@ -6513,8 +6572,10 @@ function climaBuscaForecast(lat,lon,cidade){
       ||!(daily.sunrise||[])[hojeIdx]||!(daily.sunset||[])[hojeIdx]
       ||horas.length<24||dias.length<4)
       throw new Error('clima incompleto');
-    climaAtual={cidade:cidade,temp:cur.temperature_2m,condicao:climaCodigo(cur.weather_code),
+    climaAtual={cidade:cidade,lat:+lat,lon:+lon,temp:cur.temperature_2m,condicao:climaCodigo(cur.weather_code),
       vento:cur.wind_speed_10m||0,
+      ventoDir:(typeof cur.wind_direction_10m==='number'?cur.wind_direction_10m:null),
+      rajada:(typeof cur.wind_gusts_10m==='number'?cur.wind_gusts_10m:null),
       min:(daily.temperature_2m_min||[])[hojeIdx],max:(daily.temperature_2m_max||[])[hojeIdx],
       chuva:(daily.precipitation_probability_max||[])[hojeIdx],
       nascer:hora((daily.sunrise||[])[hojeIdx]),por:hora((daily.sunset||[])[hojeIdx]),
@@ -6928,6 +6989,123 @@ function hojeRender(){
   hojeRenderClima();
   hojeRenderNotif();
 }
+
+/* ---------- vento no mapa, calendario lunar e alertas (Premium) ----------
+   Vento/alertas: mesma previsão real do Open-Meteo ja usada no clima.
+   Lua: calculo astronomico local (idade da lua), indicador complementar.
+   Nada aqui promete peixe nem push: aviso continua só no esquema
+   "Vou pescar hoje" ativado pelo pescador. */
+function ventoCardinal(graus){
+  if(typeof graus!=='number'||isNaN(graus))return '—';
+  var nomes=['N','NE','L','SE','S','SO','O','NO'];
+  return nomes[Math.round(((graus%360)+360)%360/45)%8];
+}
+function ventoMapaHtml(d){
+  if(!d||typeof d.ventoDir!=='number')return '';
+  var para=(d.ventoDir+180)%360; /* seta aponta pra onde o vento vai */
+  var de=ventoCardinal(d.ventoDir),pra=ventoCardinal(para);
+  var rajada=(typeof d.rajada==='number')?climaFmt(d.rajada):'—';
+  var leitura=d.vento>=30?'Vento forte: isca artificial sofre, arremesso curto e recolhimento com a ponta baixa. Se tiver rajada, pensa duas vezes antes de entrar na água.'
+    :d.vento>=18?'Vento empurrando bem: arremessa a favor dele pra ganhar distância e trabalha a isca voltando contra a corrente do vento.'
+    :d.vento>=8?'Vento leve a moderado: ajuda a disfarça a linha na superfície e empurra comida pra margem pra onde ele sopra.'
+    :'Quase sem vento: superfície lisa, peixe mais arisco — isca menor e arremesso mais longe do barco/margem.';
+  return '<div class="vla-card"><span class="tag sun">Vento no mapa</span>'
+    +'<h3>Direção do vento em '+esc(d.cidade)+'</h3>'
+    +'<div class="vla-vento">'
+    +'<svg class="vla-bussola" viewBox="0 0 120 120" role="img" aria-label="Bússola do vento: soprando de '+de+' para '+pra+'">'
+    +'<circle cx="60" cy="60" r="54" fill="none" stroke="var(--line)" stroke-width="2"/>'
+    +'<text x="60" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">N</text>'
+    +'<text x="60" y="112" text-anchor="middle" font-size="13" font-weight="800" fill="var(--muted)">S</text>'
+    +'<text x="106" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="var(--muted)">L</text>'
+    +'<text x="14" y="65" text-anchor="middle" font-size="13" font-weight="800" fill="var(--muted)">O</text>'
+    +'<g transform="rotate('+para+' 60 60)"><path d="M60 22 L68 62 L60 54 L52 62 Z" fill="var(--sun)"/></g>'
+    +'<circle cx="60" cy="60" r="4" fill="var(--river)"/></svg>'
+    +'<div class="vla-vento-dados"><b>'+climaFmt(d.vento)+' km/h</b> de '+de+' para '+pra
+    +'<p>Rajada agora: <b>'+rajada+' km/h</b>. A seta aponta pra onde o vento vai — e pra essa margem que ele empurra comida e peixe miúdo.</p>'
+    +'<p>'+leitura+'</p></div></div>'
+    +'<p class="small">Bússola do vento no teu ponto (previsão Open-Meteo), não é sensor no rio.</p></div>';
+}
+function luaIdade(data){
+  var sinodico=29.530588853;
+  var ref=Date.UTC(2000,0,6,18,14)/86400000; /* lua nova conhecida */
+  var dias=data.getTime()/86400000-ref;
+  var idade=dias%sinodico;if(idade<0)idade+=sinodico;
+  return idade;
+}
+function luaFase(idade){
+  var f=idade/29.530588853;
+  if(f<0.033||f>=0.967)return{nome:'Lua nova',icone:'🌑'};
+  if(f<0.217)return{nome:'Lua crescente',icone:'🌒'};
+  if(f<0.283)return{nome:'Quarto crescente',icone:'🌓'};
+  if(f<0.467)return{nome:'Crescente gibosa',icone:'🌔'};
+  if(f<0.533)return{nome:'Lua cheia',icone:'🌕'};
+  if(f<0.717)return{nome:'Minguante gibosa',icone:'🌖'};
+  if(f<0.783)return{nome:'Quarto minguante',icone:'🌗'};
+  return{nome:'Lua minguante',icone:'🌘'};
+}
+function luaHtml(){
+  var hoje=new Date();hoje.setHours(12,0,0,0);
+  var idade=luaIdade(hoje),fase=luaFase(idade);
+  var iluminada=Math.round((1-Math.cos(2*Math.PI*idade/29.530588853))/2*100);
+  var orientacao=/cheia/i.test(fase.nome)?'Noite clara: peixe enxerga melhor a isca na superfície e no raso — fim de tarde e noite rendem mais que o meio-dia.'
+    :/nova/i.test(fase.nome)?'Noite escura: predador caçando pelo movimento — isca com vibração e barulho ajuda a ser achada.'
+    :/crescente/i.test(fase.nome)?'Lua crescendo: muita gente marca os melhores dias da semana da cheia. Amanhecer e fim de tarde seguem mandando.'
+    :'Lua minguando: costuma ser semana mais fraca no relato dos pescadores — capricha no horário e na água estimada.';
+  var ano=hoje.getFullYear(),mes=hoje.getMonth();
+  var primeiro=new Date(ano,mes,1),ultimo=new Date(ano,mes+1,0);
+  var cal='<div class="vla-cal" aria-label="Calendário lunar do mes">'
+    +['dom','seg','ter','qua','qui','sex','sab'].map(function(x){
+      return '<span class="vla-dow">'+x+'</span>'}).join('');
+  for(var v=0;v<primeiro.getDay();v++)cal+='<span aria-hidden="true"></span>';
+  for(var dia=1;dia<=ultimo.getDate();dia++){
+    var dt=new Date(ano,mes,dia,12),fz=luaFase(luaIdade(dt));
+    cal+='<span'+(dia===hoje.getDate()?' class="hoje"':'')+' title="'+fz.nome+'"><b>'+fz.icone+'</b>'+dia+'</span>';
+  }
+  cal+='</div>';
+  var mesNome=hoje.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  return '<div class="vla-card"><span class="tag sun">Calendário lunar</span>'
+    +'<h3>'+esc(mesNome.charAt(0).toUpperCase()+mesNome.slice(1))+'</h3>'
+    +'<div class="vla-lua-hoje"><span class="vla-lua-icone" aria-hidden="true">'+fase.icone+'</span>'
+    +'<div><b>Hoje: '+fase.nome+'</b><p>'+iluminada+'% iluminada · idade da lua '+climaFmt(idade)+' dias</p></div></div>'
+    +'<p>'+orientacao+'</p>'+cal
+    +'<p class="small">A lua é indicador complementar: quem manda é clima, vento, chuva e água estimada. Nao promete peixe.</p></div>';
+}
+function alertasHtml(d){
+  if(!d)return '';
+  var itens=[];
+  function nivel(txt,forte){itens.push({txt:txt,forte:!!forte})}
+  var raj24=0,vento24=0,chuvaMm24=0,trovoada=false;
+  (d.horas||[]).forEach(function(h){
+    if(typeof h.rajada==='number')raj24=Math.max(raj24,h.rajada);
+    if(typeof h.vento==='number')vento24=Math.max(vento24,h.vento);
+    if(typeof h.chuvaMm==='number')chuvaMm24+=h.chuvaMm;
+    if(h.code>=95&&h.code<=99)trovoada=true;
+  });
+  if(trovoada)nivel('<b>Trovoada nas próximas 24h</b> na previsão de '+esc(d.cidade)+'. Raio na água não tem negociação: espera passar longe da margem e da vara de carbono.',true);
+  if(raj24>=40)nivel('<b>Rajada forte hoje:</b> ate '+climaFmt(raj24)+' km/h nas próximas 24h. Barco pequeno e caiaque, repensa; na margem, cuidado com galho e linha voando.',true);
+  else if(raj24>=30)nivel('<b>Rajada de atenção hoje:</b> ate '+climaFmt(raj24)+' km/h. Arremesso contra o vento vira bagunça — pesca a favor dele.',false);
+  else if(vento24>=25)nivel('<b>Vento sustentado hoje:</b> ate '+climaFmt(vento24)+' km/h. Onda curta e linha arrastando: isca mais pesada e ponta da vara baixa.',false);
+  if(chuvaMm24>=10)nivel('<b>Chuva boa vindo:</b> uns '+climaFmt(chuvaMm24)+' mm nas próximas 24h. Agua subindo e turvando muda o ponto — e barranco escorrega.',chuvaMm24>=25);
+  else if(typeof d.chuva==='number'&&d.chuva>=70)nivel('<b>Chance alta de chuva hoje:</b> '+Math.round(d.chuva)+'%. Leva capa e protege o celular da foto da captura.',false);
+  (d.dias||[]).slice(1).forEach(function(dia){
+    var motivos=[];
+    if(typeof dia.rajadaMax==='number'&&dia.rajadaMax>=40)motivos.push('rajada ate '+climaFmt(dia.rajadaMax)+' km/h');
+    if(typeof dia.chuvaMm==='number'&&dia.chuvaMm>=15)motivos.push('chuva de uns '+climaFmt(dia.chuvaMm)+' mm');
+    else if(typeof dia.chuvaProb==='number'&&dia.chuvaProb>=80)motivos.push(Math.round(dia.chuvaProb)+'% de chance de chuva');
+    if(dia.code>=95&&dia.code<=99)motivos.push('trovoada');
+    if(motivos.length)nivel('<b>'+esc(dia.rotulo)+':</b> '+motivos.join(', ')+'. Se for o dia da pescaria, planeja horário e ponto pensando nisso.',motivos.length>1);
+  });
+  var corpo=itens.length?itens.map(function(i){
+      return '<div class="vla-alerta '+(i.forte?'forte':'atenção')+'"><span aria-hidden="true">'+(i.forte?'⚠️':'👀')+'</span><span>'+i.txt+'</span></div>'}).join('')
+    :'<div class="vla-alerta ok"><span aria-hidden="true">✅</span><span><b>Sem alerta de vento forte ou chuva</b> pra hoje e pros próximos dias em '+esc(d.cidade)+'. Confere de novo antes de sair — previsão muda.</span></div>';
+  return '<div class="vla-card"><span class="tag sun">Alertas</span>'
+    +'<h3>Vento e chuva: hoje e próximos dias</h3>'+corpo
+    +'<p class="small">Previsao real do Open-Meteo pra tua cidade. Isto não é aviso no celular: notificação continua só no esquema "Vou pescar hoje", se tu ativar.</p></div>';
+}
+function ventoLuaAlertasHtml(d){
+  return '<div class="vento-lua-alertas">'+ventoMapaHtml(d)+alertasHtml(d)+luaHtml()+'</div>';
+}
+
 function hojeRenderClima(){
   var out=$('#hoje-clima');if(!out)return;
   if(!isPremium()){out.innerHTML='';return} /* clima fechado no free */
@@ -6946,6 +7124,7 @@ function hojeRenderClima(){
     +'<div><b>'+(nota==null?'—':climaFmt(nota)+' / 10')+'</b><span>Nota de hoje: '+esc(melhor.nome)+'</span></div>'
     +'</div>'
     +climaGraficoHtml(d)
+    +ventoLuaAlertasHtml(d)
     +'<div class="verdict '+(nota>=6.5?'ok':(d.aguaEst<melhor.temp[0]?'cold':'hot'))
     +'" style="margin-top:13px"><b>'+esc(hojeNotaRotulo(nota))+': '+esc(melhor.nome)
     +' é '+quem+'</b>Água estimada em '+climaFmt(d.aguaEst)+' °C e a faixa boa dele é '
