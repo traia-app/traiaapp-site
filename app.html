@@ -1915,6 +1915,234 @@ body[data-tela="inicio"] .app-top{display:none}
   .mh-dica{grid-template-columns:104px 1fr}
   .mh-dica img{width:104px}
 }
+
+/* ===== REFORMA VISUAL COMPLETA (30/12): app inteiro na pegada da
+   Home cópia fiel — fundo verde muito escuro, cards verde com borda
+   verde-limão, títulos itálicos, chips verde-limão, botões
+   laranja/verde. Sobrescreve o tema claro antigo em TODAS as telas,
+   inclusive conteúdo vindo do servidor Premium. ===== */
+:root{
+  --bg:#021007; --surface:#032a17; --surface2:#053a20; --ink:#f2f8f4;
+  --muted:#a9cbb4; --line:rgba(94,232,10,.35); --river:#8df04e;
+  --river2:#5ee80a; --deep:#021007; --sun:#f66601; --sun2:#ff8a1e;
+  --gold:#ffd23e; --chip:#0a4a26; --lock:#ffd23e; --lockbg:#2a2103;
+  --shadow:0 14px 34px rgba(0,0,0,.5);
+}
+html{background:#021007}
+body{background:linear-gradient(180deg,#021007,#03150a 40%,#021007);color:var(--ink)}
+img[data-src]{background:#053a20}
+.app{background:#021007;border-color:rgba(94,232,10,.28)}
+.screen{color:var(--ink)}
+.screen h2,.sec-t,.card h3,.feature h3{font-style:italic}
+.screen h2{color:#fff}
+.sec-t{color:#fff}
+.sec-t button{color:#8df04e}
+.lede,.screen .lede{color:var(--muted)}
+
+/* cabeçalho interno igual à referência: logo + TRAIAAPP */
+.app-top{background:linear-gradient(180deg,#04240f,#021007);
+  border-bottom:1.2px solid rgba(94,232,10,.35);color:#fff}
+.app-top .who{gap:6px}
+.app-top .top-logo{width:46px;height:37px;object-fit:contain;flex:none;
+  filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
+.app-top b{font-style:italic;font-size:1.18rem;letter-spacing:.01em;color:#fff}
+.app-top b em{font-style:italic;color:#5ee80a}
+.app-top small{color:#cfe6d6;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase}
+.avatar{background:linear-gradient(140deg,#f66601,#ffd23e);color:#231a02}
+.pill{background:rgba(94,232,10,.14);border-color:rgba(94,232,10,.5);color:#d9ffb8}
+.top-cta{background:linear-gradient(120deg,#f66601,#ff8a1e)}
+
+/* cards e superfícies */
+.card,.entry-row,.rio-card,.isca-out,.shortcuts button,.faq details,
+.note,.lock-gate,.sheet .box,.modal .box,.toast{
+  background:linear-gradient(160deg,#053a20,#032a17);
+  border:1.2px solid rgba(94,232,10,.35);color:var(--ink)}
+.card .pad p,.feature p,.rio-card p,.isca-out p,.entry-row small{color:var(--muted)}
+.entry-row svg,.shortcuts svg{color:#8df04e}
+.entry-row .seta{color:#8df04e}
+.tag{background:#0a4a26;color:#b6ff7a}
+.tag.sun{background:#2a2103;color:#ffd23e}
+.feature .go{color:#ff8a1e}
+.note{background:#2a2103;color:#ffd23e;border-color:rgba(255,210,62,.4)}
+.faq summary::after{background:#0a4a26;color:#8df04e}
+.faq .faq-b{color:var(--muted)}
+.sheet-x{background:#0a4a26;color:#fff}
+
+/* botões */
+.btn-sun{background:linear-gradient(120deg,#f66601,#ff8a1e);color:#fff}
+.btn-sun:hover{background:linear-gradient(120deg,#ff7a14,#ffa03e)}
+.btn-ghost{background:rgba(94,232,10,.12);color:#d9ffb8;border:1px solid rgba(94,232,10,.5)}
+.btn-line,.btn-outline,.btn-small-line{background:rgba(94,232,10,.1);color:#d9ffb8;
+  border:1.5px solid rgba(94,232,10,.5)}
+.btn-light{background:#8df04e;color:#0a2e12}
+.btn-danger{background:#2a0d0d;color:#ffab9e;border-color:#7a3a32}
+.home-hoje .go{background:#8df04e;color:#0a2e12}
+
+/* chips, filtros, busca e formulários */
+.chips button{background:#032a17;border-color:rgba(94,232,10,.4);color:#e8f3ec}
+.chips button.on{background:linear-gradient(120deg,#5ee80a,#35c759);
+  border-color:#5ee80a;color:#06280f}
+.search,input,select,textarea{background:#032a17!important;color:var(--ink)!important;
+  border-color:rgba(94,232,10,.4)!important}
+input::placeholder,textarea::placeholder{color:#7fa58c}
+label{color:var(--ink)}
+
+/* clima / hoje / condições */
+.cond,.rec,.vale,.today,.layer-box,.stats div,.hook-out{
+  background:linear-gradient(160deg,#053a20,#032a17);
+  border:1.2px solid rgba(94,232,10,.45);color:#fff}
+.cond .where,.cond-grid span,.hours .lbl,.rec p,.vale p,.vale .small,
+.today p,.today .small,.stats span,.hook-out p{color:#cfe6d6}
+.cond-grid div{background:rgba(2,16,7,.45);border:1px solid rgba(94,232,10,.25)}
+.cond-fish select,.vale-form select,.clima select,.clima input{
+  background:#021007!important;color:#fff!important;border:1.5px solid rgba(94,232,10,.45)!important}
+.verdict{color:#eaffef}
+.verdict.ok{background:#0a4a26}.verdict.cold{background:#0a3548}.verdict.hot{background:#4a2a08}
+.temp-chip{background:#0a4a26;color:#b6ff7a;border-color:rgba(94,232,10,.5)}
+.today .chips button,.vale .chips button{background:rgba(2,16,7,.45);
+  border-color:rgba(94,232,10,.45);color:#fff}
+.today .chips button.on,.vale .chips button.on{
+  background:linear-gradient(120deg,#f66601,#ff8a1e);border-color:#f66601;color:#fff}
+.hoje-modo button{background:rgba(2,16,7,.45);border-color:rgba(94,232,10,.45)}
+.hoje-modo button.on{background:linear-gradient(120deg,#f66601,#ff8a1e);border-color:#f66601}
+.hoje-acoes button{background:rgba(94,232,10,.12);border-color:rgba(94,232,10,.5);color:#d9ffb8}
+.notif-row span{color:#cfe6d6}
+.switch{background:#0a4a26}
+.switch i{background:#fff}
+
+/* peixes, receitas, trilhas e conteúdo Premium do servidor */
+.fish-card,.recipe-card,.prem-card,.lure,.spot,.top10 li{
+  background:linear-gradient(165deg,#053a20,#03200f);
+  border:1.2px solid rgba(94,232,10,.35);color:var(--ink)}
+.premium-md,.md{color:var(--ink)}
+.premium-md .md pre{background:#021007;color:#d9ffb8;border:1px solid rgba(94,232,10,.3)}
+.premium-md a,.md a{color:#8df04e}
+.tucu-hero{background:#021007}
+.layer-box .dl span{color:#fff}
+.quote{background:linear-gradient(120deg,#4a2a08,#f66601)}
+.quote small{color:#ffe3c9}
+.deal-hero{background:linear-gradient(135deg,#2a1503,#f66601)}
+.teaser{background:linear-gradient(135deg,#053a20,#021007);
+  border:1.2px solid rgba(255,210,62,.55)}
+
+/* achadinhos / loja */
+.vit .card,.vit .item{background:linear-gradient(165deg,#053a20,#03200f);
+  border:1.2px solid rgba(94,232,10,.35);color:var(--ink)}
+.vit .filters button{background:#032a17;border-color:rgba(94,232,10,.4);color:#e8f3ec}
+.vit .filters button[aria-pressed="true"]{
+  background:linear-gradient(120deg,#5ee80a,#35c759);border-color:#5ee80a;color:#06280f}
+.vit .tag.badge-baratinho{background:#0a4a26;color:#b6ff7a;border-color:rgba(94,232,10,.5)}
+.vit .buy{background:linear-gradient(120deg,#109025,#35c759);color:#fff}
+.vit .price,.vit .price .value{color:#fff}
+.vit .how{background:linear-gradient(160deg,#053a20,#032a17);
+  border:1.2px solid rgba(94,232,10,.35)}
+.shop .ic{color:#fff}
+
+/* ranking / minha traia / top peixes (paleta clara antiga -> tema novo) */
+.proto{--p-bg:#032a17;--p-azul:#8df04e;--p-verde:#35c759;--p-areia:#ffd23e;
+  --p-laranja:#f66601;--p-ink:#f2f8f4;--p-mut:#a9cbb4;
+  --p-line:rgba(94,232,10,.35);
+  background:linear-gradient(180deg,#021007,#032a17);color:var(--p-ink);
+  border:1.2px solid rgba(94,232,10,.35)}
+.proto .p-badge{background:#ffd23e;color:#231a02}
+.p-tabs,.p-stats,.p-seg{background:#021007}
+.p-tabs button.on{background:linear-gradient(120deg,#5ee80a,#35c759);color:#06280f}
+.p-seg button.on{background:linear-gradient(120deg,#109025,#35c759);color:#fff}
+.p-hero{background:linear-gradient(150deg,#053a20,#021007);
+  border:1.2px solid rgba(255,210,62,.55)}
+.p-avatar{background:#ffd23e;color:#231a02}
+.p-nivel .pts{background:#8df04e;color:#06280f}
+.p-bar i{background:#ffd23e}
+.p-sp,.p-rank li,.p-item,.p-cap,.p-status,.p-perfil{
+  background:linear-gradient(165deg,#053a20,#03200f)}
+.p-rank .pos{background:#021007;color:#ffd23e}
+.p-rank li.top1 .pos{background:#ffd23e;color:#231a02}
+.p-rank .av{background:#0a4a26;color:#b6ff7a}
+.p-rank .pontos{color:#8df04e}
+.p-rank li.voce{border-color:#ffd23e;background:linear-gradient(165deg,#3a2f05,#1c1702)}
+.p-rank li.voce .quem b{color:#ffd23e}
+.p-rank .thumb{background:#0a4a26}
+.p-form input,.p-form select{background:#021007!important;color:#fff!important}
+.p-foto{border-color:rgba(94,232,10,.6);background:#032a17;color:#fff}
+.p-foto small{color:#cfe6d6}
+.p-foto-remover,.foto-remover{background:#2a0d0d;color:#ffab9e;border-color:#7a3a32}
+.p-erro,.ta-erro,.buy-erro{background:#3d1d12;color:#ffb59d}
+.p-cta{background:linear-gradient(120deg,#f66601,#ff8a1e)}
+.p-item .ic{background:#0a4a26;color:#8df04e}
+.p-buy{background:linear-gradient(120deg,#109025,#35c759)}
+.p-vazio{background:#032a17;border-color:rgba(94,232,10,.6)}
+.p-ok{background:#0a4a26;color:#b6ff7a}
+.p-foto-btn{background:linear-gradient(120deg,#109025,#35c759)}
+.p-btn-line{background:rgba(94,232,10,.1);color:#d9ffb8}
+.p-btn-remover{color:#ffab9e;border-color:#7a3a32}
+.foto-erro-txt{color:#ff9d94}
+
+/* diário, meus pontos, mapas */
+.mapbox,.mymap{background:#032a17;border-color:rgba(94,232,10,.35)}
+.mypin.pending{background:#021007;color:#ff8a1e}
+.diario-card,.ponto-card,.captura-card{
+  background:linear-gradient(165deg,#053a20,#03200f);
+  border:1.2px solid rgba(94,232,10,.35);color:var(--ink)}
+
+/* plano / premium / compra */
+.plan{background:linear-gradient(165deg,#053a20,#03200f);
+  border:1.2px solid rgba(94,232,10,.4);color:var(--ink)}
+.plan.pro{background:linear-gradient(160deg,#141005,#070b08);
+  border:1.5px solid rgba(255,210,62,.75);color:#fff}
+.buy-card-cartao{background:linear-gradient(150deg,#7a3403,#f66601);border-color:#ff8a1e}
+.buy-card-pix{background:linear-gradient(150deg,#053a20,#021007);
+  border-color:rgba(94,232,10,.6)}
+.buy-card-cta{background:#fff;color:#8a3403}
+.buy-card-pix .buy-card-cta{background:linear-gradient(120deg,#f66601,#ff8a1e);color:#fff}
+.plan.pro .buy-again .btn-line{background:rgba(255,210,62,.14);color:#ffd23e;
+  border-color:rgba(255,210,62,.6)}
+.pix-qr{background:#fff}
+.vla-alerta.forte{background:#3d1d12;border-color:#7a3a32;color:#ffb59d}
+
+/* aprenda / grave / iniciante */
+.rec-hero,.proof-grid div,.audience{
+  background:linear-gradient(150deg,#1c0d02,#7a3403 58%,#f66601);
+  border:1.2px solid rgba(255,138,30,.5)}
+.gravar-bar{background:linear-gradient(120deg,#1c0d02,#7a3403 58%,#f66601);
+  border:1.2px solid rgba(255,138,30,.5)}
+.sair-hoje{background:linear-gradient(150deg,#7a3403,#f66601 68%,#ff8a1e);
+  border:1.2px solid rgba(255,210,62,.55)}
+.sair-btns #sair-sim{background:#8df04e;color:#06280f;border-color:#8df04e}
+.sair-btns #sair-nao.on{background:#021007;border-color:#5ee80a}
+#sair-hoje .lock-gate .btn-sun{background:#8df04e;color:#06280f}
+
+/* folhas, avisos e login */
+.sheet .box,.push{background:linear-gradient(165deg,#053a20,#021007);color:#fff;
+  border:1.2px solid rgba(94,232,10,.4)}
+.push .p-top{color:#a9cbb4}
+.push-actions button{border-color:rgba(94,232,10,.45);background:#032a17;color:#e8f3ec}
+.push-actions button.main{background:linear-gradient(120deg,#f66601,#ff8a1e);
+  border-color:#f66601;color:#fff}
+.row{background:linear-gradient(165deg,#053a20,#03200f);
+  border:1.2px solid rgba(94,232,10,.3);color:var(--ink)}
+.row small{color:var(--muted)}
+.row svg{color:#8df04e}
+table{color:var(--ink)}
+th,td{border-color:rgba(94,232,10,.3)}
+hr{border-color:rgba(94,232,10,.3)}
+a{color:#8df04e}
+::selection{background:#5ee80a;color:#06280f}
+
+@media(max-width:640px){
+  .app-top{padding:10px 12px;gap:8px}
+  .app-top .top-logo{width:38px;height:31px}
+  .app-top b{font-size:1.02rem}
+  .app-top small{font-size:.52rem;letter-spacing:.1em}
+  .top-cta{padding:8px 12px;font-size:.8rem;min-height:38px}
+  .pill{padding:6px 10px;font-size:.74rem}
+}
+
+.clima{background:linear-gradient(160deg,#053a20,#032a17);
+  border:1.2px solid rgba(94,232,10,.45)}
+.clima-form .clima-busca{background:#021007;color:#8df04e;
+  border:1.5px solid rgba(94,232,10,.45)}
+.clima-form .clima-busca input{background:transparent!important;color:#fff!important}
+.clima-grid div{background:rgba(2,16,7,.45);border:1px solid rgba(94,232,10,.25)}
 </style>
 </head>
 <body data-tela="inicio">
@@ -1925,8 +2153,8 @@ body[data-tela="inicio"] .app-top{display:none}
   <div class="app" aria-label="TraiaApp">
     <div class="app-top">
       <div class="who">
-        <div class="avatar" aria-hidden="true">TA</div>
-        <div><b>TraiaApp</b><small id="top-sub">Pescaria de hoje</small></div>
+        <img class="top-logo" src="assets/home-logo-peixe.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
+        <div><b>TRAIA<em>APP</em></b><small id="top-sub">Seu parceiro de pescaria</small></div>
       </div>
       <span style="display:flex;gap:8px;align-items:center"><button class="top-cta" type="button" data-goto="plano">Quero assinar</button><button class="pill conta-pill" type="button" id="conta-btn">Entrar</button></span>
     </div>
