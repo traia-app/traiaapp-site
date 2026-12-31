@@ -13,7 +13,7 @@
    - Pedido com ta_saiu/assinatura (sair da conta, volta do pagamento)
      nunca é respondido nem guardado pelo cache. Ao sair, o app apaga
      todos os caches deste aparelho. */
-var CACHE = 'traiaapp-casca-v20261230-carrossel-auto';
+var CACHE = 'traiaapp-casca-v20261230-atalhos-home';
 var CACHE_FOTOS = 'traiaapp-fotos-v20261223-app-leve';
 var CASCA = [
   'app.html',
