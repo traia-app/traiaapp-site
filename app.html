@@ -1831,18 +1831,25 @@ body.sheet-open{overflow:hidden}
 .mh-sec-head h3 img{height:16px;width:auto}
 .mh-ver{background:none;border:0;color:#8df04e;font-weight:800;font-size:.68rem;
   padding:4px 1px;min-height:30px;white-space:nowrap}
-.mh-peixes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.mh-peixe{background:linear-gradient(165deg,#053a20,#03200f);border:1.2px solid rgba(94,232,10,.42);
+/* carrossel com todos os peixes do guia (pedido dele 30/12):
+   desliza pro lado no celular e no PC, próximo card espiando */
+.mh-peixes{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;
+  margin:0 -9px;padding:2px 9px 8px;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab}
+.mh-peixes::-webkit-scrollbar{display:none}
+.mh-peixes.arrastando{cursor:grabbing;scroll-snap-type:none}
+.mh-peixes>.mh-estado{flex:1 0 100%}
+.mh-peixe{flex:0 0 140px;scroll-snap-align:start;
+  background:linear-gradient(165deg,#053a20,#03200f);border:1.2px solid rgba(94,232,10,.42);
   border-radius:11px;overflow:hidden;color:#f2f8f4;text-align:left;padding:0;
   display:flex;flex-direction:column;box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .mh-peixe:active{transform:scale(.98)}
-.mh-peixe img{width:100%;height:50px;object-fit:cover;display:block}
-.mh-peixe .mh-peixe-in{padding:4px 6px 6px;display:grid;gap:2px}
-.mh-peixe b{font-size:.82rem;font-style:italic;color:#fff;line-height:1.1;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mh-peixe .mh-linha{display:flex;align-items:center;gap:3px;font-size:.52rem;letter-spacing:-.03em;color:#e4f2e8;
-  font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mh-peixe .mh-ic{flex:none;display:grid;place-items:center}
+.mh-peixe img{width:100%;height:64px;object-fit:cover;display:block;pointer-events:none}
+.mh-peixe .mh-peixe-in{padding:5px 7px 7px;display:grid;gap:3px;align-content:start}
+.mh-peixe b{font-size:.9rem;font-style:italic;color:#fff;line-height:1.15}
+.mh-peixe .mh-linha{display:flex;align-items:flex-start;gap:4px;font-size:.62rem;color:#e4f2e8;
+  font-weight:600;line-height:1.3}
+.mh-peixe .mh-ic{flex:none;display:grid;place-items:center;margin-top:2px}
 .mh-peixe-in>span{font-size:.62rem;line-height:1.35;font-weight:600}
 .mh-peixe .mh-ativ{color:#8df04e;font-weight:800}
 .mh-peixe .mh-ativ.media{color:#ffd23e}
@@ -1911,7 +1918,8 @@ body[data-tela="inicio"] .app-top{display:none}
   .mh-clima-head h3{font-size:.84rem}
   .mh-selo{font-size:.58rem;padding:3px 7px 3px 4px}
   .mh-sec-head h3{font-size:.74rem}
-  .mh-peixes{gap:5px}
+  .mh-peixes{gap:6px}
+  .mh-peixe{flex-basis:128px}
   .mh-dica{grid-template-columns:104px 1fr}
   .mh-dica img{width:104px}
 }
@@ -7873,9 +7881,8 @@ function mhPeriodo(horario){
 }
 function mhIscaCurta(id){
   var info=(typeof ISCA_INFO!=='undefined'&&ISCA_INFO[id])||{};
-  var isca=String(info.isca||'').split(/[;,]/)[0].split(' ou ')[0].trim();
-  if(isca.length>24)isca=isca.slice(0,23).trim()+'…';
-  return isca;
+  /* isca principal inteira, sem cortar no meio da palavra (30/12) */
+  return String(info.isca||'').split(/[;,]/)[0].split(' ou ')[0].trim();
 }
 var MH_FOTO_REF={traira:'assets/home-peixe-traira.webp',
   tucunare:'assets/home-peixe-tucunare.webp',
@@ -7896,7 +7903,9 @@ function mhRender(){
     if(selo)selo.hidden=true;
     corpo.innerHTML='<p class="mh-estado">🔒 Clima da sua cidade, nota do dia e peixes mais ativos são do Premium.</p>'
       +'<p><button class="mh-btn-laranja" type="button" data-goto="plano">Quero assinar</button></p>';
-    peixes.innerHTML=CLIMA_PEIXES.slice(0,3).map(function(f){
+    /* grátis segue fechado: todos os peixes no carrossel, mas só
+       nome/foto e cadeado — atividade, período e isca são Premium */
+    peixes.innerHTML=CLIMA_PEIXES.map(function(f){
       return '<button type="button" class="mh-peixe" data-goto="plano" aria-label="'+esc(f.nome)+' — conteúdo Premium">'
         +'<img src="'+esc(fotoPeixe(f.id))+'" alt="" loading="lazy" decoding="async">'
         +'<span class="mh-peixe-in"><b>'+esc(f.nome)+'</b>'
@@ -7909,7 +7918,7 @@ function mhRender(){
     corpo.innerHTML=mhClimaErro
       ?'<p class="mh-estado"><b>Não consegui buscar o clima agora.</b> Confira sua internet e tente de novo — nenhum número inventado aqui.</p>'+climaRetryBtn()
       :'<p class="mh-estado">Buscando o clima real da sua cidade…</p>';
-    peixes.innerHTML='<p class="mh-estado" style="grid-column:1/-1">'
+    peixes.innerHTML='<p class="mh-estado">'
       +(mhClimaErro?'Sem clima, sem nota: tente de novo aqui em cima.'
                    :'Assim que o clima chegar, os peixes mais ativos de hoje aparecem aqui.')
       +'</p>';
@@ -7956,7 +7965,8 @@ function mhRender(){
     +'</div>'
     +'<p class="mh-estimativa">Estimativa · '+esc(d.cidade)
     +' (Open-Meteo) — não é garantia de peixe.</p>';
-  peixes.innerHTML=ordenados.slice(0,3).map(function(f){
+  /* carrossel com todos os peixes do guia, do mais ativo pro menos */
+  peixes.innerHTML=ordenados.map(function(f){
     var nota=hojeNota(f);
     var ativ=nota>=7.5?['Alta','']:nota>=6?['Média','media']:['Baixa','baixa'];
     var per=mhPeriodo((HOJE_INFO[f.id]||{}).horario);
@@ -7985,6 +7995,73 @@ function mhRender(){
     if(alvo)setTimeout(function(){
       alvo.scrollIntoView({behavior:'smooth',block:'start'})},60);
   });
+  /* carrossel de peixes: no PC arrasta com o mouse (no celular o
+     deslize é nativo); arrastar não pode virar clique na ficha */
+  var trilho=$('#mh-peixes');
+  if(trilho){
+    var arrasto=null,arrastou=false;
+    trilho.addEventListener('pointerdown',function(e){
+      if(e.pointerType!=='mouse')return;
+      arrasto={x:e.clientX,rolagem:trilho.scrollLeft};arrastou=false;
+    });
+    trilho.addEventListener('pointermove',function(e){
+      if(!arrasto)return;
+      var dx=e.clientX-arrasto.x;
+      if(Math.abs(dx)>6){arrastou=true;trilho.classList.add('arrastando')}
+      if(arrastou)trilho.scrollLeft=arrasto.rolagem-dx;
+    });
+    ['pointerup','pointercancel','pointerleave'].forEach(function(ev){
+      trilho.addEventListener(ev,function(){
+        arrasto=null;trilho.classList.remove('arrastando');
+      });
+    });
+    trilho.addEventListener('click',function(e){
+      if(arrastou){e.preventDefault();e.stopPropagation();arrastou=false}
+    },true);
+    /* carrossel anda sozinho devagar (pedido dele 30/12): um card a
+       cada 3s e, no fim, volta suave ao início. Tocar, arrastar,
+       rolar ou passar o mouse pausa na mão da pessoa; depois de 5s
+       sem mexer, volta a andar. Não anda com "reduzir movimento"
+       ligado, com a seção fora da tela ou com a aba escondida. */
+    var autoPausadoAte=0,autoVisivel=true;
+    var autoReduz=window.matchMedia
+      &&matchMedia('(prefers-reduced-motion: reduce)');
+    function autoSegura(){autoPausadoAte=Date.now()+60000}
+    function autoRetoma(){autoPausadoAte=Date.now()+5000}
+    ['pointerdown','touchstart','focusin'].forEach(function(ev){
+      trilho.addEventListener(ev,autoSegura,{passive:true});
+    });
+    ['pointerup','pointercancel','touchend','touchcancel','focusout']
+      .forEach(function(ev){
+        trilho.addEventListener(ev,autoRetoma,{passive:true});
+      });
+    trilho.addEventListener('wheel',autoRetoma,{passive:true});
+    trilho.addEventListener('pointerenter',function(e){
+      if(e.pointerType==='mouse')autoSegura();
+    });
+    trilho.addEventListener('pointerleave',function(e){
+      if(e.pointerType==='mouse')autoRetoma();
+    });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entradas){
+        autoVisivel=entradas[0].isIntersecting;
+      },{threshold:.25}).observe(trilho);
+    }
+    setInterval(function(){
+      if(autoReduz&&autoReduz.matches)return;
+      if(document.hidden||!autoVisivel)return;
+      if(Date.now()<autoPausadoAte)return;
+      var cards=trilho.querySelectorAll('.mh-peixe');
+      if(cards.length<2)return;
+      var maximo=trilho.scrollWidth-trilho.clientWidth;
+      if(maximo<=10)return;
+      if(trilho.scrollLeft>=maximo-4){
+        trilho.scrollTo({left:0,behavior:'smooth'});
+        return;
+      }
+      trilho.scrollBy({left:cards[0].offsetWidth+8,behavior:'smooth'});
+    },3000);
+  }
   mhRender();
 })();
 
