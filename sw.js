@@ -2,9 +2,11 @@
    Subir ESTE arquivo ao lado do app.html, com o nome sw.js, junto da
    pasta assets/ (fotos separadas, baixadas sob demanda).
    Regras:
-   - NUNCA guarda conteúdo Premium nem resposta de API: só a casca
-     pública (app.html, manifest, ícones) e as FOTOS públicas de
+   - NUNCA guarda resposta de API: só a casca pública (app.html,
+     imagens da Home, manifest, ícones) e as FOTOS públicas de
      assets/ que a pessoa realmente abriu (cache sob demanda).
+     O guia Premium offline mora no IndexedDB do app, amarrado à
+     conta/sessão — aqui no SW, Premium não entra.
    - app.html é rede-primeiro: versão nova publicada chega na hora;
      o cache só segura a casca se a pescaria ficar sem sinal.
    - Foto de assets/: cache primeiro com revalidação em segundo
@@ -12,11 +14,23 @@
      novo no 4G. Nada é pré-baixado: foto que nunca abriu não entra.
    - Pedido com ta_saiu/assinatura (sair da conta, volta do pagamento)
      nunca é respondido nem guardado pelo cache. Ao sair, o app apaga
-     todos os caches deste aparelho. */
-var CACHE = 'traiaapp-casca-v20261230-atalhos-home';
+     o Premium guardado no aparelho; casca e fotos públicas ficam
+     pra o app continuar abrindo sem rede, já deslogado. */
+var CACHE = 'traiaapp-casca-v20261230-modo-offline';
 var CACHE_FOTOS = 'traiaapp-fotos-v20261223-app-leve';
 var CASCA = [
   'app.html',
+  'assets/home-hero-ref.webp',
+  'assets/home-logo-peixe.webp',
+  'assets/home-peixe-traira.webp',
+  'assets/home-peixe-tucunare.webp',
+  'assets/home-peixe-tilapia.webp',
+  'assets/home-premium-badge.webp',
+  'assets/home-premium-sol.webp',
+  'assets/home-dica-isca.webp',
+  'assets/home-icone-lampada.webp',
+  'assets/home-icone-peixe-amarelo.webp',
+  'assets/home-icone-peixe-azul.webp',
   'assets/manifest.webmanifest',
   'assets/icon-192.png',
   'assets/icon-512.png',
@@ -55,7 +69,10 @@ self.addEventListener('fetch', function (e) {
   /* API, clima, Mercado Livre e qualquer outro domínio: direto na rede,
      sem passar pelo cache — Premium nunca fica guardado no aparelho. */
   if (url.origin !== self.location.origin) return;
-  if (/[?&](ta_saiu|assinatura)=/.test(url.search)) return;
+  /* sair/volta do pagamento: rede primeiro (versão nova e estado
+     fresco sempre valem) e nunca guarda essa resposta; sem rede,
+     a casca guardada abre o app já deslogado pelo ta_saiu da URL */
+  var naoGuardar = /[?&](ta_saiu|assinatura)=/.test(url.search);
 
   var ehPagina = req.mode === 'navigate' || /\.html$/.test(url.pathname);
   if (ehPagina) {
@@ -63,7 +80,7 @@ self.addEventListener('fetch', function (e) {
        valem; cache só como reserva sem sinal. */
     e.respondWith(
       fetch(req).then(function (resp) {
-        if (resp && resp.ok && !/[?&]v=/.test(url.search)) {
+        if (resp && resp.ok && !naoGuardar && !/[?&]v=/.test(url.search)) {
           var copia = resp.clone();
           caches.open(CACHE).then(function (c) { c.put('app.html', copia); });
         }

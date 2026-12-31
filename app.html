@@ -3908,7 +3908,7 @@ function limpaSessao(){salvaSessao('')}
    tenha sobrado, nem ao voltar o foco/recarregar). Só entrar manualmente
    de novo limpa a marca. */
 var SAIU_KEY='traiaapp_saiu_da_conta';
-var VERSAO_APP='20261229-vento-lua-alertas';
+var VERSAO_APP='20261230-modo-offline';
 function saiuDaConta(){
   if(window.__taSaiu)return true;
   try{
@@ -3945,6 +3945,7 @@ function limpaMarcaSaiu(){
   }catch(e){}
 }
 function apagaCopiasSessao(){
+  if(typeof offApagaTudo==='function')offApagaTudo();
   limpaSessao();
   [window.localStorage,window.sessionStorage].forEach(function(store){
     try{
@@ -3958,11 +3959,16 @@ function apagaCopiasSessao(){
       });
     }catch(e){}
   });
-  /* conteúdo guardado no Cache Storage também sai do aparelho */
+  /* Cache Storage: a casca pública e as fotos públicas ficam (sem
+     elas, sair sem internet deixava o app sem abrir; Premium nunca
+     foi guardado aqui — o guardado offline sai no offApagaTudo).
+     Qualquer outro cache sai do aparelho. */
   try{
     if(window.caches&&caches.keys)
       caches.keys().then(function(nomes){
-        nomes.forEach(function(n){caches.delete(n)});
+        nomes.forEach(function(n){
+          if(!/^traiaapp-(casca|fotos)-/.test(n))caches.delete(n);
+        });
       }).catch(function(){});
   }catch(e){}
 }
@@ -3981,6 +3987,333 @@ function urlDeslogado(){
     return window.location.pathname+'?v='+VERSAO_APP+'&ta_saiu=1#inicio';
   }
 }
+/* ---------- modo offline (30/12) ----------
+   Na beira do rio sem sinal o app continua com o que já foi liberado
+   PRA ESTA CONTA neste aparelho: guia Premium (peixes, receitas,
+   rios, iscas, achadinhos), último clima baixado e a fila do diário.
+   Regras que não quebram:
+   - Premium offline só volta se houver sessão salva da mesma conta
+     (impressão digital do token confere) e o premium_ate salvo não
+     venceu. Quem nunca assinou não tem nada guardado: grátis segue
+     fechado, sem vazar conteúdo.
+   - Servidor dizendo grátis/401, ou Sair da conta, apaga o guardado
+     na hora. Sair continua definitivo.
+   - Clima guardado nunca finge ser ao vivo: vai com aviso e horário.
+   - Captura sem rede fica na fila do aparelho e sincroniza sozinha
+     quando a internet voltar, com o mesmo client_id (não duplica). */
+var OFF_CONTA_KEY='traiaapp_offline_conta_v1';
+var OFF_CLIMA_KEY='traiaapp_offline_clima_v1';
+var OFF_CONTEUDO_KEY='traiaapp_offline_conteudo_v1';
+var OFF_FILA_KEY='traiaapp_offline_diario_fila_v1';
+var OFF_DB='traiaapp-offline-v1';
+var offFilaDiario=[],offFilaCarregada=false,offSincronizando=false;
+var premiumConteudoDoCache=false;
+function offHash(t){
+  var h1=5381,h2=52711,i,c;
+  for(i=0;i<t.length;i++){c=t.charCodeAt(i);
+    h1=((h1*33)^c)>>>0;h2=((h2*31)+c)>>>0;}
+  return h1.toString(36)+'.'+h2.toString(36)+'.'+t.length;
+}
+function offFp(){var s=sessaoSalva();return s?offHash(s):''}
+function offEmailAtual(){return user?String(user.email||'').toLowerCase():''}
+function offPremiumVencido(ate){
+  if(!ate)return false;
+  var t=String(ate);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(t))t+='T23:59:59';
+  var d=new Date(t);
+  return !isNaN(d.getTime())&&d.getTime()<Date.now();
+}
+function offContaSalva(){
+  try{
+    var c=JSON.parse(localStorage.getItem(OFF_CONTA_KEY)||'null');
+    return (c&&c.email)?c:null;
+  }catch(e){return null}
+}
+function offSalvaConta(){
+  if(!user||!premiumConfirmado(user)||saiuDaConta())return;
+  try{localStorage.setItem(OFF_CONTA_KEY,JSON.stringify({
+    email:offEmailAtual(),premium_ate:user.premium_ate||'',
+    fp:offFp(),salvoEm:Date.now()}))}catch(e){}
+}
+/* IndexedDB guarda o conteúdo (pode passar do limite do
+   localStorage) e a fila do diário com foto. Sem IDB, cai pro
+   localStorage quando couber. */
+function offIdbOp(modo,chave,valor){
+  return new Promise(function(resolve,reject){
+    if(!window.indexedDB){reject(new Error('sem indexeddb'));return}
+    var req;
+    try{req=indexedDB.open(OFF_DB,1)}catch(e){reject(e);return}
+    req.onupgradeneeded=function(){
+      try{req.result.createObjectStore('kv')}catch(e){}
+    };
+    req.onsuccess=function(){
+      var db=req.result;
+      try{
+        var tx=db.transaction('kv',modo),st=tx.objectStore('kv'),rq;
+        if(modo==='readonly')rq=st.get(chave);
+        else if(valor===undefined)rq=st.delete(chave);
+        else rq=st.put(valor,chave);
+        rq.onsuccess=function(){resolve(rq.result)};
+        rq.onerror=function(){reject(rq.error)};
+        tx.oncomplete=function(){try{db.close()}catch(e){}};
+      }catch(e){reject(e)}
+    };
+    req.onerror=function(){reject(req.error)};
+  });
+}
+function offIdbGet(chave){
+  return offIdbOp('readonly',chave).catch(function(){return null});
+}
+function offIdbSet(chave,valor){return offIdbOp('readwrite',chave,valor)}
+function offIdbDel(chave){
+  return offIdbOp('readwrite',chave,undefined).catch(function(){});
+}
+function offApagaPremium(){
+  try{localStorage.removeItem(OFF_CONTA_KEY)}catch(e){}
+  try{localStorage.removeItem(OFF_CLIMA_KEY)}catch(e){}
+  try{localStorage.removeItem(OFF_CONTEUDO_KEY)}catch(e){}
+  offIdbDel('conteudo');offIdbDel('diario-lista');
+  premiumConteudoDoCache=false;
+  /* a fila do diário NÃO apaga aqui: captura aguardando envio é do
+     pescador e só sincroniza pra mesma conta. Quem apaga é o Sair. */
+}
+function offApagaTudo(){
+  offApagaPremium();
+  offFilaDiario=[];offFilaCarregada=true;
+  try{localStorage.removeItem(OFF_FILA_KEY)}catch(e){}
+  offIdbDel('diario-fila');
+}
+function offRestauraConta(){
+  if(saiuDaConta()||user||!sessaoSalva())return false;
+  var c=offContaSalva();
+  if(!c||c.fp!==offFp())return false;
+  if(offPremiumVencido(c.premium_ate)){offApagaPremium();return false}
+  user={email:c.email,premium:true,premium_ate:c.premium_ate||''};
+  return true;
+}
+function offSalvaConteudo(data){
+  if(!user||!isPremium()||!data)return;
+  var pacote={email:offEmailAtual(),fp:offFp(),salvoEm:Date.now(),data:data};
+  offIdbSet('conteudo',pacote).catch(function(){
+    try{
+      var t=JSON.stringify(pacote);
+      if(t.length<3500000)localStorage.setItem(OFF_CONTEUDO_KEY,t);
+    }catch(e){/* aparelho cheio: segue sem guardar, sem quebrar */}
+  });
+}
+function offCarregaConteudo(){
+  return offIdbGet('conteudo').then(function(p){
+    if(!p){
+      try{p=JSON.parse(localStorage.getItem(OFF_CONTEUDO_KEY)||'null')}
+      catch(e){p=null}
+    }
+    if(!p||!p.data||!user)return null;
+    if(p.email!==offEmailAtual())return null;
+    var c=offContaSalva();
+    if(p.fp!==offFp()&&(!c||c.fp!==offFp()||c.email!==p.email))return null;
+    return p;
+  });
+}
+function offHoraSalva(ts){
+  var d=new Date(ts);
+  if(isNaN(d.getTime()))return '';
+  return ('0'+d.getHours()).slice(-2)+'h'+('0'+d.getMinutes()).slice(-2)
+    +' de '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2);
+}
+function offSalvaClima(d){
+  if(!user||!isPremium()||!d)return;
+  try{
+    var copia=JSON.parse(JSON.stringify(d));
+    delete copia._offline;delete copia._salvoEm;
+    localStorage.setItem(OFF_CLIMA_KEY,JSON.stringify({
+      email:offEmailAtual(),salvoEm:Date.now(),clima:copia}));
+  }catch(e){}
+}
+function offClimaSalvo(){
+  try{
+    var p=JSON.parse(localStorage.getItem(OFF_CLIMA_KEY)||'null');
+    if(!p||!p.clima||!user||p.email!==offEmailAtual())return null;
+    p.clima._offline=true;p.clima._salvoEm=p.salvoEm;
+    return p.clima;
+  }catch(e){return null}
+}
+function offClimaAvisoHtml(d){
+  if(!d||!d._offline||!d._salvoEm)return '';
+  return '<p style="margin:10px 0;padding:8px 12px;border:1px solid '
+    +'rgba(255,210,62,.55);border-radius:10px;background:rgba(255,210,62,.12);'
+    +'font-size:.85rem;font-weight:700">Sem internet — previsão salva, '
+    +'atualizada às '+offHoraSalva(d._salvoEm)+'. Pode ter mudado.</p>';
+}
+/* aviso discreto de sem internet: não trava a navegação */
+var offBanner=null;
+function offAtualizaBanner(){
+  var sem=!navigator.onLine;
+  if(sem&&!offBanner&&document.body){
+    offBanner=document.createElement('div');
+    offBanner.id='off-banner';offBanner.setAttribute('role','status');
+    offBanner.textContent='Sem internet — usando o salvo no aparelho';
+    offBanner.style.cssText='position:fixed;left:50%;transform:translateX(-50%);'
+      +'bottom:calc(108px + env(safe-area-inset-bottom,0px));z-index:65;'
+      +'background:#123524;color:#d9f7c9;border:1px solid rgba(141,240,78,.55);'
+      +'border-radius:999px;padding:6px 14px;font-size:.78rem;font-weight:700;'
+      +'box-shadow:0 6px 18px rgba(0,0,0,.35);pointer-events:none;'
+      +'white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis';
+    document.body.appendChild(offBanner);
+  }else if(!sem&&offBanner){
+    offBanner.remove();offBanner=null;
+  }
+}
+window.addEventListener('offline',offAtualizaBanner);
+window.addEventListener('online',function(){
+  offAtualizaBanner();
+  if(isPremium()&&premiumConteudoDoCache
+    &&typeof carregaConteudoPremium==='function'){
+    premiumConteudoEstado='';premiumConteudoDoCache=false;
+    carregaConteudoPremium();
+  }
+  offSincronizaDiario();
+});
+/* ---------- fila do diário sem internet ---------- */
+function offFilaCarrega(){
+  return offIdbGet('diario-fila').then(function(f){
+    if(!Array.isArray(f)){
+      try{f=JSON.parse(localStorage.getItem(OFF_FILA_KEY)||'[]')}
+      catch(e){f=[]}
+    }
+    offFilaDiario=Array.isArray(f)?f:[];
+    offFilaCarregada=true;
+    return offFilaDiario;
+  });
+}
+function offFilaSalva(){
+  return offIdbSet('diario-fila',offFilaDiario).catch(function(){
+    localStorage.setItem(OFF_FILA_KEY,JSON.stringify(offFilaDiario));
+  });
+}
+function offFilaDoUsuario(){
+  var email=offEmailAtual();
+  return offFilaDiario.filter(function(i){return i&&i.email===email});
+}
+function offEnfileiraDiario(corpo){
+  var item={client_id:corpo.client_id,email:offEmailAtual(),
+    corpo:corpo,criadoEm:Date.now()};
+  var semFoto=false;
+  /* foto reduzida passa de ~1,9 MB: não guarda no aparelho pra não
+     estourar o espaço — a captura vai sem foto, com aviso honesto */
+  if(corpo.foto_base64&&corpo.foto_base64.length>2500000){
+    delete item.corpo.foto_base64;semFoto=true;
+  }
+  var jaTem=offFilaDiario.some(function(i){
+    return i.client_id===item.client_id});
+  if(jaTem)return Promise.resolve({jaEstava:true,semFoto:semFoto});
+  if(offFilaDiario.length>=30)
+    return Promise.reject(new Error('fila cheia'));
+  offFilaDiario.push(item);
+  return offFilaSalva().then(function(){
+    return {semFoto:semFoto};
+  },function(e){
+    if(item.corpo.foto_base64){
+      delete item.corpo.foto_base64;
+      return offFilaSalva().then(function(){
+        return {semFoto:true};
+      },function(e2){
+        offFilaDiario=offFilaDiario.filter(function(i){
+          return i.client_id!==item.client_id});
+        throw e2;
+      });
+    }
+    offFilaDiario=offFilaDiario.filter(function(i){
+      return i.client_id!==item.client_id});
+    throw e;
+  });
+}
+function desenhaFilaDiario(){
+  var box=document.getElementById('diario-fila');
+  if(!box)return;
+  var fila=offFilaDoUsuario();
+  if(!fila.length){box.innerHTML='';return}
+  box.innerHTML='<div class="note" style="margin-top:12px"><span><b>'
+    +fila.length+' captura(s) aguardando internet.</b> Fica guardada '
+    +'neste aparelho e entra na sua conta sozinha quando o sinal '
+    +'voltar — sem duplicar.</span></div>'
+    +fila.map(function(i){
+      var c=i.corpo||{};
+      var foto=(typeof c.foto_base64==='string'
+        &&/^data:image\/(png|jpe?g|webp|gif);base64,/.test(c.foto_base64))
+        ?c.foto_base64:'';
+      return '<article class="card entry">'
+        +(foto?'<img src="'+foto+'" alt="Foto da captura aguardando envio">':'')
+        +'<div class="pad"><h3>'+esc(c.especie||'Captura')+'</h3><p>'
+        +esc([c.data,c.horario,c.peso_kg?c.peso_kg+' kg':'',
+          c.tamanho_cm?c.tamanho_cm+' cm':'',c.isca,c.local]
+          .filter(Boolean).join(' · '))
+        +'</p><p><b>⏳ Aguardando internet pra salvar na conta</b></p>'
+        +'<div class="acts"><button class="btn btn-danger btn-small" '
+        +'type="button" data-fila-del="'+esc(i.client_id)
+        +'">Apagar da fila</button></div></div></article>';
+    }).join('');
+  Array.prototype.forEach.call(box.querySelectorAll('[data-fila-del]'),
+    function(b){
+      b.addEventListener('click',function(){
+        offFilaDiario=offFilaDiario.filter(function(i){
+          return i.client_id!==b.getAttribute('data-fila-del')});
+        offFilaSalva().catch(function(){});
+        desenhaFilaDiario();
+        toast('Captura apagada da fila deste aparelho.');
+      });
+    });
+}
+function offSincronizaDiario(){
+  if(offSincronizando||!user||!isPremium()||saiuDaConta())
+    return Promise.resolve(0);
+  if(!offFilaCarregada)
+    return offFilaCarrega().then(function(){return offSincronizaDiario()});
+  if(!offFilaDoUsuario().length)return Promise.resolve(0);
+  offSincronizando=true;
+  var enviados=0;
+  function proximo(){
+    var item=offFilaDoUsuario()[0];
+    if(!item){
+      offSincronizando=false;
+      desenhaFilaDiario();
+      if(enviados){
+        toast(enviados+' captura(s) do diário salva(s) na sua conta.');
+        if(typeof window.__taRecarregaDiario==='function')
+          window.__taRecarregaDiario();
+      }
+      return Promise.resolve(enviados);
+    }
+    return api('/api/premium/diario','POST',item.corpo,60000)
+    .then(function(r){
+      if(r.status===200||r.status===201){
+        enviados++;
+        offFilaDiario=offFilaDiario.filter(function(i){
+          return i.client_id!==item.client_id});
+        return offFilaSalva().catch(function(){}).then(proximo);
+      }
+      /* servidor recusou (sessão/premium): para e mantém a fila */
+      offSincronizando=false;desenhaFilaDiario();
+      return enviados;
+    }).catch(function(){
+      offSincronizando=false;desenhaFilaDiario();
+      return enviados;
+    });
+  }
+  return proximo();
+}
+function offSalvaDiarioLista(itens){
+  if(!user||!isPremium())return;
+  offIdbSet('diario-lista',{email:offEmailAtual(),salvoEm:Date.now(),
+    itens:itens||[]}).catch(function(){});
+}
+function offCarregaDiarioLista(){
+  return offIdbGet('diario-lista').then(function(p){
+    if(!p||!user||p.email!==offEmailAtual()||!Array.isArray(p.itens))
+      return null;
+    return p;
+  });
+}
+
 function api(path,method,body,timeoutMs,tokenOverride){
   /* depois de sair, nenhuma chamada comum manda cookie nem Bearer: o
      cookie que sobrou não reloga a conta. Login/cadastro e o próprio
@@ -4104,6 +4437,10 @@ function aplicaEstado(){
   var prem=isPremium();
   var assinatura=(user?user.email:'')+'|'+(prem?'1':'0')+'|'+((user&&user.premium_ate)||'');
   var mudou=assinatura!==estadoAnterior;estadoAnterior=assinatura;
+  /* modo offline: Premium confirmado fica guardado pra abrir sem
+     rede; servidor dizendo grátis/deslogado apaga o guardado */
+  if(prem&&mudou)offSalvaConta();
+  if(!prem&&authConferido&&mudou)offApagaPremium();
   window.__taPremium=prem;
   var html=document.documentElement;
   html.classList.toggle('not-premium',!prem);
@@ -5890,33 +6227,21 @@ function carregaConteudoPremium(tentativa){
   premiumConteudoUser=user.email;
   premiumConteudoEstado='carregando';
   var seq=++premiumConteudoSeq;
-  premiumSlots().forEach(function(slot){
-    var key=slot.getAttribute('data-premium-slot');
-    slot.innerHTML=(key==='diario'||key==='meuspontos')?''
-      :'<div class="card lure"><div class="pad"><span class="tag sun">Premium</span>'
-      +'<p style="margin-top:8px">Carregando seu conteúdo Premium…</p></div></div>';
-  });
-  api('/api/premium/conteudo','GET',undefined,60000)
-  .then(function(r){
+  var doCache=false;
+  function slotsCarregando(){
+    premiumSlots().forEach(function(slot){
+      var key=slot.getAttribute('data-premium-slot');
+      slot.innerHTML=(key==='diario'||key==='meuspontos')?''
+        :'<div class="card lure"><div class="pad"><span class="tag sun">Premium</span>'
+        +'<p style="margin-top:8px">Carregando seu conteúdo Premium…</p></div></div>';
+    });
+  }
+  function falhouRede(){
     if(seq!==premiumConteudoSeq||!isPremium())return;
-    if(r.status===200&&r.data&&typeof r.data==='object'){
-      premiumConteudoEstado='ok';
-      renderizaConteudoPremium(r.data);
-    }else if(r.status===401){
-      premiumConteudoEstado='';user=null;aplicaEstado();
-      toast('Sua sessão caiu neste navegador. Entra de novo com seu e-mail que o Premium aparece.');
-    }else if(r.status===403){
-      premiumConteudoEstado='';atualizaEu();
-    }else if((tentativa||0)<2){
-      premiumConteudoEstado='';
-      setTimeout(function(){
-        if(seq===premiumConteudoSeq&&isPremium())
-          carregaConteudoPremium((tentativa||0)+1);
-      },1500*((tentativa||0)+1));
-    }else erroConteudoPremium();
-  })
-  .catch(function(){
-    if(seq!==premiumConteudoSeq||!isPremium())return;
+    /* sem rede mas com guia guardado: fica o guardado, sem erro */
+    if(doCache){
+      premiumConteudoEstado='ok';premiumConteudoDoCache=true;return;
+    }
     if((tentativa||0)<2){
       premiumConteudoEstado='';
       setTimeout(function(){
@@ -5924,6 +6249,31 @@ function carregaConteudoPremium(tentativa){
           carregaConteudoPremium((tentativa||0)+1);
       },1500*((tentativa||0)+1));
     }else erroConteudoPremium();
+  }
+  function tentaRede(){
+    api('/api/premium/conteudo','GET',undefined,60000)
+    .then(function(r){
+      if(seq!==premiumConteudoSeq||!isPremium())return;
+      if(r.status===200&&r.data&&typeof r.data==='object'){
+        premiumConteudoEstado='ok';premiumConteudoDoCache=false;
+        offSalvaConteudo(r.data);
+        renderizaConteudoPremium(r.data);
+      }else if(r.status===401){
+        premiumConteudoEstado='';user=null;aplicaEstado();
+        toast('Sua sessão caiu neste navegador. Entra de novo com seu e-mail que o Premium aparece.');
+      }else if(r.status===403){
+        premiumConteudoEstado='';atualizaEu();
+      }else falhouRede();
+    })
+    .catch(falhouRede);
+  }
+  /* guia guardado neste aparelho abre na hora (offline inclusive);
+     a rede, quando houver, atualiza por cima */
+  offCarregaConteudo().then(function(p){
+    if(seq!==premiumConteudoSeq||!isPremium())return;
+    if(p&&p.data){doCache=true;renderizaConteudoPremium(p.data)}
+    else slotsCarregando();
+    tentaRede();
   });
 }
 document.addEventListener('click',function(e){
@@ -5964,6 +6314,9 @@ function atualizaEu(){
     else if(r.status===401){user=null;authConferido=true}
     /* outro erro (servidor/rede) não derruba quem já estava logado:
        mantenha o estado atual e a próxima conferência tenta de novo */
+    if(user&&premiumConfirmado(user)){
+      offSalvaConta();offSincronizaDiario();
+    }
     aplicaEstado();
     if(tinhaConta&&!user)
       toast('Sua sessão caiu neste navegador. Entra de novo com seu e-mail que o Premium aparece.');
@@ -6090,6 +6443,7 @@ function desenhaDiario(){
       +'</div></article>';
   }).join(''):'<div class="empty"><b>Nenhuma captura ainda</b>Registre a primeira fisgada aqui em cima — foto, peso, tamanho e isca. Fica salvo na sua conta.</div>';
   carregaFotosDiario();
+  desenhaFilaDiario();
 }
 function desenhaPontos(){
   var box=$('#pontos-lista'),mapa=$('#pontos-mapa');if(!box||!mapa)return;
@@ -6151,6 +6505,7 @@ function montaFerramentas(){
       +'<label class="btn btn-line file-btn">Importar diário antigo pra conta<input type="file" accept="application/json" id="diario-import"></label></div>'
       +'<p class="lede" style="margin-top:10px"><b>Onde fica:</b> o Diário salva na sua conta — trocou de celular, entra com a mesma conta e seus registros voltam. Ele é privado: não aparece no Ranking nem pra outro pescador. <b>Captura do Ranking é outra coisa:</b> ela entra na Minha Traia e no ranking dos assinantes, e não aparece aqui no Diário. Tinha diário antigo exportado? Importe o arquivo uma vez que ele entra na conta, sem duplicar.</p>'
       +'<button class="btn btn-line btn-small" type="button" data-goto="minhatraia" style="margin-top:8px">Ver minhas capturas do Ranking</button>'
+      +'<div id="diario-fila"></div>'
       +'<div id="diario-lista"></div>';
     var fotoData='',fotoTokenD=0,fotoProcessando=false,salvandoD=false;
     var editandoId=null,clientIdDiario='',removerFotoEdit=false;
@@ -6269,14 +6624,25 @@ function montaFerramentas(){
       return api('/api/premium/diario').then(function(r){
         if(r.status!==200)throw new Error('status '+r.status);
         diarioItens=(r.data&&r.data.registros)||[];
+        offSalvaDiarioLista(diarioItens);
         statusDiario('');
         desenhaDiario();
+        offSincronizaDiario();
       }).catch(function(){
-        statusDiario('<p class="lede"><b>Não consegui carregar seu diário agora.</b> '
-          +'Confira a internet e tente de novo — seus registros continuam salvos na conta.</p>'
-          +'<button class="btn btn-line btn-small" type="button" id="diario-retry">Tentar de novo</button>');
-        var b=$('#diario-retry');
-        if(b)b.addEventListener('click',carregaDiario);
+        /* sem rede: mostra a última lista guardada neste aparelho
+           e a fila aguardando envio, sem fingir que é da conta */
+        return offCarregaDiarioLista().then(function(p){
+          if(p)diarioItens=p.itens;
+          statusDiario('<p class="lede"><b>Sem internet agora.</b> '
+            +(p?'Mostrando seu diário como estava neste aparelho. '
+               :'Seus registros continuam salvos na conta. ')
+            +'Captura nova fica na fila aqui embaixo e entra na conta '
+            +'sozinha quando o sinal voltar.</p>'
+            +'<button class="btn btn-line btn-small" type="button" id="diario-retry">Tentar de novo</button>');
+          var b=$('#diario-retry');
+          if(b)b.addEventListener('click',carregaDiario);
+          desenhaDiario();
+        });
       });
     }
     function limpaFormDiario(){
@@ -6326,6 +6692,25 @@ function montaFerramentas(){
         toast(msg+' Sua foto e os campos continuam aqui — toque em '
           +(editando?'Salvar alterações':'Registrar captura')+' de novo.');
       }
+      function enfileira(){
+        return offEnfileiraDiario(corpo).then(function(res){
+          salvandoD=false;
+          dInput.disabled=false;dRemover.disabled=false;
+          limpaFormDiario();atualizaBotaoDiario();
+          taBarraProgresso(100,'✓ Captura guardada neste aparelho','pronta');
+          toast(res.semFoto
+            ?'Sem internet: captura guardada neste aparelho, mas a foto '
+              +'era grande demais pra guardar sem rede — ela não foi junto. '
+              +'Quando o sinal voltar, a captura entra na conta sozinha.'
+            :'Sem internet: captura guardada neste aparelho. Quando o '
+              +'sinal voltar, ela entra na sua conta sozinha.');
+          desenhaFilaDiario();
+        },function(){
+          falhou('Não coube guardar neste aparelho (espaço cheio ou '
+            +'fila cheia). Confira a internet e tente de novo.');
+        });
+      }
+      if(!editando&&!navigator.onLine){enfileira();return}
       var envio=window.__taApiUpload
         ?window.__taApiUpload(caminho,corpo,function(pct){
             taBarraProgresso(20+Math.round(pct*0.7),'Salvando na sua conta…');
@@ -6343,6 +6728,10 @@ function montaFerramentas(){
         toast(editando?'Registro atualizado no seu diário.':'Captura registrada no seu diário, salva na conta.');
         carregaDiario();
       }).catch(function(){
+        /* caiu a rede no meio: captura nova vai pra fila do aparelho
+           com o mesmo client_id — se o servidor já tiver recebido,
+           a sincronização não duplica */
+        if(!editando){enfileira();return}
         falhou('Sem conexão com o servidor. Confira a internet.');
       });
     });
@@ -6469,6 +6858,7 @@ function montaFerramentas(){
           toast('Não consegui apagar agora — confira a internet e tente de novo. O registro continua na conta.');
         });
     });
+    window.__taRecarregaDiario=carregaDiario;
     carregaDiario();
   }
   if(pBox){
@@ -7224,7 +7614,8 @@ function climaRender(){
     detalhe='Faixa boa estimada: '+f.temp[0]+'–'+f.temp[1]+' °C. No calor forte, amanhecer e fim de tarde; ao meio-dia, sombra, capim e fundo. A ficha completa dele tá na tela Peixes.';}
   else{cls='ok';veredito='Vale a pena: água estimada na faixa do '+f.nome.toLowerCase();
     detalhe='Faixa boa estimada: '+f.temp[0]+'–'+f.temp[1]+' °C — e a estimativa de hoje caiu dentro dela. Isca, horário e técnica dele tão na ficha completa, na tela Peixes.';}
-  out.innerHTML='<p><b>'+esc(d.cidade)+'</b> · '+esc(d.condicao)+' agora</p>'
+  out.innerHTML=offClimaAvisoHtml(d)
+    +'<p><b>'+esc(d.cidade)+'</b> · '+esc(d.condicao)+(d._offline?' (previsão salva)':' agora')+'</p>'
     +'<div class="clima-grid">'
     +'<div><b>'+climaFmt(d.temp)+' °C</b><span>Temperatura do ar agora</span></div>'
     +'<div><b>'+climaFmt(agua)+' °C</b><span>Água estimada (não é medição)</span></div>'
@@ -7249,6 +7640,17 @@ function climaRender(){
 function climaBuscaForecast(lat,lon,cidade){
   if(!isPremium())return; /* clima é Premium: free nem busca */
   climaUltimaTentativa={tipo:'forecast',lat:lat,lon:lon,cidade:cidade};
+  /* previsão guardada da mesma cidade entra na tela na hora, com
+     aviso; a busca na rede atualiza por cima quando houver sinal */
+  if(!climaAtual){
+    var salvoClima=offClimaSalvo();
+    if(salvoClima&&(salvoClima.cidade===cidade
+      ||(Math.abs((+salvoClima.lat||0)-(+lat))<0.01
+        &&Math.abs((+salvoClima.lon||0)-(+lon))<0.01))){
+      climaAtual=salvoClima;
+      climaRender();hojeRenderClima();
+    }
+  }
   var out=$('#clima-out');
   hojeClimaBuscando(cidade);
   if(out)out.innerHTML='<p>Buscando o clima de '+esc(cidade)+'…</p>';
@@ -7323,9 +7725,17 @@ function climaBuscaForecast(lat,lon,cidade){
       chuvaAgora:(horas.length&&typeof horas[0].chuva==='number'?horas[0].chuva:null),
       horas:horas,dias:dias,
       aguaEst:Math.max(12,Math.min(34,Math.round(media*2)/2))};
+    offSalvaClima(climaAtual);
     climaRender();
     hojeAoClima(lat,lon,cidade);
   }).catch(function(){
+    /* sem rede com previsão guardada: fica a guardada, com aviso e
+       horário — nunca como se fosse ao vivo */
+    if(climaAtual&&climaAtual._offline){
+      mhClimaErro=false;
+      climaRender();hojeRenderClima();
+      return;
+    }
     hojeClimaErro();
     if(climaAtual&&typeof toast==='function')
       toast('Não consegui atualizar o clima agora. O que tá na tela é da última busca — confira sua internet e tente de novo.');
@@ -7854,8 +8264,9 @@ function hojeRenderClima(){
   var d=climaAtual;
   var melhor=hojeMelhorMarcado(),nota=hojeNota(melhor);
   var quem=hojePrefs.peixes.length?'seu peixe marcado':'o peixe mais bem cotado de hoje';
-  out.innerHTML='<div class="hoje-temp-big"><b>'+climaFmt(d.temp)+' °C</b>'
-    +'<span>'+esc(d.cidade)+'<br>'+esc(d.condicao)+' agora</span></div>'
+  out.innerHTML=offClimaAvisoHtml(d)
+    +'<div class="hoje-temp-big"><b>'+climaFmt(d.temp)+' °C</b>'
+    +'<span>'+esc(d.cidade)+'<br>'+esc(d.condicao)+(d._offline?' (previsão salva)':' agora')+'</span></div>'
     +'<div class="clima-grid">'
     +'<div><b>'+climaFmt(d.aguaEst)+' °C</b><span>Água estimada (não é medição)</span></div>'
     +'<div><b>'+climaFmt(d.min)+'–'+climaFmt(d.max)+' °C</b><span>Mínima e máxima de hoje</span></div>'
@@ -7992,7 +8403,12 @@ function mhRender(){
     +'<span>Ver previsão<br>completa</span><span class="mh-seta" aria-hidden="true">›</span></button></div>'
     +'</div>'
     +'<p class="mh-estimativa">Estimativa · '+esc(d.cidade)
-    +' (Open-Meteo) — não é garantia de peixe.</p>';
+    +' (Open-Meteo) — não é garantia de peixe.</p>'
+    +(d._offline&&d._salvoEm
+      ?'<p style="margin:4px 0 0;font-size:.72rem;font-weight:800;color:#ffd23e">'
+        +'Sem internet: previsão salva de '+offHoraSalva(d._salvoEm)
+        +'. Pode ter mudado.</p>'
+      :'');
   /* carrossel com todos os peixes do guia, do mais ativo pro menos */
   peixes.innerHTML=ordenados.map(function(f){
     var nota=hojeNota(f);
@@ -8401,6 +8817,11 @@ hojeInit();
 climaInit();
 
 /* ---------- início ---------- */
+/* Premium já liberado neste aparelho volta na hora, mesmo sem rede;
+   o /api/eu confere por cima quando houver sinal */
+offRestauraConta();
+offAtualizaBanner();
+offFilaCarrega().then(function(){desenhaFilaDiario()});
 aplicaEstado();
 var voltouDoCartao=/[?&]assinatura=ok/.test(window.location.search||'');
 if(saiuDaConta()){
