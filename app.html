@@ -9817,5 +9817,28 @@ if(saiuDaConta()){
   }
 })();
 </script>
+<script>
+/* Contador de visitas invisível: só página, origem resumida e
+   dispositivo resumido. Sem cookie, sem bloquear a tela e sem
+   mostrar número nenhum pra quem visita. */
+(function(){
+  try{
+    if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl)return;
+    var ref=(document.referrer||'').toLowerCase(),origem='direto';
+    if(ref.indexOf('instagram.')>-1)origem='instagram';
+    else if(ref.indexOf('facebook.')>-1||ref.indexOf('fb.')>-1)origem='facebook';
+    else if(ref.indexOf('tiktok.')>-1)origem='tiktok';
+    else if(ref.indexOf('youtube.')>-1||ref.indexOf('youtu.be')>-1)origem='youtube';
+    else if(ref.indexOf('google.')>-1)origem='google';
+    else if(ref&&ref.indexOf(location.hostname)===-1)origem='outro';
+    var celular=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches;
+    fetch('https://vypmzznplmtumalmdtik.supabase.co/functions/v1/traiaapp/api/visita',{
+      method:'POST',mode:'cors',credentials:'omit',keepalive:true,
+      headers:{'Content-Type':'text/plain;charset=UTF-8'},
+      body:JSON.stringify({pagina:'app',origem:origem,dispositivo:celular?'celular':'computador'})
+    }).catch(function(){});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>

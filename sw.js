@@ -16,7 +16,7 @@
      nunca é respondido nem guardado pelo cache. Ao sair, o app apaga
      o Premium guardado no aparelho; casca e fotos públicas ficam
      pra o app continuar abrindo sem rede, já deslogado. */
-var CACHE = 'traiaapp-casca-v20261230-modo-offline';
+var CACHE = 'traiaapp-casca-v20261231-contador-visitas';
 var CACHE_FOTOS = 'traiaapp-fotos-v20261223-app-leve';
 var CASCA = [
   'app.html',
